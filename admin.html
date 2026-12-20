@@ -22,10 +22,14 @@ button{font:inherit;cursor:pointer}.sm{background:var(--bg);color:var(--text);bo
 <body>
 <div class="wrap">
 <h2>⚙️ لوحة التحكم – akatsuki-Store</h2>
-<div class="note">عدّل ثم اضغط «تحميل data.js» وارفع الملف في GitHub مكان القديم.</div>
-<div id="adm"></div>
-<br><button class="btn" id="dl">💾 تحميل data.js</button>
-<div id="msg" class="note"></div>
+<a href="index.html" class="note">← رجوع للمتجر</a>
+<div class="card"><b>🔗 ربط GitHub (مرة وحدة)</b>
+<div class="note" id="tk"></div>
+<input id="tok" type="password" placeholder="الصق التوكن هنا">
+<button class="sm" id="tsave">حفظ التوكن</button> <button class="sm" id="tdel">حذف التوكن</button></div>
+<div id="edw" style="display:none"><div id="adm"></div>
+<br><button class="btn" id="pub">🚀 حفظ ونشر مباشرة</button><br><br><button class="sm" id="dl">💾 نسخة احتياطية (data.js)</button>
+</div><div id="msg" class="note"></div>
 </div>
 <script src="data.js"></script>
 <script>
@@ -61,6 +65,23 @@ $("adm").addEventListener("click",function(e){var b=e.target.closest("[data-x]")
  else if(a[0]=="ab"){var v=$("bn").value.trim();if(v)S.banned.push(v)}
  adm()});
 $("dl").addEventListener("click",function(){var u=URL.createObjectURL(new Blob(["window.STORE="+JSON.stringify(S)+";\n"],{type:"text/javascript"})),a=document.createElement("a");a.href=u;a.download="data.js";a.click();$("msg").textContent="تم. ارفع data.js في GitHub مكان القديم وانتظر دقيقة."});
+
+var OWN="akatsukistore",REPO="akatsuki-store";
+function tk(){try{return localStorage.getItem("aks_tok")||""}catch(e){return ""}}
+function tkUi(){$("edw").style.display=tk()?"block":"none";$("tk").textContent=tk()?"✅ مربوط. تقدر تنشر مباشرة.":"❌ غير مربوط. الصق التوكن لنشر التغييرات بضغطة وحدة."}
+$("tsave").addEventListener("click",function(){var v=$("tok").value.trim();if(!v)return;try{localStorage.setItem("aks_tok",v)}catch(e){}$("tok").value="";tkUi()});
+$("tdel").addEventListener("click",function(){try{localStorage.removeItem("aks_tok")}catch(e){}tkUi()});
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+$("pub").addEventListener("click",async function(){
+ var t=tk(),m=$("msg");if(!t){m.textContent="اربط GitHub أولا (الصق التوكن فوق).";return}
+ m.textContent="جاري النشر...";
+ try{var H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},u="https://api.github.com/repos/"+OWN+"/"+REPO+"/contents/data.js";
+  var g=await fetch(u+"?ref=main",{headers:H,cache:"no-store"});if(!g.ok)throw new Error("قراءة data.js فشلت ("+g.status+"). تأكد من التوكن.");
+  var sha=(await g.json()).sha;
+  var p=await fetch(u,{method:"PUT",headers:H,body:JSON.stringify({message:"update store data",content:b64("window.STORE="+JSON.stringify(S)+";\n"),sha:sha,branch:"main"})});
+  if(!p.ok)throw new Error("النشر فشل ("+p.status+"). تأكد أن التوكن فيه صلاحية Contents: Read and write.");
+  m.textContent="✅ تم النشر. التغييرات تظهر عند الزبائن بعد دقيقة تقريبا."}catch(e){m.textContent="❌ "+e.message}});
+tkUi();
 adm();
 </script>
 </body>
