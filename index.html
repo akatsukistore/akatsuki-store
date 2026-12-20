@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>akatsuki-Store – شحن ألعاب وتطبيقات</title>
+<meta name="description" content="akatsuki-Store: شحن جواهر فري فاير والتطبيقات والألعاب بالدينار الجزائري">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d7192d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f5f5f8;--card:#fff;--text:#16171d;--mute:#666b7d;--accent:#d7192d;--line:#e3e4ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d12;--card:#18181f;--text:#f1f1f6;--mute:#a3a6b8;--line:#2b2b36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+#inst{display:none;margin:0 0 10px}
+#hero{border-radius:18px;padding:26px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#7a0010,#d7192d);background-size:cover;background-position:center}
+#hero h1{margin:8px 0 2px;font-size:1.6rem;direction:ltr}#hero p{margin:0;opacity:.9}
+.logo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:auto;display:block;background:#0006}
+.ph{display:flex;align-items:center;justify-content:center;font-size:2rem}
+h2{font-size:1.2rem;margin:24px 0 10px}h3{margin:14px 0 8px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pc{text-align:center;cursor:pointer}.pc.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.pc img,.pc .ph{width:100%;aspect-ratio:1;object-fit:contain;background:var(--bg);border-radius:10px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.chip span{color:var(--accent);font-weight:700}.chip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.pay{display:flex;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer}.pay.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.pay code{display:block;direction:ltr;text-align:left;word-break:break-all;color:var(--mute);font-size:.9rem}
+label{font-size:.88rem;color:var(--mute)}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin:3px 0 8px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.sm{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+#msg,.note{font-size:.9rem;margin-top:8px}.note{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="inst" class="card"><button id="ib" class="btn">📲 ثبّت التطبيق على هاتفك</button><div id="ih" class="note"></div></div>
+<section id="hero"></section>
+<h2>🎮 اختار التطبيق أو اللعبة</h2>
+<div id="shop"></div>
+<h2>🛒 معلومات الطلب</h2>
+<form id="f" class="card">
+<div id="sum" class="note">اختار عرض</div>
+<label>ID اللاعب / الحساب</label><input id="pid" required>
+<label>رقم هاتفك</label><input id="ph" inputmode="tel" required>
+<h3>💳 طريقة الدفع</h3><div id="pay"></div>
+<label>صورة وصل الدفع (إجبارية)</label><input id="rc" type="file" accept="image/*">
+<button id="go" class="btn" disabled>أرسل الطلب</button>
+<div id="msg"></div>
+<div class="note">⚠️ الطلب بدون وصل يتم رفضه. الوصل المزور = حظر نهائي.</div>
+</form>
+</div>
+<script src="data.js"></script>
+<script>
+var S=window.STORE,$=function(i){return document.getElementById(i)},sel={p:0,o:0,y:0};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function img(u){return /^(data:image\/|https:\/\/|images\/)/.test(u||"")?u:""}
+function say(t){$("msg").textContent=t}
+function top_(){var b=img(S.bg),l=img(S.logo);
+ $("hero").style.backgroundImage=b?'linear-gradient(#0008,#000b),url("'+b+'")':"";
+ $("hero").innerHTML=(l?'<img class="logo" src="'+l+'" alt="">':'<div class="logo ph">☁️</div>')+'<h1>'+esc(S.name)+'</h1><p>شحن ألعاب وتطبيقات • سريع وموثوق</p>'}
+function shop(){var P=S.products[sel.p];
+ $("shop").innerHTML='<div class="grid">'+S.products.map(function(p,i){return '<div class="card pc'+(i==sel.p?' on':'')+'" data-p="'+i+'">'+(img(p.img)?'<img src="'+img(p.img)+'" alt="">':'<div class="ph">🎮</div>')+'<b>'+esc(p.name)+'</b></div>'}).join("")+'</div>'+
+ (P?'<h3>العروض</h3><div class="chips">'+P.offers.map(function(o,j){return '<button type="button" class="chip'+(j==sel.o?' on':'')+'" data-o="'+j+'">'+esc(o.label)+'<span>'+esc(o.price)+'</span></button>'}).join("")+'</div>':'')}
+function pay(){$("pay").innerHTML=S.pays.map(function(p,i){return '<div class="card pay'+(i==sel.y?' on':'')+'" data-y="'+i+'"><div style="flex:1"><b>'+esc(p.name)+'</b><code>'+esc(p.value)+'</code></div><button type="button" class="sm" data-c="'+i+'">نسخ</button></div>'}).join("")}
+function sum(){var P=S.products[sel.p],o=P&&P.offers[sel.o];$("sum").textContent=o?"✅ "+P.name+" — "+o.label+" — "+o.price:"اختار عرض";chk()}
+function chk(){$("go").disabled=!(S.products[sel.p]&&S.products[sel.p].offers[sel.o]&&S.pays[sel.y]&&$("pid").value.trim()&&$("ph").value.trim()&&$("rc").files.length)}
+["pid","ph","rc"].forEach(function(i){$(i).addEventListener("input",chk);$(i).addEventListener("change",chk)});
+$("shop").addEventListener("click",function(e){var p=e.target.closest("[data-p]"),o=e.target.closest("[data-o]");
+ if(p){sel.p=+p.dataset.p;sel.o=0}else if(o)sel.o=+o.dataset.o;else return;shop();sum()});
+$("pay").addEventListener("click",function(e){var c=e.target.closest("[data-c]");
+ if(c){try{navigator.clipboard.writeText(S.pays[+c.dataset.c].value);c.textContent="تم ✓"}catch(x){}return}
+ var y=e.target.closest("[data-y]");if(y){sel.y=+y.dataset.y;pay();chk()}});
+function dg(s){return String(s).replace(/\D/g,"")}
+function isBanned(id,ph){var a=dg(id),b=dg(ph).slice(-9);return S.banned.some(function(x){var d=dg(x);return d&&(d===a||(b&&d.slice(-9)===b))})}
+$("f").addEventListener("submit",async function(e){e.preventDefault();
+ var id=$("pid").value.trim(),ph=$("ph").value.trim(),f=$("rc").files[0];
+ if(!f){say("❌ الطلب مرفوض: لازم وصل الدفع.");return}
+ if(isBanned(id,ph)){say("❌ عذراً، لا يمكن قبول طلبك.");return}
+ var P=S.products[sel.p],o=P.offers[sel.o],y=S.pays[sel.y];
+ var t="طلب جديد - "+S.name+"\nالتطبيق: "+P.name+"\nالعرض: "+o.label+" ("+o.price+")\nID: "+id+"\nالهاتف: "+ph+"\nالدفع: "+y.name+"\n(وصل الدفع مرفق)";
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});say("اختر واتساب وأرسل.");return}}catch(x){}
+ window.open("https://wa.me/"+dg(S.wa)+"?text="+encodeURIComponent(t),"_blank");
+ say("افتح واتساب وارفق صورة الوصل في المحادثة، الطلب لا يتم بدونها.")});
+top_();shop();pay();sum();
+var dp=null,sa=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!sa)$("inst").style.display="block"});
+$("ib").addEventListener("click",function(){if(dp){dp.prompt();dp=null;$("inst").style.display="none"}});
+if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$("inst").style.display="block";$("ib").style.display="none";$("ih").textContent="📲 في آيفون: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»."}
+</script>
+</body>
+</html>
