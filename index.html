@@ -88,6 +88,7 @@ $("f").addEventListener("submit",async function(e){e.preventDefault();
  window.open("https://wa.me/"+dg(S.wa)+"?text="+encodeURIComponent(t),"_blank");
  say("افتح واتساب وارفق صورة الوصل في المحادثة، الطلب لا يتم بدونها.")});
 top_();shop();pay();sum();
+var tp=0,tt=0;$("hero").style.userSelect="none";$("hero").addEventListener("click",function(){var n=Date.now();tp=(n-tt<1500)?tp+1:1;tt=n;if(tp>=5)location.href="admin.html"});
 var dp=null,sa=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!sa)$("inst").style.display="block"});
