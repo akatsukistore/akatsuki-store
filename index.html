@@ -2,98 +2,136 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>akatsuki-Store – شحن ألعاب وتطبيقات</title>
-<meta name="description" content="akatsuki-Store: شحن جواهر فري فاير والتطبيقات والألعاب بالدينار الجزائري">
+<title>akatsuki-Store</title>
+<meta name="description" content="akatsuki-Store: شحن ألعاب وتطبيقات وبطاقات رقمية">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d7192d">
+<meta name="theme-color" content="#e11d2e">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f5f5f8;--card:#fff;--text:#16171d;--mute:#666b7d;--accent:#d7192d;--line:#e3e4ea}
-@media (prefers-color-scheme:dark){:root{--bg:#0d0d12;--card:#18181f;--text:#f1f1f6;--mute:#a3a6b8;--line:#2b2b36}}
+:root{--bg:#0b0b10;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--text:#f4f4f8;--mute:#a3a6b8;--a:#e11d2e;--a2:#ff5a36}
+@media (prefers-color-scheme:light){:root{--bg:#f4f4f8;--card:#fff;--line:#e3e4ea;--text:#16171d;--mute:#666b7d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+body{margin:0;color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;background:radial-gradient(800px 380px at 85% -8%,rgba(225,29,46,.28),transparent),radial-gradient(600px 380px at 0 25%,rgba(255,90,54,.12),transparent),var(--bg);background-attachment:fixed}
+.hd{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;backdrop-filter:blur(12px);background:rgba(11,11,16,.55);border-bottom:1px solid var(--line);color:#fff}
+.hd b{direction:ltr;letter-spacing:.5px}
+.lg{background:transparent;color:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;margin-inline-start:4px;font-size:.8rem}.lg.on{background:var(--a);border-color:var(--a)}
 .wrap{max-width:760px;margin:0 auto;padding:14px}
-#inst{display:none;margin:0 0 10px}
-#hero{border-radius:18px;padding:26px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#7a0010,#d7192d);background-size:cover;background-position:center}
-#hero h1{margin:8px 0 2px;font-size:1.6rem;direction:ltr}#hero p{margin:0;opacity:.9}
-.logo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:auto;display:block;background:#0006}
+#hero{border-radius:22px;padding:26px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#6d0010,#e11d2e 60%,#ff5a36);background-size:cover;background-position:center;box-shadow:0 12px 40px rgba(225,29,46,.3)}
+#hero h1{margin:8px 0 2px;font-size:1.7rem;direction:ltr}#hero p{margin:0;opacity:.92}
+.logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:auto;display:block;background:#0006}
 .ph{display:flex;align-items:center;justify-content:center;font-size:2rem}
-h2{font-size:1.2rem;margin:24px 0 10px}h3{margin:14px 0 8px;font-size:1rem}
+#bdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+#bdg div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:.78rem}#bdg span{display:block;font-size:1.4rem}
+h2{font-size:1.15rem;margin:24px 0 10px}h3{margin:14px 0 8px;font-size:1rem}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tab{white-space:nowrap;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font:inherit}.tab.on{background:linear-gradient(135deg,var(--a),var(--a2));border-color:transparent;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.pc{text-align:center;cursor:pointer}.pc.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.pc img,.pc .ph{width:100%;aspect-ratio:1;object-fit:contain;background:var(--bg);border-radius:10px;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;backdrop-filter:blur(6px)}
+.pc{text-align:center;cursor:pointer;position:relative;transition:transform .15s}.pc:active{transform:scale(.97)}.pc.on{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
+.pc img,.pc .ph{width:100%;aspect-ratio:1;object-fit:contain;background:rgba(127,127,127,.12);border-radius:12px;margin-bottom:6px}
+.tb{position:absolute;top:6px;inset-inline-start:6px;background:#000a;border-radius:8px;padding:0 5px;font-size:.8rem;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.chip span{color:var(--accent);font-weight:700}.chip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.pay{display:flex;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer}.pay.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.chip span{color:var(--a2);font-weight:700}.chip.on{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
+.pay{display:flex;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer}.pay.on{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
 .pay code{display:block;direction:ltr;text-align:left;word-break:break-all;color:var(--mute);font-size:.9rem}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.78rem}.how span{display:block;font-size:1.5rem}
 label{font-size:.88rem;color:var(--mute)}
-input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin:3px 0 8px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(127,127,127,.1);color:var(--text);font:inherit;margin:3px 0 8px}
 button{font:inherit;cursor:pointer}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
-.sm{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.btn{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;width:100%}.btn:disabled{opacity:.4;cursor:not-allowed}
+.sm{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 #msg,.note{font-size:.9rem;margin-top:8px}.note{color:var(--mute)}
+#inst{display:none;margin:12px 0}
 </style>
 </head>
 <body>
+<header class="hd"><b>☁️ akatsuki-Store</b><div id="lgs"></div></header>
 <div class="wrap">
-<div id="inst" class="card"><button id="ib" class="btn">📲 ثبّت التطبيق على هاتفك</button><div id="ih" class="note"></div></div>
 <section id="hero"></section>
-<h2>🎮 اختار التطبيق أو اللعبة</h2>
+<div id="inst" class="card"><button id="ib" class="btn" data-i="inst"></button><div id="ih" class="note"></div></div>
+<div id="bdg"></div>
+<h2>🎮 <span data-i="prod"></span></h2>
+<div id="tabs"></div>
 <div id="shop"></div>
-<h2>🛒 معلومات الطلب</h2>
+<h2>🛒 <span data-i="order"></span></h2>
 <form id="f" class="card">
-<div id="sum" class="note">اختار عرض</div>
-<label>ID اللاعب / الحساب</label><input id="pid" required>
-<label>رقم هاتفك</label><input id="ph" inputmode="tel" required>
-<h3>💳 طريقة الدفع</h3><div id="pay"></div>
-<label>صورة وصل الدفع (إجبارية)</label><input id="rc" type="file" accept="image/*">
-<button id="go" class="btn" disabled>أرسل الطلب</button>
+<div id="sum" class="note"></div>
+<label id="fl"></label><input id="fv" required autocomplete="off">
+<div id="hn" class="note"></div>
+<label>📞 <span data-i="ph"></span></label><input id="ph" inputmode="tel" required>
+<h3>💳 <span data-i="payt"></span></h3><div id="pay"></div>
+<label>🧾 <span data-i="rc"></span></label><input id="rc" type="file" accept="image/*">
+<button id="go" class="btn" disabled data-i="send"></button>
 <div id="msg"></div>
-<div class="note">⚠️ الطلب بدون وصل يتم رفضه. الوصل المزور = حظر نهائي.</div>
+<div class="note" data-i="warn"></div>
 </form>
+<h2>✨ <span data-i="how"></span></h2>
+<div id="how" class="card how"></div>
 </div>
 <script>document.write('<script src="data.js?t='+Date.now()+'"><\/script>')</script>
 <script>
-var S=window.STORE,$=function(i){return document.getElementById(i)},sel={p:0,o:0,y:0};
+var T={
+ar:{tag:"شحن ألعاب وتطبيقات وبطاقات رقمية • سريع وموثوق",b1:"شحن سريع",b2:"دفع آمن",b3:"دعم 24/7",b4:"أسعار منافسة",all:"الكل",id:"شحن بالـ ID",user:"شحن باليوزر",email:"بطاقات رقمية",prod:"اختر المنتج",off:"العروض",order:"معلومات الطلب",pick:"اختر عرضا",lid:"ID اللاعب / الحساب",luser:"اسم المستخدم (Username)",lemail:"بريدك الإلكتروني (لاستلام الرمز)",hint:"سنرسل لك رمز البطاقة وصورتها على هذا البريد.",ph:"رقم هاتفك",payt:"طريقة الدفع",rc:"صورة وصل الدفع (إجبارية)",send:"أرسل الطلب",copy:"نسخ",ok:"تم ✓",warn:"⚠️ الطلب بدون وصل يتم رفضه. الوصل المزور = حظر نهائي.",norc:"❌ الطلب مرفوض: لازم وصل الدفع.",ban:"❌ عذراً، لا يمكن قبول طلبك.",share:"اختر واتساب وأرسل.",wa:"افتح واتساب وارفق صورة الوصل في المحادثة، الطلب لا يتم بدونها.",inst:"📲 ثبّت التطبيق على هاتفك",ios:"📲 في آيفون: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».",how:"كيف تطلب؟",s1:"اختر المنتج",s2:"ادفع وصوّر الوصل",s3:"أرسل الطلب",s4:"استلم طلبك"},
+en:{tag:"Game top-ups, apps & digital cards • Fast & trusted",b1:"Fast delivery",b2:"Secure payment",b3:"24/7 support",b4:"Best prices",all:"All",id:"Top-up by ID",user:"Top-up by username",email:"Digital cards",prod:"Choose a product",off:"Offers",order:"Order details",pick:"Choose an offer",lid:"Player / account ID",luser:"Username",lemail:"Your email (to receive the code)",hint:"We will send the card code and image to this email.",ph:"Your phone number",payt:"Payment method",rc:"Payment receipt image (required)",send:"Send order",copy:"Copy",ok:"Done ✓",warn:"⚠️ Orders without a receipt are rejected. Fake receipts = permanent ban.",norc:"❌ Order rejected: payment receipt is required.",ban:"❌ Sorry, your order cannot be accepted.",share:"Choose WhatsApp and send.",wa:"Open WhatsApp and attach the receipt image in the chat. The order is not processed without it.",inst:"📲 Install the app",ios:"📲 On iPhone: tap Share in Safari, then “Add to Home Screen”.",how:"How to order",s1:"Pick a product",s2:"Pay & photo the receipt",s3:"Send your order",s4:"Receive it"},
+fr:{tag:"Recharge de jeux, apps et cartes numériques • Rapide et fiable",b1:"Livraison rapide",b2:"Paiement sécurisé",b3:"Support 24/7",b4:"Meilleurs prix",all:"Tout",id:"Recharge par ID",user:"Recharge par pseudo",email:"Cartes numériques",prod:"Choisir un produit",off:"Offres",order:"Détails de la commande",pick:"Choisissez une offre",lid:"ID joueur / compte",luser:"Nom d’utilisateur",lemail:"Votre e-mail (pour recevoir le code)",hint:"Nous enverrons le code de la carte et son image à cet e-mail.",ph:"Votre numéro de téléphone",payt:"Mode de paiement",rc:"Photo du reçu de paiement (obligatoire)",send:"Envoyer la commande",copy:"Copier",ok:"Fait ✓",warn:"⚠️ Toute commande sans reçu est refusée. Faux reçu = bannissement définitif.",norc:"❌ Commande refusée : le reçu de paiement est obligatoire.",ban:"❌ Désolé, votre commande ne peut pas être acceptée.",share:"Choisissez WhatsApp et envoyez.",wa:"Ouvrez WhatsApp et joignez la photo du reçu dans la discussion. Sans reçu, la commande n’est pas traitée.",inst:"📲 Installer l’application",ios:"📲 Sur iPhone : touchez Partager dans Safari, puis « Sur l’écran d’accueil ».",how:"Comment commander",s1:"Choisir un produit",s2:"Payer et photographier le reçu",s3:"Envoyer la commande",s4:"Recevoir"}};
+var S=window.STORE,$=function(i){return document.getElementById(i)},sel={p:0,o:0,y:0},cat="all",lg="ar",lt="";
+try{lg=localStorage.getItem("aks_lg")||"ar"}catch(e){}
+var IC={id:"🆔",user:"👤",email:"✉️"},FK={id:"lid",user:"luser",email:"lemail"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function img(u){return /^(data:image\/|https:\/\/|images\/)/.test(u||"")?u:""}
+function pt(p){return p&&p.type||"id"}
 function say(t){$("msg").textContent=t}
-function top_(){var b=img(S.bg),l=img(S.logo);
+function top_(){var b=img(S.bg),l=img(S.logo),t=T[lg];
  $("hero").style.backgroundImage=b?'linear-gradient(#0008,#000b),url("'+b+'")':"";
- $("hero").innerHTML=(l?'<img class="logo" src="'+l+'" alt="">':'<div class="logo ph">☁️</div>')+'<h1>'+esc(S.name)+'</h1><p>شحن ألعاب وتطبيقات • سريع وموثوق</p>'}
-function shop(){var P=S.products[sel.p];
- $("shop").innerHTML='<div class="grid">'+S.products.map(function(p,i){return '<div class="card pc'+(i==sel.p?' on':'')+'" data-p="'+i+'">'+(img(p.img)?'<img src="'+img(p.img)+'" alt="">':'<div class="ph">🎮</div>')+'<b>'+esc(p.name)+'</b></div>'}).join("")+'</div>'+
- (P?'<h3>العروض</h3><div class="chips">'+P.offers.map(function(o,j){return '<button type="button" class="chip'+(j==sel.o?' on':'')+'" data-o="'+j+'">'+esc(o.label)+'<span>'+esc(o.price)+'</span></button>'}).join("")+'</div>':'')}
-function pay(){$("pay").innerHTML=S.pays.map(function(p,i){return '<div class="card pay'+(i==sel.y?' on':'')+'" data-y="'+i+'"><div style="flex:1"><b>'+esc(p.name)+'</b><code>'+esc(p.value)+'</code></div><button type="button" class="sm" data-c="'+i+'">نسخ</button></div>'}).join("")}
-function sum(){var P=S.products[sel.p],o=P&&P.offers[sel.o];$("sum").textContent=o?"✅ "+P.name+" — "+o.label+" — "+o.price:"اختار عرض";chk()}
-function chk(){$("go").disabled=!(S.products[sel.p]&&S.products[sel.p].offers[sel.o]&&S.pays[sel.y]&&$("pid").value.trim()&&$("ph").value.trim()&&$("rc").files.length)}
-["pid","ph","rc"].forEach(function(i){$(i).addEventListener("input",chk);$(i).addEventListener("change",chk)});
+ $("hero").innerHTML=(l?'<img class="logo" src="'+l+'" alt="">':'<div class="logo ph">☁️</div>')+'<h1>'+esc(S.name)+'</h1><p>'+t.tag+'</p>';
+ $("bdg").innerHTML=[["⚡","b1"],["🔒","b2"],["💬","b3"],["🏷️","b4"]].map(function(x){return '<div><span>'+x[0]+'</span>'+t[x[1]]+'</div>'}).join("");
+ $("how").innerHTML=[["🛍️","s1"],["🧾","s2"],["📤","s3"],["✅","s4"]].map(function(x){return '<div><span>'+x[0]+'</span>'+t[x[1]]+'</div>'}).join("")}
+function tabs(){var t=T[lg];$("tabs").innerHTML=[["all","✨"],["id","🎮"],["user","📱"],["email","💳"]].filter(function(x){return x[0]=="all"||S.products.some(function(p){return pt(p)==x[0]})}).map(function(x){return '<button type="button" class="tab'+(cat==x[0]?' on':'')+'" data-t="'+x[0]+'">'+x[1]+' '+t[x[0]]+'</button>'}).join("")}
+function shop(){var P=S.products[sel.p],t=T[lg];
+ $("shop").innerHTML='<div class="grid">'+S.products.map(function(p,i){return cat=="all"||pt(p)==cat?'<div class="card pc'+(i==sel.p?' on':'')+'" data-p="'+i+'"><span class="tb">'+IC[pt(p)]+'</span>'+(img(p.img)?'<img src="'+img(p.img)+'" alt="">':'<div class="ph">🎮</div>')+'<b>'+esc(p.name)+'</b></div>':''}).join("")+'</div>'+
+ (P?'<h3>🏷️ '+t.off+'</h3><div class="chips">'+P.offers.map(function(o,j){return '<button type="button" class="chip'+(j==sel.o?' on':'')+'" data-o="'+j+'">'+esc(o.label)+'<span>'+esc(o.price)+'</span></button>'}).join("")+'</div>':'')}
+function pay(){$("pay").innerHTML=S.pays.map(function(p,i){return '<div class="card pay'+(i==sel.y?' on':'')+'" data-y="'+i+'"><div style="flex:1"><b>'+esc(p.name)+'</b><code>'+esc(p.value)+'</code></div><button type="button" class="sm" data-c="'+i+'">'+T[lg].copy+'</button></div>'}).join("")}
+function fld(){var P=S.products[sel.p],ty=pt(P),t=T[lg],f=$("fv");
+ $("fl").textContent=IC[ty]+" "+t[FK[ty]];
+ if(lt!==ty){f.value="";lt=ty}
+ f.type=ty=="email"?"email":"text";f.inputMode=ty=="email"?"email":"text";f.setAttribute("autocapitalize","none");
+ f.placeholder=ty=="user"?"@username":ty=="email"?"name@example.com":"123456789";
+ $("hn").textContent=ty=="email"?t.hint:""}
+function sum(){var P=S.products[sel.p],o=P&&P.offers[sel.o];$("sum").textContent=o?"✅ "+P.name+" — "+o.label+" — "+o.price:T[lg].pick;chk()}
+function chk(){var P=S.products[sel.p],v=$("fv").value.trim();$("go").disabled=!(P&&P.offers[sel.o]&&S.pays[sel.y]&&v&&(pt(P)!="email"||v.indexOf("@")>0)&&$("ph").value.trim()&&$("rc").files.length)}
+function tr(){var t=T[lg];document.documentElement.lang=lg;document.documentElement.dir=lg=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t[e.dataset.i]});
+ $("lgs").innerHTML=["ar","en","fr"].map(function(l){return '<button type="button" class="lg'+(l==lg?' on':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</button>'}).join("");
+ $("ih").textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?t.ios:"";
+ top_();tabs();shop();pay();fld();sum()}
+["fv","ph","rc"].forEach(function(i){$(i).addEventListener("input",chk);$(i).addEventListener("change",chk)});
+$("lgs").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;lg=b.dataset.l;try{localStorage.setItem("aks_lg",lg)}catch(x){}tr()});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b){cat=b.dataset.t;tabs();shop()}});
 $("shop").addEventListener("click",function(e){var p=e.target.closest("[data-p]"),o=e.target.closest("[data-o]");
- if(p){sel.p=+p.dataset.p;sel.o=0}else if(o)sel.o=+o.dataset.o;else return;shop();sum()});
+ if(p){sel.p=+p.dataset.p;sel.o=0}else if(o)sel.o=+o.dataset.o;else return;shop();fld();sum()});
 $("pay").addEventListener("click",function(e){var c=e.target.closest("[data-c]");
- if(c){try{navigator.clipboard.writeText(S.pays[+c.dataset.c].value);c.textContent="تم ✓"}catch(x){}return}
+ if(c){try{navigator.clipboard.writeText(S.pays[+c.dataset.c].value);c.textContent=T[lg].ok}catch(x){}return}
  var y=e.target.closest("[data-y]");if(y){sel.y=+y.dataset.y;pay();chk()}});
 function dg(s){return String(s).replace(/\D/g,"")}
-function isBanned(id,ph){var a=dg(id),b=dg(ph).slice(-9);return S.banned.some(function(x){var d=dg(x);return d&&(d===a||(b&&d.slice(-9)===b))})}
-$("f").addEventListener("submit",async function(e){e.preventDefault();
- var id=$("pid").value.trim(),ph=$("ph").value.trim(),f=$("rc").files[0];
- if(!f){say("❌ الطلب مرفوض: لازم وصل الدفع.");return}
- if(isBanned(id,ph)){say("❌ عذراً، لا يمكن قبول طلبك.");return}
- var P=S.products[sel.p],o=P.offers[sel.o],y=S.pays[sel.y];
- var t="طلب جديد - "+S.name+"\nالتطبيق: "+P.name+"\nالعرض: "+o.label+" ("+o.price+")\nID: "+id+"\nالهاتف: "+ph+"\nالدفع: "+y.name+"\n(وصل الدفع مرفق)";
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});say("اختر واتساب وأرسل.");return}}catch(x){}
- window.open("https://wa.me/"+dg(S.wa)+"?text="+encodeURIComponent(t),"_blank");
- say("افتح واتساب وارفق صورة الوصل في المحادثة، الطلب لا يتم بدونها.")});
-top_();shop();pay();sum();
-var tp=0,tt=0;$("hero").style.userSelect="none";$("hero").addEventListener("click",function(){var n=Date.now();tp=(n-tt<1500)?tp+1:1;tt=n;if(tp>=5)location.href="admin.html"});
+function nm(s){return String(s).trim().toLowerCase().replace(/^@/,"")}
+function isBanned(v,ph){var a=nm(v),dv=dg(v),b=dg(ph).slice(-9);return S.banned.some(function(x){var n=nm(x),d=dg(x);return(n&&n===a)||(d&&((dv&&d===dv)||(b&&d.slice(-9)===b)))})}
+$("f").addEventListener("submit",async function(e){e.preventDefault();var t=T[lg],A=T.ar;
+ var v=$("fv").value.trim(),ph=$("ph").value.trim(),f=$("rc").files[0];
+ if(!f){say(t.norc);return}
+ if(isBanned(v,ph)){say(t.ban);return}
+ var P=S.products[sel.p],o=P.offers[sel.o],y=S.pays[sel.y],ty=pt(P);
+ var m="طلب جديد - "+S.name+"\nالمنتج: "+P.name+"\nالعرض: "+o.label+" ("+o.price+")\n"+({id:"ID",user:"Username",email:"Email"})[ty]+": "+v+"\nالهاتف: "+ph+"\nالدفع: "+y.name+"\n(وصل الدفع مرفق)";
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:m});say(t.share);return}}catch(x){}
+ window.open("https://wa.me/"+dg(S.wa)+"?text="+encodeURIComponent(m),"_blank");say(t.wa)});
+tr();
 var dp=null,sa=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!sa)$("inst").style.display="block"});
 $("ib").addEventListener("click",function(){if(dp){dp.prompt();dp=null;$("inst").style.display="none"}});
-if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$("inst").style.display="block";$("ib").style.display="none";$("ih").textContent="📲 في آيفون: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»."}
+if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$("inst").style.display="block";$("ib").style.display="none"}
+var tp=0,tt=0;$("hero").style.userSelect="none";$("hero").addEventListener("click",function(){var n=Date.now();tp=(n-tt<1500)?tp+1:1;tt=n;if(tp>=5)location.href="admin.html"});
 </script>
 </body>
 </html>
