@@ -14,6 +14,7 @@
 label{font-size:.88rem;color:var(--mute)}
 input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin:3px 0 8px}
 .row{display:flex;gap:6px;align-items:center}.row input{margin:3px 0}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin:3px 0 8px}
 button{font:inherit;cursor:pointer}.sm{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;width:100%}
 .pv{max-width:90px;max-height:90px;display:block;margin:4px 0;border-radius:8px}.note{color:var(--mute);font-size:.9rem}
@@ -39,10 +40,11 @@ function pv(u){return /^data:image\//.test(u||"")?'<img class="pv" src="'+u+'" a
 function setP(path,v){var k=path.split("."),o=S;for(var i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
 function inp(p,v,ph){return '<input data-f="'+p+'" value="'+esc(v)+'" placeholder="'+(ph||"")+'">'}
 function comp(file,max){return new Promise(function(res){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL(file.type=="image/png"?"image/png":"image/jpeg",.85))};i.src=r.result};r.readAsDataURL(file)})}
+function tsel(i,p){var c=p.type||"id";return '<label>نوع الطلب</label><select data-f="products.'+i+'.type">'+[["id","🆔 شحن بالـ ID (ألعاب)"],["user","👤 شحن باليوزر (تطبيقات)"],["email","✉️ بطاقة رقمية (إيميل)"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]==c?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select>'}
 function adm(){var h='<div class="card"><b>المتجر</b><label>رقم واتساب (دولي بدون +)</label>'+inp("wa",S.wa)+
  '<label>صورة المتجر (اختياري)</label>'+pv(S.logo)+'<input type="file" accept="image/*" data-up="logo:300"><button class="sm" data-x="clr:logo">حذف</button>'+
  '<br><label>صورة الخلفية (اختياري)</label>'+pv(S.bg)+'<input type="file" accept="image/*" data-up="bg:1000"><button class="sm" data-x="clr:bg">حذف</button></div><h3>التطبيقات والعروض</h3>';
- S.products.forEach(function(p,i){h+='<div class="box">'+inp("products."+i+".name",p.name,"اسم التطبيق")+'<label>صورة التطبيق</label>'+pv(p.img)+'<input type="file" accept="image/*" data-up="products.'+i+'.img:500">';
+ S.products.forEach(function(p,i){h+='<div class="box">'+inp("products."+i+".name",p.name,"اسم التطبيق")+tsel(i,p)+'<label>صورة التطبيق</label>'+pv(p.img)+'<input type="file" accept="image/*" data-up="products.'+i+'.img:500">';
   p.offers.forEach(function(o,j){h+='<div class="row">'+inp("products."+i+".offers."+j+".label",o.label,"العرض")+inp("products."+i+".offers."+j+".price",o.price,"السعر")+'<button class="sm" data-x="do:'+i+':'+j+'">✕</button></div>'});
   h+='<button class="sm" data-x="ao:'+i+'">+ عرض</button> <button class="sm" data-x="dp:'+i+'">🗑 حذف التطبيق</button></div>'});
  h+='<button class="sm" data-x="ap">+ تطبيق / لعبة</button><h3>طرق الدفع</h3>';
@@ -58,7 +60,7 @@ $("adm").addEventListener("click",function(e){var b=e.target.closest("[data-x]")
  else if(a[0]=="do")S.products[a[1]].offers.splice(a[2],1);
  else if(a[0]=="ao")S.products[a[1]].offers.push({label:"عرض جديد",price:"0 دج"});
  else if(a[0]=="dp")S.products.splice(a[1],1);
- else if(a[0]=="ap")S.products.push({name:"تطبيق جديد",img:"",offers:[]});
+ else if(a[0]=="ap")S.products.push({name:"تطبيق جديد",type:"id",img:"",offers:[]});
  else if(a[0]=="dy")S.pays.splice(a[1],1);
  else if(a[0]=="ay")S.pays.push({name:"طريقة جديدة",value:""});
  else if(a[0]=="db")S.banned.splice(a[1],1);
