@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer}.sm{background:var(--bg);color:var(--text);bo
 <br><button class="btn" id="pub">🚀 حفظ ونشر مباشرة</button><br><br><button class="sm" id="dl">💾 نسخة احتياطية (data.js)</button>
 </div><div id="msg" class="note"></div>
 </div>
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 var S=window.STORE,$=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
