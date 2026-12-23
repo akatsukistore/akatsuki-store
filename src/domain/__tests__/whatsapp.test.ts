@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import type { OrderSubmission } from "../types";
+import {
+  buildWhatsAppOrderUrl,
+  formatOrderMessage,
+  normalizeWhatsAppNumber,
+} from "../whatsapp";
+
+const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
+const DASH_PUNCTUATION_PATTERN = /[\u2013\u2014]/;
+
+const baseOrder: OrderSubmission = {
+  productName: "Free Fire",
+  offerLabel: "110 Diamonds",
+  offerPrice: "290 DA",
+  fulfillmentType: "id",
+  accountIdentifier: "5123456789",
+  customerPhone: "0550123456",
+  paymentMethodName: "BaridiMob",
+  receiptFileName: "receipt-baridimob.jpg",
+};
+
+describe("whatsapp", () => {
+  it("normalizes local 10-digit Algerian numbers starting with 0 to 213", () => {
+    expect(normalizeWhatsAppNumber("0658613828")).toBe("213658613828");
+    expect(normalizeWhatsAppNumber("06 58 61 38 28")).toBe("213658613828");
+  });
+
+  it("preserves international numbers and strips 00 prefix", () => {
+    expect(normalizeWhatsAppNumber("+213 658 613 828")).toBe("213658613828");
+    expect(normalizeWhatsAppNumber("00213658613828")).toBe("213658613828");
+  });
+
+  it("formats structured multi-line order messages without emojis or em dashes", () => {
+    const idMessage = formatOrderMessage(baseOrder);
+    expect(idMessage).toContain("Product: Free Fire");
+    expect(idMessage).toContain("Offer: 110 Diamonds");
+    expect(idMessage).toContain("Price: 290 DA");
+    expect(idMessage).toContain("Player ID: 5123456789");
+    expect(idMessage).toContain("Phone: 0550123456");
+    expect(idMessage).toContain("Payment Method: BaridiMob");
+    expect(idMessage).toContain("Receipt: receipt-baridimob.jpg");
+    expect(EMOJI_PATTERN.test(idMessage)).toBe(false);
+    expect(DASH_PUNCTUATION_PATTERN.test(idMessage)).toBe(false);
+
+    const userMessage = formatOrderMessage({
+      ...baseOrder,
+      fulfillmentType: "user",
+      accountIdentifier: "akatsuki_player",
+    });
+    expect(userMessage).toContain("Username: akatsuki_player");
+
+    const emailMessage = formatOrderMessage({
+      ...baseOrder,
+      fulfillmentType: "email",
+      accountIdentifier: "gamer@example.com",
+    });
+    expect(emailMessage).toContain("Email: gamer@example.com");
+  });
+
+  it("builds a properly encoded wa.me URL", () => {
+    const url = buildWhatsAppOrderUrl("0658613828", baseOrder);
+    expect(url.startsWith("https://wa.me/213658613828?text=")).toBe(true);
+    const decoded = decodeURIComponent(url.split("?text=")[1] ?? "");
+    expect(decoded).toBe(formatOrderMessage(baseOrder));
+  });
+});

@@ -1,0 +1,78 @@
+import { z } from "zod";
+import { sanitizeAssetUrl } from "./catalog";
+import type { StoreData } from "./types";
+
+const safeAssetUrlSchema = z
+  .string()
+  .trim()
+  .min(1, "Asset URL is required")
+  .refine((value) => sanitizeAssetUrl(value).length > 0, {
+    message: "Asset URL must be a safe /assets/ path, https:// URL, or base64 image",
+  });
+
+export const fulfillmentTypeSchema = z.enum(["id", "user", "email"]);
+
+export const offerSchema = z.object({
+  id: z.string().trim().min(1, "Offer ID is required"),
+  label: z.string().trim().min(1, "Offer label is required"),
+  price: z.string().trim().min(1, "Offer price is required"),
+});
+
+export const productSchema = z.object({
+  id: z.string().trim().min(1, "Product ID is required"),
+  name: z.string().trim().min(1, "Product name is required"),
+  publisher: z.string().trim().min(1, "Publisher is required"),
+  fulfillmentType: fulfillmentTypeSchema,
+  imageUrl: safeAssetUrlSchema,
+  offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
+});
+
+export const paymentMethodSchema = z.object({
+  id: z.string().trim().min(1, "Payment method ID is required"),
+  name: z.string().trim().min(1, "Payment method name is required"),
+  accountLabel: z.string().trim().min(1, "Account label is required"),
+  value: z.string().trim().min(1, "Account value is required"),
+});
+
+export const storeDataSchema = z.object({
+  schemaVersion: z.number().int().positive("Schema version must be positive"),
+  name: z.string().trim().min(1, "Store name is required"),
+  whatsapp: z.string().trim().min(1, "WhatsApp number is required"),
+  logoUrl: safeAssetUrlSchema,
+  backdropUrl: safeAssetUrlSchema,
+  products: z.array(productSchema),
+  paymentMethods: z.array(paymentMethodSchema),
+  bannedIdentifiers: z.array(z.string().trim().min(1)),
+});
+
+export type ParseStoreDataResult =
+  | {
+      readonly success: true;
+      readonly data: StoreData;
+    }
+  | {
+      readonly success: false;
+      readonly error: string;
+      readonly issues: readonly string[];
+    };
+
+export function parseStoreData(input: unknown): ParseStoreDataResult {
+  const result = storeDataSchema.safeParse(input);
+  if (result.success) {
+    return {
+      success: true,
+      data: result.data,
+    };
+  }
+
+  const issues = result.error.issues.map((issue) => {
+    const path = issue.path.length > 0 ? `${issue.path.join(".")}: ` : "";
+    return `${path}${issue.message}`;
+  });
+
+  return {
+    success: false,
+    error: issues[0] ?? "Invalid store data schema",
+    issues,
+  };
+}

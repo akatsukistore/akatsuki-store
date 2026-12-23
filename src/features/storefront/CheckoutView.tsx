@@ -1,0 +1,119 @@
+import type { ReactElement } from "react";
+import { ArrowLeftIcon } from "@/components/Icons";
+import { sanitizeAssetUrl } from "@/domain/catalog";
+import type { PaymentMethod, Product } from "@/domain/types";
+import { useI18n } from "@/i18n/I18nContext";
+import { OrderManifestForm } from "./OrderManifestForm";
+import { isLatinLeading } from "./storefrontUtils";
+
+export interface CheckoutViewProps {
+  product: Product;
+  offerIndex: number;
+  paymentMethods: readonly PaymentMethod[];
+  bannedIdentifiers: readonly string[];
+  storeWhatsapp: string;
+  onChangePack: (productId: string) => void;
+}
+
+export function CheckoutView({
+  product,
+  offerIndex,
+  paymentMethods,
+  bannedIdentifiers,
+  storeWhatsapp,
+  onChangePack,
+}: CheckoutViewProps): ReactElement {
+  const { t } = useI18n();
+  const safeOfferIndex = product.offers[offerIndex] ? offerIndex : 0;
+  const selectedOffer = product.offers[safeOfferIndex] ?? null;
+  const safeCoverUrl = sanitizeAssetUrl(product.imageUrl);
+  const isProductLatin = isLatinLeading(product.name);
+
+  return (
+    <div className="sf-checkout-view">
+      <div className="sf-checkout-bar">
+        <div className="sf-checkout-bar__inner">
+          <button
+            type="button"
+            className="sf-back-btn"
+            onClick={() => {
+              onChangePack(product.id);
+            }}
+          >
+            <ArrowLeftIcon size={16} />
+            <span>{t("nav.changePack")}</span>
+          </button>
+
+          <div className="sf-checkout-context">
+            <div className="sf-checkout-context__item">
+              <span className="sf-checkout-context__thumb-wrap">
+                {safeCoverUrl ? (
+                  <img
+                    src={safeCoverUrl}
+                    alt={product.name}
+                    className="sf-checkout-context__thumb"
+                    width={44}
+                    height={44}
+                  />
+                ) : (
+                  <span
+                    className="sf-checkout-context__thumb-fallback"
+                    aria-hidden="true"
+                  />
+                )}
+              </span>
+              <div className="sf-checkout-context__text">
+                <span className="sf-checkout-context__game">
+                  {isProductLatin ? (
+                    <span className="ltr-value">{product.name}</span>
+                  ) : (
+                    product.name
+                  )}
+                </span>
+                <span className="sf-checkout-context__pack">
+                  {selectedOffer ? (
+                    isLatinLeading(selectedOffer.label) ? (
+                      <span className="ltr-value">{selectedOffer.label}</span>
+                    ) : (
+                      selectedOffer.label
+                    )
+                  ) : (
+                    t("order.summaryMissing")
+                  )}
+                </span>
+              </div>
+            </div>
+
+            {selectedOffer ? (
+              <strong className="sf-checkout-context__price ltr-value tabular-nums">
+                {selectedOffer.price}
+              </strong>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      <section
+        className="sf-checkout-sheet"
+        data-surface="light"
+        aria-labelledby="sf-checkout-heading"
+      >
+        <div className="sf-checkout-col">
+          <h1 id="sf-checkout-heading" className="sf-checkout-heading">
+            {t("checkout.title")}
+          </h1>
+
+          <OrderManifestForm
+            headingId="sf-checkout-heading"
+            product={product}
+            selectedOffer={selectedOffer}
+            selectedOfferIndex={safeOfferIndex}
+            paymentMethods={paymentMethods}
+            bannedIdentifiers={bannedIdentifiers}
+            storeWhatsapp={storeWhatsapp}
+          />
+        </div>
+      </section>
+    </div>
+  );
+}
