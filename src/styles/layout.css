@@ -1,0 +1,517 @@
+/* Visually hidden utility for screen readers */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessible skip-to-main-content link */
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  background-color: var(--surface-obsidian);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--accent-crimson);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Tabular numeral alignment for prices, IDs, and counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Isolated LTR rendering for Player IDs, RIP account numbers, phone numbers, and Latin wordmarks inside RTL */
+.ltr-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Directional SVG icon mirroring in Arabic RTL */
+.icon-directional {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Shared StatusBanner component styles */
+@keyframes status-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes status-banner-reduced {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.status-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius-sharp);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  animation: status-banner-in 200ms var(--ease-out-expo) backwards;
+}
+
+.status-banner__content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+.status-banner__icon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+}
+
+.status-banner__message {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.status-banner__action {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  margin-block: calc(var(--space-1) * -1);
+  background-color: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sharp);
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  transition: background-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo);
+}
+
+.status-banner__action:hover {
+  background-color: currentColor;
+}
+
+.status-banner__action-label {
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+/* Light surface status tones */
+.status-banner--light.status-banner--error {
+  background-color: var(--accent-crimson-tint-light);
+  border-color: var(--status-error-border-light);
+  color: var(--status-error-light);
+}
+
+.status-banner--light.status-banner--error .status-banner__action:hover .status-banner__action-label {
+  color: var(--ink-on-crimson);
+}
+
+.status-banner--light.status-banner--success {
+  background-color: var(--status-success-tint-light);
+  border-color: var(--status-success-border-light);
+  color: var(--status-success-light);
+}
+
+.status-banner--light.status-banner--success .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-paper);
+}
+
+.status-banner--light.status-banner--warning {
+  background-color: var(--status-warn-tint-light);
+  border-color: var(--status-warn-border-light);
+  color: var(--status-warn-light);
+}
+
+.status-banner--light.status-banner--warning .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-paper);
+}
+
+.status-banner--light.status-banner--info {
+  background-color: var(--surface-stone);
+  border-color: var(--border-bone-strong);
+  color: var(--ink-on-light);
+}
+
+.status-banner--light.status-banner--info .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-paper);
+}
+
+/* Dark surface status tones */
+.status-banner--dark.status-banner--error {
+  background-color: var(--accent-crimson-tint-dark);
+  border-color: var(--status-error-border-dark);
+  color: var(--status-error-dark);
+}
+
+.status-banner--dark.status-banner--error .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-obsidian);
+}
+
+.status-banner--dark.status-banner--success {
+  background-color: var(--status-success-tint-dark);
+  border-color: var(--status-success-border-dark);
+  color: var(--status-success-dark);
+}
+
+.status-banner--dark.status-banner--success .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-obsidian);
+}
+
+.status-banner--dark.status-banner--warning {
+  background-color: var(--status-warn-tint-dark);
+  border-color: var(--status-warn-border-dark);
+  color: var(--status-warn-dark);
+}
+
+.status-banner--dark.status-banner--warning .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-obsidian);
+}
+
+.status-banner--dark.status-banner--info {
+  background-color: var(--surface-carbon-raised);
+  border-color: var(--border-obsidian-strong);
+  color: var(--ink-on-dark);
+}
+
+.status-banner--dark.status-banner--info .status-banner__action:hover .status-banner__action-label {
+  color: var(--surface-obsidian);
+}
+
+/* ErrorBoundary recovery surface */
+.error-boundary {
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-8);
+  padding-inline: var(--space-4);
+  background-color: var(--surface-obsidian);
+  color: var(--ink-on-dark);
+}
+
+.error-boundary__card {
+  inline-size: min(100%, 480px);
+  background-color: var(--surface-bone);
+  color: var(--ink-on-light);
+  border: 1px solid var(--border-bone-strong);
+  border-radius: var(--radius-sharp);
+  padding-block: var(--space-8);
+  padding-inline: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.error-boundary__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.error-boundary__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  flex-shrink: 0;
+  background-color: var(--accent-crimson-tint-light);
+  border: 1px solid var(--status-error-border-light);
+  border-radius: var(--radius-sharp);
+  color: var(--status-error-light);
+}
+
+.error-boundary__title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--ink-on-light);
+}
+
+.error-boundary__body {
+  font-size: 0.9375rem;
+  color: var(--ink-on-light-muted);
+  line-height: 1.55;
+}
+
+.error-boundary__detail {
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3);
+  background-color: var(--surface-stone);
+  border: 1px solid var(--border-bone);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-on-light);
+  overflow-wrap: anywhere;
+}
+
+.error-boundary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-block-start: var(--space-2);
+}
+
+.error-boundary__reload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target-min);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  background-color: var(--accent-crimson);
+  color: var(--ink-on-crimson);
+  border: 1px solid var(--accent-crimson);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  transition: background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.error-boundary__reload:hover {
+  background-color: var(--accent-crimson-hover);
+  border-color: var(--accent-crimson-hover);
+}
+
+.error-boundary__reload:active {
+  background-color: var(--accent-crimson-active);
+  border-color: var(--accent-crimson-active);
+}
+
+/* Minimal route transition shell for lazy-loaded views */
+.route-loading {
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-8);
+  padding-inline: var(--space-4);
+  background-color: var(--surface-obsidian);
+  color: var(--ink-on-dark);
+}
+
+.route-loading__card {
+  inline-size: min(100%, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  padding-inline: var(--space-6);
+  background-color: var(--surface-bone);
+  color: var(--ink-on-light);
+  border: 1px solid var(--border-bone-strong);
+  border-radius: var(--radius-sharp);
+}
+
+.route-loading__brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--ink-on-light);
+}
+
+.route-loading__status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-on-light-muted);
+}
+
+.route-loading__bar {
+  block-size: 3px;
+  inline-size: 100%;
+  background-color: var(--surface-stone);
+  overflow: hidden;
+}
+
+.route-loading__bar-fill {
+  block-size: 100%;
+  inline-size: 40%;
+  background-color: var(--accent-crimson);
+}
+
+/* Native View Transitions: shared-element game artwork morph + RTL-aware root choreography */
+@keyframes vt-root-out-start {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes vt-root-out-end {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+@keyframes vt-root-in-end {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vt-root-in-start {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vt-root-swap-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-root-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-group(active-game-cover) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-out-expo);
+  z-index: 2;
+}
+
+::view-transition-old(active-game-cover),
+::view-transition-new(active-game-cover) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  overflow: clip;
+  border-radius: var(--radius-sharp);
+}
+
+:root[data-nav-dir="forward"]::view-transition-old(root) {
+  animation: vt-root-out-start 180ms ease-out both;
+}
+
+:root[data-nav-dir="forward"]::view-transition-new(root) {
+  animation: vt-root-in-end 300ms var(--ease-out-expo) both;
+}
+
+:root[data-nav-dir="back"]::view-transition-old(root) {
+  animation: vt-root-out-end 180ms ease-out both;
+}
+
+:root[data-nav-dir="back"]::view-transition-new(root) {
+  animation: vt-root-in-start 300ms var(--ease-out-expo) both;
+}
+
+:root[dir="rtl"][data-nav-dir="forward"]::view-transition-old(root) {
+  animation: vt-root-out-end 180ms ease-out both;
+}
+
+:root[dir="rtl"][data-nav-dir="forward"]::view-transition-new(root) {
+  animation: vt-root-in-start 300ms var(--ease-out-expo) both;
+}
+
+:root[dir="rtl"][data-nav-dir="back"]::view-transition-old(root) {
+  animation: vt-root-out-start 180ms ease-out both;
+}
+
+:root[dir="rtl"][data-nav-dir="back"]::view-transition-new(root) {
+  animation: vt-root-in-end 300ms var(--ease-out-expo) both;
+}
+
+:root[data-nav-dir="swap"]::view-transition-old(root) {
+  animation: vt-root-swap-out 160ms ease-out both;
+}
+
+:root[data-nav-dir="swap"]::view-transition-new(root) {
+  animation: vt-root-swap-in 240ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+
+  .status-banner {
+    animation: status-banner-reduced 120ms ease-out backwards;
+  }
+}

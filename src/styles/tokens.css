@@ -1,0 +1,151 @@
+:root {
+  /* Obsidian lookbook plate tokens */
+  --surface-obsidian: #09090b;
+  --surface-carbon: #121215;
+  --surface-carbon-raised: #18181d;
+  --border-obsidian: #24242b;
+  --border-obsidian-strong: #383842;
+  --ink-on-dark: #f5f3ef;
+  --ink-on-dark-muted: #a6a39d;
+
+  /* Warm-bone drop sheet tokens */
+  --surface-bone: #f2efe9;
+  --surface-stone: #e6e1d8;
+  --surface-paper: #faf8f4;
+  --border-bone: #d2ccc2;
+  --border-bone-strong: #878075;
+  --ink-on-light: #0d0d10;
+  --ink-on-light-muted: #4e4b45;
+
+  /* Akatsuki lacquer crimson and semantic status tokens */
+  --accent-crimson: #c81922;
+  --accent-crimson-hover: #a8141c;
+  --accent-crimson-active: #8c1017;
+  --accent-crimson-tint-light: #f9e6e7;
+  --accent-crimson-tint-dark: #2a1013;
+  --ink-on-crimson: #ffffff;
+
+  --status-error-light: #a6141b;
+  --status-error-dark: #ff6b72;
+  --status-error-border-light: #d99da0;
+  --status-error-border-dark: #6e262d;
+
+  --status-success-light: #165e3a;
+  --status-success-dark: #5bd695;
+  --status-success-tint-light: #e5f2ea;
+  --status-success-tint-dark: #0f2419;
+  --status-success-border-light: #9cc7ad;
+  --status-success-border-dark: #24593d;
+
+  --status-warn-light: #8a5108;
+  --status-warn-dark: #f0ab4c;
+  --status-warn-tint-light: #f8efe0;
+  --status-warn-tint-dark: #261b0c;
+  --status-warn-border-light: #d9ba85;
+  --status-warn-border-dark: #6b4917;
+
+  /* Typography tokens */
+  --font-display-latin: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body-latin: "Archivo", system-ui, sans-serif;
+  --font-display-ar: "Cairo", "Noto Sans Arabic", sans-serif;
+  --font-body-ar: "Noto Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-display: var(--font-display-latin);
+  --font-body: var(--font-body-latin);
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.06em;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+
+  /* Architectural geometry */
+  --radius-sharp: 2px;
+  --radius-none: 0px;
+  --touch-target-min: 44px;
+  --topbar-height: 56px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+
+  /* Native browser surface theming */
+  color-scheme: dark;
+  caret-color: var(--accent-crimson);
+}
+
+/* Automatic Arabic script switching */
+html[lang="ar"] {
+  --font-display: var(--font-display-ar);
+  --font-body: var(--font-body-ar);
+  --tracking-display: 0em;
+  --tracking-label: 0em;
+}
+
+/* Browser surfaces themed from palette */
+::selection {
+  background-color: var(--accent-crimson);
+  color: var(--ink-on-crimson);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 2px;
+}
+
+/* Thin architectural scrollbars (obsidian default, stone override on light surfaces) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-obsidian-strong) var(--surface-obsidian);
+}
+
+[data-surface="light"] {
+  color-scheme: light;
+  scrollbar-color: var(--border-bone-strong) var(--surface-bone);
+}
+
+*::-webkit-scrollbar {
+  inline-size: 8px;
+  block-size: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: var(--surface-obsidian);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-obsidian-strong);
+  border-radius: var(--radius-none);
+  border: 2px solid var(--surface-obsidian);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-on-dark-muted);
+}
+
+[data-surface="light"]::-webkit-scrollbar-track,
+[data-surface="light"] *::-webkit-scrollbar-track {
+  background-color: var(--surface-bone);
+}
+
+[data-surface="light"]::-webkit-scrollbar-thumb,
+[data-surface="light"] *::-webkit-scrollbar-thumb {
+  background-color: var(--border-bone-strong);
+  border: 2px solid var(--surface-bone);
+}
+
+[data-surface="light"]::-webkit-scrollbar-thumb:hover,
+[data-surface="light"] *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-on-light-muted);
+}

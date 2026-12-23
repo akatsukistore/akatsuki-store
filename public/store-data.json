@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "akatsuki-Store",
+  "whatsapp": "0658613828",
+  "logoUrl": "/assets/logo.jpg",
+  "backdropUrl": "/assets/akatsuki-cloud-bg.jpg",
+  "products": [
+    {
+      "id": "free-fire",
+      "name": "Free Fire",
+      "publisher": "Garena",
+      "fulfillmentType": "id",
+      "imageUrl": "/assets/free-fire.jpg",
+      "offers": [
+        { "id": "ff-110", "label": "110 Diamonds", "price": "290 DA" },
+        { "id": "ff-231", "label": "231 Diamonds", "price": "580 DA" },
+        { "id": "ff-583", "label": "583 Diamonds", "price": "1,450 DA" },
+        { "id": "ff-weekly", "label": "Weekly Membership", "price": "650 DA" },
+        { "id": "ff-monthly", "label": "Monthly Membership", "price": "3,100 DA" },
+        { "id": "ff-booyah", "label": "Booyah Pass", "price": "600 DA" }
+      ]
+    },
+    {
+      "id": "pubg-mobile",
+      "name": "PUBG Mobile",
+      "publisher": "Krafton",
+      "fulfillmentType": "id",
+      "imageUrl": "/assets/pubg-mobile.jpg",
+      "offers": [
+        { "id": "pubg-120", "label": "120 UC", "price": "650 DA" },
+        { "id": "pubg-325", "label": "325 UC", "price": "1,350 DA" },
+        { "id": "pubg-660", "label": "660 UC", "price": "2,600 DA" },
+        { "id": "pubg-1800", "label": "1,800 UC", "price": "6,200 DA" },
+        { "id": "pubg-3850", "label": "3,850 UC", "price": "11,800 DA" },
+        { "id": "pubg-8100", "label": "8,100 UC", "price": "23,500 DA" }
+      ]
+    },
+    {
+      "id": "yalla-ludo",
+      "name": "Yalla Ludo",
+      "publisher": "Aviva Sun",
+      "fulfillmentType": "id",
+      "imageUrl": "/assets/yalla-ludo.jpg",
+      "offers": [
+        { "id": "yl-68k", "label": "68,500 Gold", "price": "1,300 DA" },
+        { "id": "yl-223k", "label": "223,700 Gold", "price": "2,000 DA" },
+        { "id": "yl-1463k", "label": "1,463,320 Gold", "price": "3,900 DA" },
+        { "id": "yl-830d", "label": "830 Diamonds", "price": "1,000 DA" },
+        { "id": "yl-2320d", "label": "2,320 Diamonds", "price": "2,600 DA" },
+        { "id": "yl-5150d", "label": "5,150 Diamonds", "price": "3,850 DA" },
+        { "id": "yl-13580d", "label": "13,580 Diamonds", "price": "8,700 DA" }
+      ]
+    },
+    {
+      "id": "sugo",
+      "name": "Sugo",
+      "publisher": "Sugo",
+      "fulfillmentType": "id",
+      "imageUrl": "/assets/sugo.jpg",
+      "offers": [
+        { "id": "sugo-1200", "label": "1,200 Coins", "price": "900 DA" },
+        { "id": "sugo-2400", "label": "2,400 Coins", "price": "1,200 DA" },
+        { "id": "sugo-6250", "label": "6,250 Coins", "price": "2,400 DA" },
+        { "id": "sugo-12500", "label": "12,500 Coins", "price": "3,400 DA" }
+      ]
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "baridimob",
+      "name": "BaridiMob",
+      "accountLabel": "BaridiMob RIP",
+      "value": "00799999002298148844"
+    },
+    {
+      "id": "binance",
+      "name": "Binance ID",
+      "accountLabel": "Binance Pay ID",
+      "value": "541429837"
+    },
+    {
+      "id": "bybit",
+      "name": "Bybit ID",
+      "accountLabel": "Bybit UID",
+      "value": "396701175"
+    }
+  ],
+  "bannedIdentifiers": []
+}
