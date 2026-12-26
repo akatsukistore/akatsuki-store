@@ -36,11 +36,14 @@ export const productSchema = z.object({
   offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
 });
 
+export const paymentCurrencySchema = z.enum(["DZD", "USD"]);
+
 export const paymentMethodSchema = z.object({
   id: z.string().trim().min(1, "Payment method ID is required"),
   name: z.string().trim().min(1, "Payment method name is required"),
   accountLabel: z.string().trim().min(1, "Account label is required"),
   value: z.string().trim().min(1, "Account value is required"),
+  currency: paymentCurrencySchema.default("DZD"),
 });
 
 export const storeDataSchema = z.object({
@@ -49,6 +52,10 @@ export const storeDataSchema = z.object({
   whatsapp: z.string().trim().min(1, "WhatsApp number is required"),
   logoUrl: safeAssetUrlSchema,
   backdropUrl: safeAssetUrlSchema,
+  usdRateDzd: z
+    .number()
+    .positive("USD rate must be a positive number")
+    .default(271.99),
   products: z.array(productSchema),
   paymentMethods: z.array(paymentMethodSchema),
   bannedIdentifiers: z.array(z.string().trim().min(1)),

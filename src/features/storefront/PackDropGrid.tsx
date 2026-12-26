@@ -142,6 +142,7 @@ export function PackDropGrid({
                   ) : null}
                 </span>
 
+
                 {isSelected ? (
                   <span className="sf-pack-card__badge">
                     <CheckIcon size={12} />

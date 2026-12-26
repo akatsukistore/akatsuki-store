@@ -667,6 +667,7 @@ export function AdminPage({
                   whatsapp={draft.whatsapp}
                   logoUrl={draft.logoUrl}
                   backdropUrl={draft.backdropUrl}
+                  usdRateDzd={draft.usdRateDzd}
                   onChange={handleSettingsChange}
                 />
               ) : activeSection === "bans" ? (

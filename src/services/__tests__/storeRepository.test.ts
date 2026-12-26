@@ -16,6 +16,7 @@ const validStoreData: StoreData = {
   whatsapp: "0658613828",
   logoUrl: "/assets/logo.jpg",
   backdropUrl: "/assets/akatsuki-cloud-bg.jpg",
+  usdRateDzd: 271.99,
   products: [
     {
       id: "free-fire",
@@ -34,6 +35,7 @@ const validStoreData: StoreData = {
       name: "BaridiMob",
       accountLabel: "BaridiMob RIP",
       value: "00799999002298148844",
+      currency: "DZD",
     },
   ],
   bannedIdentifiers: [],

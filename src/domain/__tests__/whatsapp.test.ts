@@ -36,6 +36,7 @@ describe("whatsapp", () => {
     expect(idMessage).toContain("Product: Free Fire");
     expect(idMessage).toContain("Offer: 110 Diamonds");
     expect(idMessage).toContain("Price: 290 DA");
+    expect(idMessage).toContain("Amount to Pay: 290 DA");
     expect(idMessage).toContain("Player ID: 5123456789");
     expect(idMessage).toContain("Phone: 0550123456");
     expect(idMessage).toContain("Payment Method: BaridiMob");
@@ -56,6 +57,20 @@ describe("whatsapp", () => {
       accountIdentifier: "gamer@example.com",
     });
     expect(emailMessage).toContain("Email: gamer@example.com");
+  });
+
+  it("includes the USD payable amount, DZD equivalent and rate for crypto payments", () => {
+    const message = formatOrderMessage({
+      ...baseOrder,
+      paymentMethodName: "Binance ID",
+      paymentCurrency: "USD",
+      usdAmount: 290 / 271.99,
+      usdRateDzd: 271.99,
+    });
+    expect(message).toContain(
+      "Amount to Pay: 1.066 USD",
+    );
+    expect(message).toContain("Payment Method: Binance ID");
   });
 
   it("builds a properly encoded wa.me URL", () => {

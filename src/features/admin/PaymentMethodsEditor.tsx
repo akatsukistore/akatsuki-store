@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from "react";
 import { CreditCardIcon, PlusIcon, TrashIcon } from "@/components/Icons";
-import type { PaymentMethod } from "@/domain/types";
+import type { PaymentCurrency, PaymentMethod } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { createEmptyPaymentMethod } from "./adminHelpers";
 
@@ -31,6 +31,16 @@ export function PaymentMethodsEditor({
   ): void => {
     const next = paymentMethods.map((method, idx) =>
       idx === index ? { ...method, [field]: value } : method,
+    );
+    onChange(next);
+  };
+
+  const handleCurrencyChange = (
+    index: number,
+    currency: PaymentCurrency,
+  ): void => {
+    const next = paymentMethods.map((method, idx) =>
+      idx === index ? { ...method, currency } : method,
     );
     onChange(next);
   };
@@ -126,6 +136,33 @@ export function PaymentMethodsEditor({
                         handleFieldChange(index, "value", event.target.value);
                       }}
                     />
+                  </div>
+
+                  <div className="admin-field">
+                    <label
+                      htmlFor={`payment-currency-${index}`}
+                      className="admin-field__label"
+                    >
+                      {t("admin.payments.currency")}
+                    </label>
+                    <select
+                      id={`payment-currency-${index}`}
+                      className="admin-input"
+                      value={method.currency ?? "DZD"}
+                      onChange={(event) => {
+                        handleCurrencyChange(
+                          index,
+                          event.target.value as PaymentCurrency,
+                        );
+                      }}
+                    >
+                      <option value="DZD">
+                        {t("admin.payments.currencyDzd")}
+                      </option>
+                      <option value="USD">
+                        {t("admin.payments.currencyUsd")}
+                      </option>
+                    </select>
                   </div>
                 </div>
 

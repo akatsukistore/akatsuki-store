@@ -1,4 +1,5 @@
 import { extractDigits } from "./banCheck";
+import { formatUsdAmount } from "./currency";
 import type { FulfillmentType, OrderSubmission } from "./types";
 
 const ALGERIA_COUNTRY_CODE = "213";
@@ -27,6 +28,13 @@ export function normalizeWhatsAppNumber(raw: string): string {
   return digits;
 }
 
+function payableLine(order: OrderSubmission): string {
+  if (order.paymentCurrency === "USD" && order.usdAmount !== undefined) {
+    return `Amount to Pay: ${formatUsdAmount(order.usdAmount)} USD`;
+  }
+  return `Amount to Pay: ${order.offerPrice.trim()}`;
+}
+
 export function formatOrderMessage(order: OrderSubmission): string {
   const accountLabel = FULFILLMENT_LABELS[order.fulfillmentType];
   const lines = [
@@ -34,6 +42,7 @@ export function formatOrderMessage(order: OrderSubmission): string {
     `Product: ${order.productName.trim()}`,
     `Offer: ${order.offerLabel.trim()}`,
     `Price: ${order.offerPrice.trim()}`,
+    payableLine(order),
     `${accountLabel}: ${order.accountIdentifier.trim()}`,
     `Phone: ${order.customerPhone.trim()}`,
     `Payment Method: ${order.paymentMethodName.trim()}`,

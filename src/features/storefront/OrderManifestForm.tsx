@@ -24,6 +24,10 @@ import {
 } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
 import { validateOrderSubmission } from "@/domain/catalog";
+import {
+  formatUsdAmount,
+  getPayableAmount,
+} from "@/domain/currency";
 import type {
   FulfillmentType,
   Offer,
@@ -51,6 +55,7 @@ export interface OrderManifestFormProps {
   selectedOffer: Offer | null;
   selectedOfferIndex: number;
   paymentMethods: readonly PaymentMethod[];
+  usdRateDzd?: number | undefined;
   bannedIdentifiers: readonly string[];
   storeWhatsapp: string;
 }
@@ -136,6 +141,7 @@ export function OrderManifestForm({
   selectedOffer,
   selectedOfferIndex,
   paymentMethods,
+  usdRateDzd,
   bannedIdentifiers,
   storeWhatsapp,
 }: OrderManifestFormProps): ReactElement {
@@ -256,6 +262,16 @@ export function OrderManifestForm({
   );
   const resolvedPaymentIndex = activePaymentIndex >= 0 ? activePaymentIndex : 0;
   const activePaymentMethod = paymentMethods[resolvedPaymentIndex] ?? null;
+  const payable = selectedOffer
+    ? getPayableAmount(selectedOffer.price, activePaymentMethod, usdRateDzd)
+    : null;
+  const isUsdPayable =
+    payable !== null && payable.currency === "USD" && payable.usdAmount !== null;
+  const payableLabel = selectedOffer
+    ? isUsdPayable
+      ? `${formatUsdAmount(payable.usdAmount as number)} $`
+      : selectedOffer.price
+    : null;
 
   const fulfillmentConfig = FULFILLMENT_CONFIG[product.fulfillmentType];
 
@@ -446,6 +462,12 @@ export function OrderManifestForm({
         accountIdentifier: accountIdentifier.trim(),
         customerPhone: customerPhone.trim(),
         paymentMethodName: activePaymentMethod.name,
+        paymentCurrency: payable?.currency,
+        usdAmount:
+          payable?.currency === "USD" && payable.usdAmount !== null
+            ? payable.usdAmount
+            : undefined,
+        usdRateDzd: payable?.currency === "USD" ? payable.rateDzd : undefined,
         receiptFileName: receiptFile.name,
       });
 
@@ -462,6 +484,7 @@ export function OrderManifestForm({
       receiptFile,
       bannedIdentifiers,
       storeWhatsapp,
+      payable,
     ],
   );
 
@@ -657,6 +680,9 @@ export function OrderManifestForm({
                   >
                     {isActive ? <CheckIcon size={14} /> : null}
                     <span className="ltr-value">{method.name}</span>
+                    <span className="sf-pay-chip__currency" aria-hidden="true">
+                      {method.currency === "USD" ? "$" : "DA"}
+                    </span>
                   </button>
                 );
               })}
@@ -703,6 +729,17 @@ export function OrderManifestForm({
                       : t("order.copyAccount")}
                   </span>
                 </button>
+              </div>
+            ) : null}
+
+            {selectedOffer && payable ? (
+              <div className="sf-pay-amount" aria-live="polite">
+                <span className="sf-pay-amount__label">
+                  {t("order.amountToPay")}
+                </span>
+                <strong className="sf-pay-amount__value ltr-value tabular-nums">
+                  {payableLabel}
+                </strong>
               </div>
             ) : null}
 
@@ -872,7 +909,7 @@ export function OrderManifestForm({
         </span>
           {selectedOffer ? (
             <span className="sf-cta-btn__total ltr-value tabular-nums">
-              {selectedOffer.price}
+              {payableLabel ?? selectedOffer.price}
             </span>
           ) : null}
         </button>

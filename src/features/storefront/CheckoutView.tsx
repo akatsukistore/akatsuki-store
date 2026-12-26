@@ -10,6 +10,7 @@ export interface CheckoutViewProps {
   product: Product;
   offerIndex: number;
   paymentMethods: readonly PaymentMethod[];
+  usdRateDzd?: number | undefined;
   bannedIdentifiers: readonly string[];
   storeWhatsapp: string;
   onChangePack: (productId: string) => void;
@@ -19,6 +20,7 @@ export function CheckoutView({
   product,
   offerIndex,
   paymentMethods,
+  usdRateDzd,
   bannedIdentifiers,
   storeWhatsapp,
   onChangePack,
@@ -108,6 +110,7 @@ export function CheckoutView({
             selectedOffer={selectedOffer}
             selectedOfferIndex={safeOfferIndex}
             paymentMethods={paymentMethods}
+            usdRateDzd={usdRateDzd}
             bannedIdentifiers={bannedIdentifiers}
             storeWhatsapp={storeWhatsapp}
           />

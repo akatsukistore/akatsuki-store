@@ -4,6 +4,7 @@
   "whatsapp": "0658613828",
   "logoUrl": "/assets/logo.jpg",
   "backdropUrl": "/assets/akatsuki-cloud-bg.jpg",
+  "usdRateDzd": 271.99,
   "products": [
     {
       "id": "free-fire",
@@ -78,19 +79,22 @@
       "id": "baridimob",
       "name": "BaridiMob",
       "accountLabel": "BaridiMob RIP",
-      "value": "00799999002298148844"
+      "value": "00799999002298148844",
+      "currency": "DZD"
     },
     {
       "id": "binance",
       "name": "Binance ID",
       "accountLabel": "Binance Pay ID",
-      "value": "541429837"
+      "value": "541429837",
+      "currency": "USD"
     },
     {
       "id": "bybit",
       "name": "Bybit ID",
       "accountLabel": "Bybit UID",
-      "value": "396701175"
+      "value": "396701175",
+      "currency": "USD"
     }
   ],
   "bannedIdentifiers": []

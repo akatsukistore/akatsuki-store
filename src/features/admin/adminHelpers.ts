@@ -20,6 +20,7 @@ export function cloneStoreData(data: StoreData): StoreData {
     whatsapp: data.whatsapp,
     logoUrl: data.logoUrl,
     backdropUrl: data.backdropUrl,
+    usdRateDzd: data.usdRateDzd,
     products: data.products.map((product) => ({
       ...product,
       offers: product.offers.map((offer) => ({ ...offer })),
@@ -94,6 +95,7 @@ export function createEmptyPaymentMethod(
     name: "",
     accountLabel: "",
     value: "",
+    currency: "DZD",
   };
 }
 

@@ -7,12 +7,17 @@ import {
 import { ImageIcon, TrashIcon, UploadIcon } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
 import { sanitizeAssetUrl } from "@/domain/catalog";
+import {
+  convertDzdToUsd,
+  formatUsdAmount,
+  getUsdRateDzd,
+} from "@/domain/currency";
 import type { StoreData } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { compressImageToDataUrl } from "@/services/imageProcessor";
 
 export type StoreSettingsPatch = Partial<
-  Pick<StoreData, "name" | "whatsapp" | "logoUrl" | "backdropUrl">
+  Pick<StoreData, "name" | "whatsapp" | "logoUrl" | "backdropUrl" | "usdRateDzd">
 >;
 
 export interface StoreSettingsPanelProps {
@@ -20,6 +25,7 @@ export interface StoreSettingsPanelProps {
   whatsapp: string;
   logoUrl: string;
   backdropUrl: string;
+  usdRateDzd?: number | undefined;
   onChange: (patch: StoreSettingsPatch) => void;
 }
 
@@ -31,6 +37,7 @@ export function StoreSettingsPanel({
   whatsapp,
   logoUrl,
   backdropUrl,
+  usdRateDzd,
   onChange,
 }: StoreSettingsPanelProps): ReactElement {
   const { t } = useI18n();
@@ -40,6 +47,12 @@ export function StoreSettingsPanel({
   >(null);
   const logoFileInputRef = useRef<HTMLInputElement | null>(null);
   const backdropFileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [rateInput, setRateInput] = useState<string>(() =>
+    String(getUsdRateDzd(usdRateDzd)),
+  );
+  const parsedRate = Number(rateInput.replace(",", "."));
+  const rateIsValid = Number.isFinite(parsedRate) && parsedRate > 0;
 
   const safeLogoUrl = sanitizeAssetUrl(logoUrl);
   const safeBackdropUrl = sanitizeAssetUrl(backdropUrl);
@@ -117,6 +130,39 @@ export function StoreSettingsPanel({
           />
           <span className="admin-field__hint">
             {t("admin.settings.whatsappHint")}
+          </span>
+        </div>
+      </div>
+
+      <div className="admin-form-grid admin-form-grid--two">
+        <div className="admin-field">
+          <label htmlFor="admin-usd-rate" className="admin-field__label">
+            {t("admin.settings.usdRate")}
+          </label>
+          <input
+            id="admin-usd-rate"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.01"
+            className="admin-input admin-input--mono ltr-value tabular-nums"
+            value={rateInput}
+            aria-invalid={!rateIsValid}
+            onChange={(event) => {
+              const next = event.target.value;
+              setRateInput(next);
+              const parsed = Number(next.replace(",", "."));
+              if (Number.isFinite(parsed) && parsed > 0) {
+                onChange({ usdRateDzd: parsed });
+              }
+            }}
+          />
+          <span className="admin-field__hint">
+            {rateIsValid
+              ? t("admin.settings.usdRateHint", {
+                  usd: formatUsdAmount(convertDzdToUsd(300, parsedRate)),
+                })
+              : t("admin.settings.usdRateInvalid")}
           </span>
         </div>
       </div>

@@ -24,11 +24,14 @@ export interface Product {
   offers: Offer[];
 }
 
+export type PaymentCurrency = "DZD" | "USD";
+
 export interface PaymentMethod {
   id: string;
   name: string;
   accountLabel: string;
   value: string;
+  currency?: PaymentCurrency | undefined;
 }
 
 export interface StoreData {
@@ -37,6 +40,7 @@ export interface StoreData {
   whatsapp: string;
   logoUrl: string;
   backdropUrl: string;
+  usdRateDzd?: number | undefined;
   products: Product[];
   paymentMethods: PaymentMethod[];
   bannedIdentifiers: string[];
@@ -50,6 +54,9 @@ export interface OrderSubmission {
   accountIdentifier: string;
   customerPhone: string;
   paymentMethodName: string;
+  paymentCurrency?: PaymentCurrency | undefined;
+  usdAmount?: number | undefined;
+  usdRateDzd?: number | undefined;
   receiptFileName: string;
 }
 

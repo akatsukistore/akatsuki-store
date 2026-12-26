@@ -43,6 +43,10 @@ describe("storeDataSchema", () => {
       "binance",
       "bybit",
     ]);
+    expect(result.data.usdRateDzd).toBe(271.99);
+    expect(
+      result.data.paymentMethods.map((method) => method.currency),
+    ).toEqual(["DZD", "USD", "USD"]);
   });
 
   it("defaults section to games and featured to false for legacy data", () => {
@@ -69,7 +73,14 @@ describe("storeDataSchema", () => {
           ],
         },
       ],
-      paymentMethods: [],
+      paymentMethods: [
+        {
+          id: "legacy-pay",
+          name: "Legacy Pay",
+          accountLabel: "Account",
+          value: "123",
+        },
+      ],
       bannedIdentifiers: [],
     });
 
@@ -77,6 +88,8 @@ describe("storeDataSchema", () => {
     if (!result.success) {
       return;
     }
+    expect(result.data.usdRateDzd).toBe(271.99);
+    expect(result.data.paymentMethods[0]?.currency).toBe("DZD");
     expect(result.data.products[0]?.section).toBe("games");
     expect(result.data.products[0]?.featured).toBe(false);
     expect(result.data.products[0]?.offers[0]?.compareAtPrice).toBe("1,000 DA");

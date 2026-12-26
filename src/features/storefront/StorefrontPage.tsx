@@ -590,6 +590,7 @@ export function StorefrontPage({
             product={viewProduct}
             offerIndex={view.offerIndex}
             paymentMethods={storeData.paymentMethods}
+            usdRateDzd={storeData.usdRateDzd}
             bannedIdentifiers={storeData.bannedIdentifiers}
             storeWhatsapp={storeData.whatsapp}
             onChangePack={handleSelectGame}
