@@ -15,3 +15,13 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 );
+
+// Register the service worker in production so the store is installable
+// as a phone app. Failure must never break the storefront.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/sw.js", { scope: "/" })
+      .catch(() => undefined);
+  });
+}

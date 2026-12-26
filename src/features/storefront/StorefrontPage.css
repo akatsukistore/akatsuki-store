@@ -225,6 +225,38 @@
   border-color: var(--accent-crimson);
 }
 
+.sf-install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-image: var(--accent-gradient);
+  color: var(--ink-on-crimson);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(200, 25, 34, 0.35);
+}
+
+.sf-install-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 420px) {
+  .sf-install-btn {
+    padding-inline: var(--space-2);
+    font-size: 0.75rem;
+  }
+
+  .sf-brand__name {
+    font-size: 1.125rem;
+  }
+}
+
 .sf-cats {
   inline-size: 100%;
   max-inline-size: 1320px;
@@ -1907,6 +1939,93 @@ html[lang="ar"] .sf-rip-bar__label {
   border-radius: 50%;
   background-color: transparent;
   color: var(--ink-on-dark-muted);
+}
+
+.sf-install-modal__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-4);
+  padding-block-end: max(var(--space-4), env(safe-area-inset-bottom));
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sf-install-modal {
+  inline-size: 100%;
+  max-inline-size: 440px;
+  padding: var(--space-5);
+  border: 1px solid var(--sf-border);
+  border-radius: 20px;
+  background-color: var(--sf-card);
+  color: var(--ink-on-dark);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.sf-install-modal__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sf-install-modal__title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sf-install-modal__steps {
+  margin-block: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.sf-install-modal__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-on-dark-muted);
+}
+
+.sf-install-modal__step-num {
+  inline-size: 28px;
+  block-size: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-image: var(--accent-gradient);
+  color: var(--ink-on-crimson);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.sf-install-modal__done {
+  inline-size: 100%;
+  min-block-size: var(--touch-target-min);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-image: var(--accent-gradient);
+  color: var(--ink-on-crimson);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+@media (min-width: 640px) {
+  .sf-install-modal__overlay {
+    align-items: center;
+  }
 }
 
 .sf-footer {

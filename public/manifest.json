@@ -2,11 +2,20 @@
   "name": "akatsuki-Store",
   "short_name": "akatsuki-Store",
   "description": "Fast digital game top-ups, app coins, and digital cards in Algerian Dinars.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "shopping",
+    "games",
+    "entertainment"
+  ],
   "background_color": "#09090B",
   "theme_color": "#09090B",
-  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/icon-192.png",

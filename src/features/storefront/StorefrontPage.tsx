@@ -25,6 +25,7 @@ import {
 } from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
 import { CatalogHomeView } from "./CatalogHomeView";
+import { usePwaInstall } from "./pwaInstall";
 import { CheckoutView } from "./CheckoutView";
 import { GameDropView } from "./GameDropView";
 import { TopNav } from "./TopNav";
@@ -45,41 +46,15 @@ export interface StorefrontPageProps {
   onNavigateAdmin: () => void;
 }
 
-interface BeforeInstallPromptEvent extends Event {
-  readonly platforms: readonly string[];
-  prompt: () => Promise<void>;
-  readonly userChoice: Promise<{
-    outcome: "accepted" | "dismissed";
-    platform: string;
-  }>;
-}
-
-function detectIosNonStandalone(): boolean {
-  if (typeof window === "undefined" || typeof navigator === "undefined") {
-    return false;
-  }
-
-  const userAgent = navigator.userAgent.toLowerCase();
-  const isIos = /iphone|ipad|ipod/.test(userAgent);
-  if (!isIos) {
-    return false;
-  }
-
-  const navStandalone =
-    "standalone" in navigator &&
-    Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
-  const displayStandalone =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(display-mode: standalone)").matches;
-
-  return !navStandalone && !displayStandalone;
-}
-
 interface StorefrontFooterProps {
   storeName: string;
   storeWhatsapp: string;
   paymentMethods: readonly PaymentMethod[];
   onNavigateAdmin: () => void;
+  showInstallBanner: boolean;
+  isIos: boolean;
+  onInstallClick: () => void;
+  onDismissInstallBanner: () => void;
 }
 
 function StorefrontFooter({
@@ -87,52 +62,13 @@ function StorefrontFooter({
   storeWhatsapp,
   paymentMethods,
   onNavigateAdmin,
+  showInstallBanner,
+  isIos,
+  onInstallClick,
+  onDismissInstallBanner,
 }: StorefrontFooterProps): ReactElement {
   const { t } = useI18n();
-  const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [isIosHintVisible, setIsIosHintVisible] = useState<boolean>(
-    detectIosNonStandalone,
-  );
-  const [isPwaDismissed, setIsPwaDismissed] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handleBeforeInstallPrompt = (event: Event): void => {
-      event.preventDefault();
-      setDeferredPrompt(event as BeforeInstallPromptEvent);
-    };
-
-    const handleAppInstalled = (): void => {
-      setDeferredPrompt(null);
-      setIsIosHintVisible(false);
-    };
-
-    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    window.addEventListener("appinstalled", handleAppInstalled);
-
-    return () => {
-      window.removeEventListener(
-        "beforeinstallprompt",
-        handleBeforeInstallPrompt,
-      );
-      window.removeEventListener("appinstalled", handleAppInstalled);
-    };
-  }, []);
-
-  const handleInstallClick = useCallback(async (): Promise<void> => {
-    if (deferredPrompt === null) {
-      return;
-    }
-
-    await deferredPrompt.prompt();
-    const choice = await deferredPrompt.userChoice;
-    if (choice.outcome === "accepted") {
-      setDeferredPrompt(null);
-    }
-  }, [deferredPrompt]);
-
-  const showPwaBar =
-    !isPwaDismissed && (deferredPrompt !== null || isIosHintVisible);
+  const showPwaBar = showInstallBanner;
 
   const normalizedSupportPhone = normalizeWhatsAppNumber(storeWhatsapp);
   const supportUrl = normalizedSupportPhone
@@ -152,32 +88,24 @@ function StorefrontFooter({
                 {t("pwa.installTitle")}
               </strong>{" "}
               <span className="sf-pwa-bar__body">
-                {deferredPrompt !== null
-                  ? t("pwa.installDescription")
-                  : t("pwa.iosHint")}
+                {isIos ? t("pwa.iosHint") : t("pwa.installDescription")}
               </span>
             </p>
           </div>
 
           <div className="sf-pwa-bar__actions">
-            {deferredPrompt !== null ? (
-              <button
-                type="button"
-                className="sf-pwa-bar__install"
-                onClick={() => {
-                  void handleInstallClick();
-                }}
-              >
-                {t("pwa.installButton")}
-              </button>
-            ) : null}
+            <button
+              type="button"
+              className="sf-pwa-bar__install"
+              onClick={onInstallClick}
+            >
+              {t("pwa.installApp")}
+            </button>
             <button
               type="button"
               className="sf-pwa-bar__dismiss"
               aria-label={t("pwa.dismiss")}
-              onClick={() => {
-                setIsPwaDismissed(true);
-              }}
+              onClick={onDismissInstallBanner}
             >
               <CloseIcon size={16} />
             </button>
@@ -234,6 +162,84 @@ function StorefrontFooter({
   );
 }
 
+function InstallInstructionsModal({
+  isIos,
+  onClose,
+}: {
+  isIos: boolean;
+  onClose: () => void;
+}): ReactElement {
+  const { t } = useI18n();
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
+  const steps = isIos
+    ? [t("pwa.iosStep1"), t("pwa.iosStep2"), t("pwa.iosStep3")]
+    : [t("pwa.androidStep1"), t("pwa.androidStep2"), t("pwa.androidStep3")];
+
+  return (
+    <div
+      className="sf-install-modal__overlay"
+      role="presentation"
+      onClick={onClose}
+    >
+      <div
+        className="sf-install-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("pwa.instructionsTitle")}
+        onClick={(event) => {
+          event.stopPropagation();
+        }}
+      >
+        <div className="sf-install-modal__head">
+          <span className="sf-pwa-bar__icon" aria-hidden="true">
+            <SmartphoneIcon size={17} />
+          </span>
+          <h2 className="sf-install-modal__title">
+            {t("pwa.instructionsTitle")}
+          </h2>
+          <button
+            type="button"
+            className="sf-pwa-bar__dismiss"
+            aria-label={t("pwa.dismiss")}
+            onClick={onClose}
+          >
+            <CloseIcon size={16} />
+          </button>
+        </div>
+        <ol className="sf-install-modal__steps">
+          {steps.map((step, index) => (
+            <li key={step} className="sf-install-modal__step">
+              <span className="sf-install-modal__step-num" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+        <button
+          type="button"
+          className="sf-install-modal__done"
+          onClick={onClose}
+        >
+          {t("pwa.gotIt")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function FloatingWhatsAppButton({
   storeWhatsapp,
   raised,
@@ -278,6 +284,10 @@ export function StorefrontPage({
   onNavigateAdmin,
 }: StorefrontPageProps): ReactElement {
   const { t } = useI18n();
+  const pwaInstall = usePwaInstall();
+  const handleInstallClick = useCallback((): void => {
+    void pwaInstall.requestInstall();
+  }, [pwaInstall]);
   const {
     storeData,
     isDraft,
@@ -437,6 +447,8 @@ export function StorefrontPage({
           onSelectCategory={handleSelectCategory}
           onNavigateHome={onNavigateHome}
           onNavigateAdmin={onNavigateAdmin}
+          showInstallButton={!pwaInstall.isInstalled}
+          onInstallClick={handleInstallClick}
         />
         <main
           id="main-content"
@@ -488,6 +500,8 @@ export function StorefrontPage({
           onSelectCategory={handleSelectCategory}
           onNavigateHome={onNavigateHome}
           onNavigateAdmin={onNavigateAdmin}
+          showInstallButton={!pwaInstall.isInstalled}
+          onInstallClick={handleInstallClick}
         />
         <main id="main-content" className="sf-error-stage">
           <div className="sf-error-card">
@@ -533,6 +547,8 @@ export function StorefrontPage({
         onSelectCategory={handleSelectCategory}
         onNavigateHome={onNavigateHome}
         onNavigateAdmin={onNavigateAdmin}
+        showInstallButton={!pwaInstall.isInstalled}
+        onInstallClick={handleInstallClick}
       />
 
       {isDraft ? (
@@ -608,7 +624,18 @@ export function StorefrontPage({
         storeWhatsapp={storeData.whatsapp}
         paymentMethods={storeData.paymentMethods}
         onNavigateAdmin={onNavigateAdmin}
+        showInstallBanner={pwaInstall.showBanner}
+        isIos={pwaInstall.isIos}
+        onInstallClick={handleInstallClick}
+        onDismissInstallBanner={pwaInstall.dismissBanner}
       />
+
+      {pwaInstall.instructionsOpen ? (
+        <InstallInstructionsModal
+          isIos={pwaInstall.isIos}
+          onClose={pwaInstall.closeInstructions}
+        />
+      ) : null}
     </div>
   );
 }

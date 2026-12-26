@@ -1,5 +1,5 @@
 import { useCallback, useRef, type ReactElement } from "react";
-import { SearchIcon, SettingsIcon } from "@/components/Icons";
+import { DownloadIcon, SearchIcon, SettingsIcon } from "@/components/Icons";
 import { sanitizeAssetUrl } from "@/domain/catalog";
 import type { CategoryFilter, Locale } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
@@ -17,6 +17,8 @@ export interface TopNavProps {
   onSelectCategory: (category: CategoryFilter) => void;
   onNavigateHome: () => void;
   onNavigateAdmin: () => void;
+  showInstallButton?: boolean | undefined;
+  onInstallClick?: (() => void) | undefined;
 }
 
 const LOCALES: readonly { readonly code: Locale; readonly label: string }[] = [
@@ -47,6 +49,8 @@ export function TopNav({
   onSelectCategory,
   onNavigateHome,
   onNavigateAdmin,
+  showInstallButton = false,
+  onInstallClick,
 }: TopNavProps): ReactElement {
   const { locale, setLocale, t } = useI18n();
   const tapTimestampsRef = useRef<number[]>([]);
@@ -110,6 +114,20 @@ export function TopNav({
         ) : null}
 
         <div className="sf-topbar__controls">
+          {showInstallButton ? (
+            <button
+              type="button"
+              className="sf-install-btn"
+              onClick={onInstallClick}
+              aria-label={t("pwa.installApp")}
+            >
+              <DownloadIcon size={16} className="sf-install-btn__icon" />
+              <span className="sf-install-btn__label">
+                {t("pwa.installApp")}
+              </span>
+            </button>
+          ) : null}
+
           <div
             className="sf-lang-switch"
             role="group"
