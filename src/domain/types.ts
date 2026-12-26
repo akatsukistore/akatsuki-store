@@ -1,6 +1,8 @@
 export type FulfillmentType = "id" | "user" | "email";
 
-export type CategoryFilter = "all" | FulfillmentType;
+export type ProductSection = "games" | "live" | "cards";
+
+export type CategoryFilter = "all" | ProductSection;
 
 export type Locale = "ar" | "en" | "fr";
 
@@ -8,6 +10,7 @@ export interface Offer {
   id: string;
   label: string;
   price: string;
+  compareAtPrice?: string | undefined;
 }
 
 export interface Product {
@@ -15,6 +18,8 @@ export interface Product {
   name: string;
   publisher: string;
   fulfillmentType: FulfillmentType;
+  section?: ProductSection | undefined;
+  featured?: boolean | undefined;
   imageUrl: string;
   offers: Offer[];
 }

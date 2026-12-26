@@ -10,6 +10,7 @@ import {
   ExternalLinkIcon,
   RefreshIcon,
   SmartphoneIcon,
+  WhatsAppIcon,
 } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
 import { useStoreData } from "@/context/StoreDataContext";
@@ -18,7 +19,10 @@ import {
   getAvailableCategories,
 } from "@/domain/catalog";
 import type { CategoryFilter, Offer, PaymentMethod } from "@/domain/types";
-import { normalizeWhatsAppNumber } from "@/domain/whatsapp";
+import {
+  buildWhatsAppGreetingUrl,
+  normalizeWhatsAppNumber,
+} from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
 import { CatalogHomeView } from "./CatalogHomeView";
 import { CheckoutView } from "./CheckoutView";
@@ -230,6 +234,36 @@ function StorefrontFooter({
   );
 }
 
+function FloatingWhatsAppButton({
+  storeWhatsapp,
+  raised,
+}: {
+  storeWhatsapp: string;
+  raised: boolean;
+}): ReactElement | null {
+  const { t } = useI18n();
+  const url = buildWhatsAppGreetingUrl(storeWhatsapp, t("support.greeting"));
+  if (!url) {
+    return null;
+  }
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={
+        raised
+          ? "sf-whatsapp-float sf-whatsapp-float--raised"
+          : "sf-whatsapp-float"
+      }
+      aria-label={t("support.whatsappFloat")}
+      title={t("support.whatsappFloat")}
+    >
+      <WhatsAppIcon size={28} />
+    </a>
+  );
+}
+
 interface OfferSelectionState {
   productId: string;
   offerIndex: number;
@@ -267,10 +301,7 @@ export function StorefrontPage({
 
   const products = useMemo(() => storeData?.products ?? [], [storeData]);
 
-  const availableCategories = useMemo(
-    () => getAvailableCategories(products),
-    [products],
-  );
+  const availableCategories = getAvailableCategories();
 
   const resolvedCategory: CategoryFilter = availableCategories.includes(
     activeCategory,
@@ -534,6 +565,8 @@ export function StorefrontPage({
             backdropUrl={storeData.backdropUrl}
             transitioningProductId={transitioningProductId}
             isSearching={searchQuery.trim().length > 0}
+            activeCategory={resolvedCategory}
+            paymentMethods={storeData.paymentMethods}
             onSelectGame={handleSelectGame}
             onResetFilter={
               resolvedCategory !== "all" || searchQuery.trim().length > 0
@@ -563,6 +596,11 @@ export function StorefrontPage({
           />
         )}
       </main>
+
+      <FloatingWhatsAppButton
+        storeWhatsapp={storeData.whatsapp}
+        raised={!isEffectiveHomeView}
+      />
 
       <StorefrontFooter
         storeName={storeData.name}

@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent, type ReactElement } from "react";
 import { CheckIcon } from "@/components/Icons";
+import { getOfferDiscountPercent } from "@/domain/catalog";
 import type { Offer, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { getNextRadioIndex, isLatinLeading } from "./storefrontUtils";
@@ -90,6 +91,7 @@ export function PackDropGrid({
           const isSelected = offer.id === selectedOfferId;
           const { amount, unit } = splitPriceParts(offer.price);
           const isOfferLabelLatin = isLatinLeading(offer.label);
+          const discountPercent = getOfferDiscountPercent(offer);
 
           return (
             <button
@@ -120,6 +122,17 @@ export function PackDropGrid({
                   offer.label
                 )}
               </span>
+
+              {discountPercent !== null && offer.compareAtPrice ? (
+                <span className="sf-pack-card__discount">
+                  <span className="sf-pack-card__compare-at ltr-value tabular-nums">
+                    {offer.compareAtPrice}
+                  </span>
+                  <span className="sf-pack-card__discount-badge tabular-nums">
+                    {t("catalog.discountBadge", { percent: discountPercent })}
+                  </span>
+                </span>
+              ) : null}
 
               <span className="sf-pack-card__foot">
                 <span className="sf-pack-card__price ltr-value tabular-nums">

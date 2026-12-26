@@ -27,9 +27,9 @@ const LOCALES: readonly { readonly code: Locale; readonly label: string }[] = [
 
 const CATEGORY_LABEL_KEYS: Readonly<Record<CategoryFilter, TranslationKey>> = {
   all: "catalog.filterAll",
-  id: "catalog.filterId",
-  user: "catalog.filterUser",
-  email: "catalog.filterEmail",
+  games: "catalog.sectionGames",
+  live: "catalog.sectionLive",
+  cards: "catalog.sectionCards",
 };
 
 const SECRET_ADMIN_TAP_COUNT = 5;

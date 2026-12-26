@@ -22,6 +22,8 @@ const validStoreData: StoreData = {
       name: "Free Fire",
       publisher: "Garena",
       fulfillmentType: "id",
+      section: "games",
+      featured: false,
       imageUrl: "/assets/free-fire.jpg",
       offers: [{ id: "ff-110", label: "110 Diamonds", price: "290 DA" }],
     },

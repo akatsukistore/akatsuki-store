@@ -51,3 +51,14 @@ export function buildWhatsAppOrderUrl(
   const encodedMessage = encodeURIComponent(formatOrderMessage(order));
   return `https://wa.me/${normalizedPhone}?text=${encodedMessage}`;
 }
+
+export function buildWhatsAppGreetingUrl(
+  storePhone: string,
+  message: string,
+): string {
+  const normalizedPhone = normalizeWhatsAppNumber(storePhone);
+  if (!normalizedPhone) {
+    return "";
+  }
+  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
+}

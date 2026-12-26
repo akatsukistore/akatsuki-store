@@ -13,7 +13,12 @@ import {
 } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
 import { sanitizeAssetUrl } from "@/domain/catalog";
-import type { FulfillmentType, Offer, Product } from "@/domain/types";
+import type {
+  FulfillmentType,
+  Offer,
+  Product,
+  ProductSection,
+} from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { compressImageToDataUrl } from "@/services/imageProcessor";
 import { ChevronDownIcon, ChevronUpIcon } from "./AdminIcons";
@@ -35,6 +40,10 @@ const PRODUCT_IMAGE_MAX_DIMENSION = 500;
 
 function isFulfillmentType(value: string): value is FulfillmentType {
   return value === "id" || value === "user" || value === "email";
+}
+
+function isProductSection(value: string): value is ProductSection {
+  return value === "games" || value === "live" || value === "cards";
 }
 
 export function ProductCatalogEditor({
@@ -139,14 +148,23 @@ export function ProductCatalogEditor({
   const handleOfferFieldChange = (
     productIndex: number,
     offerIndex: number,
-    field: keyof Pick<Offer, "label" | "price">,
+    field: keyof Pick<Offer, "label" | "price" | "compareAtPrice">,
     value: string,
   ): void => {
     updateProductAt(productIndex, (product) => ({
       ...product,
-      offers: product.offers.map((offer, idx) =>
-        idx === offerIndex ? { ...offer, [field]: value } : offer,
-      ),
+      offers: product.offers.map((offer, idx) => {
+        if (idx !== offerIndex) {
+          return offer;
+        }
+        if (field === "compareAtPrice") {
+          return {
+            ...offer,
+            compareAtPrice: value.trim() ? value : undefined,
+          };
+        }
+        return { ...offer, [field]: value };
+      }),
     }));
   };
 
@@ -244,6 +262,20 @@ export function ProductCatalogEditor({
                           <span className="admin-tag">
                             {getFulfillmentLabel(product.fulfillmentType)}
                           </span>
+                          <span className="admin-tag">
+                            {t(
+                              product.section === "live"
+                                ? "catalog.sectionLive"
+                                : product.section === "cards"
+                                  ? "catalog.sectionCards"
+                                  : "catalog.sectionGames",
+                            )}
+                          </span>
+                          {product.featured ? (
+                            <span className="admin-tag">
+                              {t("catalog.featuredBadge")}
+                            </span>
+                          ) : null}
                           <span className="admin-tag tabular-nums">
                             {t("catalog.offersCount", {
                               count: product.offers.length,
@@ -421,6 +453,64 @@ export function ProductCatalogEditor({
                           />
                         </span>
                       </div>
+                      <div className="admin-field">
+                        <label
+                          htmlFor={`product-section-${productIndex}`}
+                          className="admin-field__label"
+                        >
+                          {t("admin.catalog.section")}
+                        </label>
+                        <span className="admin-select-wrap">
+                          <select
+                            id={`product-section-${productIndex}`}
+                            className="admin-select"
+                            value={product.section ?? "games"}
+                            onChange={(event) => {
+                              const nextSection = event.target.value;
+                              if (isProductSection(nextSection)) {
+                                updateProductAt(productIndex, (current) => ({
+                                  ...current,
+                                  section: nextSection,
+                                }));
+                              }
+                            }}
+                          >
+                            <option value="games">
+                              {t("catalog.sectionGames")}
+                            </option>
+                            <option value="live">
+                              {t("catalog.sectionLive")}
+                            </option>
+                            <option value="cards">
+                              {t("catalog.sectionCards")}
+                            </option>
+                          </select>
+                          <ChevronDownIcon
+                            size={16}
+                            className="admin-select-wrap__icon"
+                          />
+                        </span>
+                      </div>
+
+                      <div className="admin-field">
+                        <span className="admin-field__label">
+                          {t("admin.catalog.featured")}
+                        </span>
+                        <label className="admin-checkbox">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(product.featured)}
+                            onChange={(event) => {
+                              const checked = event.target.checked;
+                              updateProductAt(productIndex, (current) => ({
+                                ...current,
+                                featured: checked,
+                              }));
+                            }}
+                          />
+                          <span>{t("catalog.featuredBadge")}</span>
+                        </label>
+                      </div>
                     </div>
 
                     <div className="admin-media-row">
@@ -586,6 +676,29 @@ export function ProductCatalogEditor({
                                       productIndex,
                                       offerIndex,
                                       "price",
+                                      event.target.value,
+                                    );
+                                  }}
+                                />
+                              </div>
+
+                              <div className="admin-field">
+                                <label
+                                  htmlFor={`offer-compare-${productIndex}-${offerIndex}`}
+                                  className="admin-field__label"
+                                >
+                                  {t("admin.catalog.offerCompareAtPrice")}
+                                </label>
+                                <input
+                                  id={`offer-compare-${productIndex}-${offerIndex}`}
+                                  type="text"
+                                  className="admin-input admin-input--mono ltr-value tabular-nums"
+                                  value={offer.compareAtPrice ?? ""}
+                                  onChange={(event) => {
+                                    handleOfferFieldChange(
+                                      productIndex,
+                                      offerIndex,
+                                      "compareAtPrice",
                                       event.target.value,
                                     );
                                   }}

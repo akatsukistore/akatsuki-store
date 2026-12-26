@@ -12,10 +12,17 @@ const safeAssetUrlSchema = z
 
 export const fulfillmentTypeSchema = z.enum(["id", "user", "email"]);
 
+export const productSectionSchema = z.enum(["games", "live", "cards"]);
+
 export const offerSchema = z.object({
   id: z.string().trim().min(1, "Offer ID is required"),
   label: z.string().trim().min(1, "Offer label is required"),
   price: z.string().trim().min(1, "Offer price is required"),
+  compareAtPrice: z
+    .string()
+    .trim()
+    .min(1, "Compare-at price must not be empty")
+    .optional(),
 });
 
 export const productSchema = z.object({
@@ -23,6 +30,8 @@ export const productSchema = z.object({
   name: z.string().trim().min(1, "Product name is required"),
   publisher: z.string().trim().min(1, "Publisher is required"),
   fulfillmentType: fulfillmentTypeSchema,
+  section: productSectionSchema.default("games"),
+  featured: z.boolean().default(false),
   imageUrl: safeAssetUrlSchema,
   offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
 });

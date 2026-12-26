@@ -310,3 +310,78 @@ export function MessageIcon(props: IconProps): ReactElement {
     </BaseIcon>
   );
 }
+
+export function WhatsAppIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 3.5A8.5 8.5 0 0 0 4.6 16.6L3.5 20.5L7.5 19.4A8.5 8.5 0 1 0 12 3.5Z" />
+      <path d="M9 8.2C9 12 11.8 14.8 15.6 15.1L16.4 13.6L13.9 12.4L12.9 13.4C11.7 12.7 10.9 11.9 10.2 10.7L11.2 9.7L10 7.2L9 8.2Z" />
+    </BaseIcon>
+  );
+}
+
+export function StarIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 3.5L14.7 9.2L21 10L16.4 14.3L17.6 20.5L12 17.4L6.4 20.5L7.6 14.3L3 10L9.3 9.2L12 3.5Z" />
+    </BaseIcon>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M5 9L12 16L19 9" />
+    </BaseIcon>
+  );
+}
+
+export function GamepadIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M7 8H17A5 5 0 0 1 22 13C22 15.8 19.8 18 17 18C15.4 18 14 17.2 13.1 16H10.9C10 17.2 8.6 18 7 18C4.2 18 2 15.8 2 13A5 5 0 0 1 7 8Z" />
+      <path d="M7.5 11V14.5M5.8 12.8H9.2" />
+      <path d="M16.2 11.2H16.25M18.4 13.4H18.45" />
+    </BaseIcon>
+  );
+}
+
+export function LiveIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="2.2" />
+      <path d="M7.5 7.5A6.4 6.4 0 0 0 7.5 16.5M16.5 7.5A6.4 6.4 0 0 1 16.5 16.5" />
+      <path d="M5 5A10 10 0 0 0 5 19M19 5A10 10 0 0 1 19 19" />
+    </BaseIcon>
+  );
+}
+
+export function GiftIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <rect x="3.5" y="8" width="17" height="4" />
+      <path d="M5.5 12V20.5H18.5V12M12 8V20.5" />
+      <path d="M12 8C9.5 8 7.5 6.8 7.5 5.2C7.5 3.8 8.6 3 9.8 3C11.5 3 12 5.2 12 8ZM12 8C14.5 8 16.5 6.8 16.5 5.2C16.5 3.8 15.4 3 14.2 3C12.5 3 12 5.2 12 8Z" />
+    </BaseIcon>
+  );
+}
+
+export function HelpCircleIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.2C9.7 7.8 10.8 7 12.1 7C13.5 7 14.5 7.9 14.5 9.1C14.5 11 12 11.3 12 13.5" />
+      <path d="M12 16.8V17" />
+    </BaseIcon>
+  );
+}
+
+export function PackageCheckIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" />
+      <path d="M4 7.5L12 12L20 7.5M12 12V21" />
+      <path d="M9 15.5L11.2 17.7L15.5 13.4" />
+    </BaseIcon>
+  );
+}

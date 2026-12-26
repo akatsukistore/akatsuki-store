@@ -70,6 +70,8 @@ export function createEmptyProduct(
     name: "",
     publisher: "",
     fulfillmentType: "id",
+    section: "games",
+    featured: false,
     imageUrl: "",
     offers: [
       {

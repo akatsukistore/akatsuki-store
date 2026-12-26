@@ -3,6 +3,9 @@ import {
   extractNumericPrice,
   filterProductsByCategory,
   getAvailableCategories,
+  getBestDiscountPercent,
+  getOfferDiscountPercent,
+  groupProductsBySection,
   getLowestPriceLabel,
   sanitizeAssetUrl,
   validateOrderSubmission,
@@ -27,6 +30,7 @@ const sampleProducts: Product[] = [
     name: "PlayStation Card",
     publisher: "Sony",
     fulfillmentType: "email",
+    section: "cards",
     imageUrl: "/assets/logo.jpg",
     offers: [{ id: "psn-10", label: "10 USD", price: "2,400 DA" }],
   },
@@ -40,20 +44,65 @@ const samplePayment: PaymentMethod = {
 };
 
 describe("catalog domain helpers", () => {
-  it("filters products by fulfillment category", () => {
+  it("filters products by store section, defaulting to games", () => {
     expect(filterProductsByCategory(sampleProducts, "all")).toHaveLength(2);
-    expect(filterProductsByCategory(sampleProducts, "id")).toHaveLength(1);
-    expect(filterProductsByCategory(sampleProducts, "email")).toHaveLength(1);
-    expect(filterProductsByCategory(sampleProducts, "user")).toHaveLength(0);
+    expect(filterProductsByCategory(sampleProducts, "games")).toHaveLength(1);
+    expect(filterProductsByCategory(sampleProducts, "cards")).toHaveLength(1);
+    expect(filterProductsByCategory(sampleProducts, "live")).toHaveLength(0);
   });
 
-  it("derives available categories in canonical order", () => {
-    expect(getAvailableCategories(sampleProducts)).toEqual([
+  it("always offers all section tabs in canonical order", () => {
+    expect(getAvailableCategories()).toEqual([
       "all",
-      "id",
-      "email",
+      "games",
+      "live",
+      "cards",
     ]);
-    expect(getAvailableCategories([])).toEqual(["all"]);
+    expect(getAvailableCategories()).toEqual([
+      "all",
+      "games",
+      "live",
+      "cards",
+    ]);
+  });
+
+  it("groups products into non-empty sections in canonical order", () => {
+    const groups = groupProductsBySection(sampleProducts);
+    expect(groups.map((group) => group.section)).toEqual(["games", "cards"]);
+    expect(groups[0]?.products.map((product) => product.id)).toEqual([
+      "free-fire",
+    ]);
+    expect(groupProductsBySection([])).toEqual([]);
+  });
+
+  it("computes discount percent only from a real compare-at price", () => {
+    expect(
+      getOfferDiscountPercent({
+        id: "a",
+        label: "Pack",
+        price: "800 DA",
+        compareAtPrice: "1,000 DA",
+      }),
+    ).toBe(20);
+    expect(
+      getOfferDiscountPercent({ id: "b", label: "Pack", price: "800 DA" }),
+    ).toBeNull();
+    expect(
+      getOfferDiscountPercent({
+        id: "c",
+        label: "Pack",
+        price: "1,000 DA",
+        compareAtPrice: "800 DA",
+      }),
+    ).toBeNull();
+    expect(
+      getBestDiscountPercent([
+        { id: "a", label: "Pack", price: "900 DA", compareAtPrice: "1,000 DA" },
+        { id: "b", label: "Pack", price: "500 DA", compareAtPrice: "1,000 DA" },
+        { id: "c", label: "Pack", price: "500 DA" },
+      ]),
+    ).toBe(50);
+    expect(getBestDiscountPercent(sampleProducts[0]?.offers ?? [])).toBeNull();
   });
 
   it("sanitizes allowed asset URLs and blocks unsafe schemes", () => {

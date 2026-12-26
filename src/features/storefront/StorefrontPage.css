@@ -2340,3 +2340,275 @@ html[lang="ar"] .sf-footer__title {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Home extras: featured row, section blocks, how-to steps, FAQ,
+   floating WhatsApp button, discount badges
+   -------------------------------------------------------------------------- */
+.sf-home-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sf-catalog-stage__inner > .sf-home-block + .sf-home-block {
+  margin-block-start: var(--space-6);
+}
+
+.sf-catalog-head__title--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sf-catalog-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 38, 47, 0.45);
+  background-color: rgba(200, 25, 34, 0.14);
+  color: var(--accent-bright, #e8262f);
+}
+
+.sf-featured-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(160px, 72%);
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding-block-end: var(--space-2);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.sf-featured-row > .sf-poster-card {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 720px) {
+  .sf-featured-row {
+    grid-auto-columns: minmax(200px, 240px);
+  }
+}
+
+.sf-poster-card__featured-badge {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--price-gold);
+  color: #1a1200;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.sf-poster-card__discount-badge {
+  position: absolute;
+  inset-block-end: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding-block: 4px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-image: var(--accent-gradient);
+  color: var(--ink-on-crimson);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.sf-pack-card__discount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sf-pack-card__compare-at {
+  color: var(--ink-on-dark-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: line-through;
+}
+
+.sf-pack-card__discount-badge {
+  padding-block: 2px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-image: var(--accent-gradient);
+  color: var(--ink-on-crimson);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.sf-how-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .sf-how-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sf-how-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--radius-card);
+  background-color: var(--sf-card);
+}
+
+.sf-how-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sf-how-card__icon {
+  display: inline-flex;
+  color: var(--accent-bright, #e8262f);
+}
+
+.sf-how-card__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--ink-on-dark);
+}
+
+.sf-how-card__body {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-on-dark-muted);
+}
+
+.sf-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sf-faq-item {
+  border: 1px solid var(--sf-border);
+  border-radius: var(--radius-card);
+  background-color: var(--sf-card);
+  overflow: hidden;
+}
+
+.sf-faq-item--open {
+  border-color: rgba(232, 38, 47, 0.55);
+}
+
+.sf-faq-item__heading {
+  margin: 0;
+}
+
+.sf-faq-item__btn {
+  inline-size: 100%;
+  min-block-size: var(--touch-target-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  background: transparent;
+  border: 0;
+  color: var(--ink-on-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sf-faq-item__chevron {
+  flex-shrink: 0;
+  color: var(--accent-bright, #e8262f);
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.sf-faq-item--open .sf-faq-item__chevron {
+  transform: rotate(180deg);
+}
+
+.sf-faq-item__panel {
+  padding-block: 0 var(--space-4);
+  padding-inline: var(--space-4);
+  color: var(--ink-on-dark-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.sf-whatsapp-float {
+  position: fixed;
+  inset-inline-end: var(--space-4);
+  inset-block-end: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  inline-size: 56px;
+  block-size: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.sf-whatsapp-float:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.35);
+}
+
+.sf-whatsapp-float--raised {
+  inset-block-end: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-whatsapp-float,
+  .sf-faq-item__chevron {
+    transition: none;
+  }
+
+  .sf-whatsapp-float:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sf-cats {
+    overflow-x: visible;
+  }
+
+  .sf-cat-tab {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-inline: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+}

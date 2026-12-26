@@ -1,11 +1,31 @@
-import type { CSSProperties, ReactElement } from "react";
+import { useState, type CSSProperties, type ReactElement } from "react";
 import {
+  ChevronDownIcon,
+  GamepadIcon,
+  GiftIcon,
+  HelpCircleIcon,
+  LayersIcon,
+  LiveIcon,
   MessageIcon,
+  PackageCheckIcon,
   ShieldCheckIcon,
+  StarIcon,
+  UserIdIcon,
   ZapIcon,
 } from "@/components/Icons";
-import { getLowestPriceLabel, sanitizeAssetUrl } from "@/domain/catalog";
-import type { FulfillmentType, Product } from "@/domain/types";
+import {
+  getBestDiscountPercent,
+  getLowestPriceLabel,
+  groupProductsBySection,
+  sanitizeAssetUrl,
+} from "@/domain/catalog";
+import type {
+  CategoryFilter,
+  FulfillmentType,
+  PaymentMethod,
+  Product,
+  ProductSection,
+} from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { isLatinLeading } from "./storefrontUtils";
@@ -15,6 +35,8 @@ export interface CatalogHomeViewProps {
   backdropUrl?: string | undefined;
   transitioningProductId?: string | null | undefined;
   isSearching?: boolean | undefined;
+  activeCategory?: CategoryFilter | undefined;
+  paymentMethods?: readonly PaymentMethod[] | undefined;
   onSelectGame: (productId: string) => void;
   onResetFilter?: (() => void) | undefined;
 }
@@ -29,19 +51,254 @@ const FULFILLMENT_LABEL_KEYS: Readonly<Record<FulfillmentType, TranslationKey>> 
   email: "catalog.filterEmail",
 };
 
+const SECTION_LABEL_KEYS: Readonly<Record<ProductSection, TranslationKey>> = {
+  games: "catalog.sectionGames",
+  live: "catalog.sectionLive",
+  cards: "catalog.sectionCards",
+};
+
+function SectionIcon({ section }: { section: ProductSection }): ReactElement {
+  if (section === "live") {
+    return <LiveIcon size={18} />;
+  }
+  if (section === "cards") {
+    return <GiftIcon size={18} />;
+  }
+  return <GamepadIcon size={18} />;
+}
+
+interface ProductCardProps {
+  product: Product;
+  isTransitionTarget: boolean;
+  eager: boolean;
+  onSelectGame: (productId: string) => void;
+}
+
+function ProductCard({
+  product,
+  isTransitionTarget,
+  eager,
+  onSelectGame,
+}: ProductCardProps): ReactElement {
+  const { t } = useI18n();
+  const safeCoverUrl = sanitizeAssetUrl(product.imageUrl);
+  const lowestPrice = getLowestPriceLabel(product.offers);
+  const discountPercent = getBestDiscountPercent(product.offers);
+  const isNameLatin = isLatinLeading(product.name);
+  const isPublisherLatin = isLatinLeading(product.publisher);
+  const mediaStyle: ViewTransitionStyle | undefined = isTransitionTarget
+    ? { viewTransitionName: "active-game-cover" }
+    : undefined;
+
+  return (
+    <button
+      type="button"
+      className="sf-poster-card"
+      onClick={() => {
+        onSelectGame(product.id);
+      }}
+    >
+      <span className="sf-poster-card__media" style={mediaStyle}>
+        {safeCoverUrl ? (
+          <img
+            src={safeCoverUrl}
+            alt={product.name}
+            className="sf-poster-card__img"
+            width={400}
+            height={400}
+            fetchPriority={eager ? "high" : undefined}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+          />
+        ) : (
+          <span className="sf-poster-card__placeholder" aria-hidden="true" />
+        )}
+        <span className="sf-poster-card__badge">
+          {t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType])}
+        </span>
+        {product.featured ? (
+          <span className="sf-poster-card__featured-badge">
+            <StarIcon size={12} />
+            <span>{t("catalog.featuredBadge")}</span>
+          </span>
+        ) : null}
+        {discountPercent !== null ? (
+          <span className="sf-poster-card__discount-badge tabular-nums">
+            {t("catalog.discountBadge", { percent: discountPercent })}
+          </span>
+        ) : null}
+      </span>
+
+      <span className="sf-poster-card__body">
+        <span className="sf-poster-card__head">
+          <span className="sf-poster-card__title">
+            {isNameLatin ? (
+              <span className="ltr-value">{product.name}</span>
+            ) : (
+              product.name
+            )}
+          </span>
+          <span className="sf-poster-card__publisher">
+            {isPublisherLatin ? (
+              <span className="ltr-value">{product.publisher}</span>
+            ) : (
+              product.publisher
+            )}
+          </span>
+        </span>
+
+        <span className="sf-poster-card__meta">
+          {lowestPrice ? (
+            <span className="sf-poster-card__price tabular-nums">
+              {t("catalog.startingFrom", { price: lowestPrice })}
+            </span>
+          ) : null}
+          <span className="sf-poster-card__offers tabular-nums">
+            {t("catalog.offersCount", { count: product.offers.length })}
+          </span>
+        </span>
+      </span>
+    </button>
+  );
+}
+
+const HOW_STEPS: readonly {
+  titleKey: TranslationKey;
+  bodyKey: TranslationKey;
+  Icon: (props: { size?: number }) => ReactElement;
+}[] = [
+  { titleKey: "home.howStep1Title", bodyKey: "home.howStep1Body", Icon: GamepadIcon },
+  { titleKey: "home.howStep2Title", bodyKey: "home.howStep2Body", Icon: LayersIcon },
+  { titleKey: "home.howStep3Title", bodyKey: "home.howStep3Body", Icon: UserIdIcon },
+  { titleKey: "home.howStep4Title", bodyKey: "home.howStep4Body", Icon: PackageCheckIcon },
+];
+
+function HowToTopUp(): ReactElement {
+  const { t } = useI18n();
+  return (
+    <section className="sf-home-block" aria-labelledby="sf-how-heading">
+      <div className="sf-catalog-head">
+        <h2 id="sf-how-heading" className="sf-catalog-head__title">
+          {t("home.howTitle")}
+        </h2>
+      </div>
+      <ol className="sf-how-grid">
+        {HOW_STEPS.map((step, index) => (
+          <li key={step.titleKey} className="sf-how-card">
+            <span className="sf-how-card__top">
+              <span className="sf-step-circle" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span className="sf-how-card__icon" aria-hidden="true">
+                <step.Icon size={22} />
+              </span>
+            </span>
+            <h3 className="sf-how-card__title">{t(step.titleKey)}</h3>
+            <p className="sf-how-card__body">{t(step.bodyKey)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+const FAQ_ITEMS: readonly { qKey: TranslationKey; aKey: TranslationKey }[] = [
+  { qKey: "faq.q1", aKey: "faq.a1" },
+  { qKey: "faq.q2", aKey: "faq.a2" },
+  { qKey: "faq.q3", aKey: "faq.a3" },
+  { qKey: "faq.q4", aKey: "faq.a4" },
+  { qKey: "faq.q5", aKey: "faq.a5" },
+];
+
+function FaqSection({
+  paymentMethods,
+}: {
+  paymentMethods: readonly PaymentMethod[];
+}): ReactElement {
+  const { t } = useI18n();
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const methodsLabel = paymentMethods.map((method) => method.name).join(", ");
+
+  return (
+    <section className="sf-home-block" aria-labelledby="sf-faq-heading">
+      <div className="sf-catalog-head">
+        <h2 id="sf-faq-heading" className="sf-catalog-head__title">
+          {t("faq.title")}
+        </h2>
+        <span className="sf-catalog-head__count" aria-hidden="true">
+          <HelpCircleIcon size={16} />
+        </span>
+      </div>
+      <div className="sf-faq-list">
+        {FAQ_ITEMS.map((item, index) => {
+          const isOpen = openIndex === index;
+          const panelId = `sf-faq-panel-${index}`;
+          const buttonId = `sf-faq-button-${index}`;
+          return (
+            <div
+              key={item.qKey}
+              className={isOpen ? "sf-faq-item sf-faq-item--open" : "sf-faq-item"}
+            >
+              <h3 className="sf-faq-item__heading">
+                <button
+                  type="button"
+                  id={buttonId}
+                  className="sf-faq-item__btn"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => {
+                    setOpenIndex(isOpen ? null : index);
+                  }}
+                >
+                  <span>{t(item.qKey)}</span>
+                  <ChevronDownIcon size={18} className="sf-faq-item__chevron" />
+                </button>
+              </h3>
+              {isOpen ? (
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="sf-faq-item__panel"
+                >
+                  <p>{t(item.aKey, { methods: methodsLabel })}</p>
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function CatalogHomeView({
   products,
   backdropUrl,
   transitioningProductId,
   isSearching = false,
+  activeCategory = "all",
+  paymentMethods = [],
   onSelectGame,
   onResetFilter,
 }: CatalogHomeViewProps): ReactElement {
   const { t } = useI18n();
   const safeBackdropUrl = backdropUrl ? sanitizeAssetUrl(backdropUrl) : "";
-  const transitionTargetIndex = transitioningProductId
-    ? products.findIndex((item) => item.id === transitioningProductId)
-    : -1;
+  const showExtras = activeCategory === "all" && !isSearching;
+  const featuredProducts = showExtras
+    ? products.filter((product) => product.featured)
+    : [];
+  const sectionGroups = groupProductsBySection(products);
+
+  const renderCard = (product: Product, index: number): ReactElement => (
+    <ProductCard
+      key={product.id}
+      product={product}
+      isTransitionTarget={product.id === transitioningProductId}
+      eager={index < 2}
+      onSelectGame={onSelectGame}
+    />
+  );
 
   return (
     <div className="sf-home">
@@ -82,95 +339,59 @@ export function CatalogHomeView({
 
       <section className="sf-catalog-stage" aria-label={t("catalog.title")}>
         <div className="sf-catalog-stage__inner">
-          <div className="sf-catalog-head">
-            <h2 className="sf-catalog-head__title">{t("catalog.title")}</h2>
-            <span className="sf-catalog-head__count tabular-nums">
-              {t("catalog.productsCount", { count: products.length })}
-            </span>
-          </div>
+          {featuredProducts.length > 0 ? (
+            <section
+              className="sf-home-block"
+              aria-labelledby="sf-featured-heading"
+            >
+              <div className="sf-catalog-head">
+                <h2 id="sf-featured-heading" className="sf-catalog-head__title">
+                  {t("catalog.featuredTitle")}
+                </h2>
+                <span className="sf-catalog-head__count tabular-nums">
+                  {t("catalog.productsCount", {
+                    count: featuredProducts.length,
+                  })}
+                </span>
+              </div>
+              <div className="sf-featured-row">
+                {featuredProducts.map((product, index) =>
+                  renderCard(product, index),
+                )}
+              </div>
+            </section>
+          ) : null}
 
           {products.length > 0 ? (
-            <div className="sf-catalog-grid">
-              {products.map((product, index) => {
-                const safeCoverUrl = sanitizeAssetUrl(product.imageUrl);
-                const lowestPrice = getLowestPriceLabel(product.offers);
-                const isNameLatin = isLatinLeading(product.name);
-                const isPublisherLatin = isLatinLeading(product.publisher);
-                const isTransitionTarget = index === transitionTargetIndex;
-                const mediaStyle: ViewTransitionStyle | undefined =
-                  isTransitionTarget
-                    ? { viewTransitionName: "active-game-cover" }
-                    : undefined;
-
-                return (
-                  <button
-                    key={product.id}
-                    type="button"
-                    className="sf-poster-card"
-                    onClick={() => {
-                      onSelectGame(product.id);
-                    }}
+            sectionGroups.map((group) => (
+              <section
+                key={group.section}
+                className="sf-home-block"
+                aria-labelledby={`sf-section-${group.section}-heading`}
+              >
+                <div className="sf-catalog-head">
+                  <h2
+                    id={`sf-section-${group.section}-heading`}
+                    className="sf-catalog-head__title sf-catalog-head__title--icon"
                   >
-                    <span className="sf-poster-card__media" style={mediaStyle}>
-                      {safeCoverUrl ? (
-                        <img
-                          src={safeCoverUrl}
-                          alt={product.name}
-                          className="sf-poster-card__img"
-                          width={400}
-                          height={400}
-                          fetchPriority={index < 2 ? "high" : undefined}
-                          loading={index < 2 ? "eager" : "lazy"}
-                          decoding="async"
-                        />
-                      ) : (
-                        <span
-                          className="sf-poster-card__placeholder"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="sf-poster-card__badge">
-                        {t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType])}
-                      </span>
+                    <span className="sf-catalog-head__icon" aria-hidden="true">
+                      <SectionIcon section={group.section} />
                     </span>
-
-                    <span className="sf-poster-card__body">
-                      <span className="sf-poster-card__head">
-                        <span className="sf-poster-card__title">
-                          {isNameLatin ? (
-                            <span className="ltr-value">{product.name}</span>
-                          ) : (
-                            product.name
-                          )}
-                        </span>
-                        <span className="sf-poster-card__publisher">
-                          {isPublisherLatin ? (
-                            <span className="ltr-value">
-                              {product.publisher}
-                            </span>
-                          ) : (
-                            product.publisher
-                          )}
-                        </span>
-                      </span>
-
-                      <span className="sf-poster-card__meta">
-                        {lowestPrice ? (
-                          <span className="sf-poster-card__price tabular-nums">
-                            {t("catalog.startingFrom", { price: lowestPrice })}
-                          </span>
-                        ) : null}
-                        <span className="sf-poster-card__offers tabular-nums">
-                          {t("catalog.offersCount", {
-                            count: product.offers.length,
-                          })}
-                        </span>
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                    <span>{t(SECTION_LABEL_KEYS[group.section])}</span>
+                  </h2>
+                  <span className="sf-catalog-head__count tabular-nums">
+                    {t("catalog.productsCount", {
+                      count: group.products.length,
+                    })}
+                  </span>
+                </div>
+                <div className="sf-catalog-grid">
+                  {group.products.map((product, index) =>
+                    renderCard(product, index),
+                  )}
+                </div>
+              </section>
+            ))
           ) : (
             <div className="sf-empty-sheet">
               <p className="sf-empty-sheet__text">
@@ -187,6 +408,9 @@ export function CatalogHomeView({
               ) : null}
             </div>
           )}
+
+          {showExtras ? <HowToTopUp /> : null}
+          {showExtras ? <FaqSection paymentMethods={paymentMethods} /> : null}
         </div>
       </section>
     </div>

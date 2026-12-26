@@ -26,11 +26,60 @@ describe("storeDataSchema", () => {
       "yalla-ludo",
       "sugo",
     ]);
+    expect(
+      result.data.products.map((product) => [
+        product.id,
+        product.section,
+        product.featured,
+      ]),
+    ).toEqual([
+      ["free-fire", "games", true],
+      ["pubg-mobile", "games", true],
+      ["yalla-ludo", "live", true],
+      ["sugo", "live", true],
+    ]);
     expect(result.data.paymentMethods.map((method) => method.id)).toEqual([
       "baridimob",
       "binance",
       "bybit",
     ]);
+  });
+
+  it("defaults section to games and featured to false for legacy data", () => {
+    const result = parseStoreData({
+      schemaVersion: 1,
+      name: "akatsuki-Store",
+      whatsapp: "0658613828",
+      logoUrl: "/assets/logo.jpg",
+      backdropUrl: "/assets/akatsuki-cloud-bg.jpg",
+      products: [
+        {
+          id: "legacy",
+          name: "Legacy Game",
+          publisher: "Studio",
+          fulfillmentType: "id",
+          imageUrl: "/assets/logo.jpg",
+          offers: [
+            {
+              id: "legacy-1",
+              label: "Pack",
+              price: "800 DA",
+              compareAtPrice: "1,000 DA",
+            },
+          ],
+        },
+      ],
+      paymentMethods: [],
+      bannedIdentifiers: [],
+    });
+
+    expect(result.success).toBe(true);
+    if (!result.success) {
+      return;
+    }
+    expect(result.data.products[0]?.section).toBe("games");
+    expect(result.data.products[0]?.featured).toBe(false);
+    expect(result.data.products[0]?.offers[0]?.compareAtPrice).toBe("1,000 DA");
   });
 
   it("rejects malformed payloads and unsafe asset URLs", () => {

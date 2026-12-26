@@ -478,6 +478,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
           name: "PSN Gift Card",
           publisher: "Sony",
           fulfillmentType: "email",
+          section: "cards",
           imageUrl: "/assets/free-fire.jpg",
           offers: [{ id: "psn-10", label: "10 USD Card", price: "2,400 DA" }],
         },
@@ -495,7 +496,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
       throw new Error("Expected category navigation");
     }
     await user.click(
-      within(desktopCatNav).getByRole("button", { name: "Digital Cards" }),
+      within(desktopCatNav).getByRole("button", { name: "Gift Cards" }),
     );
 
     expect(
@@ -710,7 +711,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(binanceRadio).toHaveFocus();
   });
 
-  it("renders footer outside main as contentinfo landmark and hides no-op category filter", async () => {
+  it("renders footer outside main as contentinfo landmark and shows section tabs", async () => {
     renderStorefront({ initialLocale: "en" });
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
@@ -718,8 +719,27 @@ describe("StorefrontPage 3-view distilled flow", () => {
     const footer = screen.getByRole("contentinfo");
     expect(main.contains(footer)).toBe(false);
 
+    const sectionNav = screen.getByRole("navigation", {
+      name: /Filter by category/i,
+    });
     expect(
-      screen.queryByRole("navigation", { name: /Filter by category/i }),
-    ).not.toBeInTheDocument();
+      within(sectionNav).getByRole("button", { name: "All" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sectionNav).getByRole("button", { name: "Games" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sectionNav).getByRole("button", { name: "Live Apps" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sectionNav).getByRole("button", { name: "Gift Cards" }),
+    ).toBeInTheDocument();
+    // Floating WhatsApp support button is present on the storefront
+    expect(
+      screen.getByRole("link", { name: /Chat with us on WhatsApp/i }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://wa.me/213658613828?text="),
+    );
   });
 });

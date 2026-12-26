@@ -1098,7 +1098,7 @@ html[dir="rtl"] .admin-nav::after {
   }
 
   .admin-offer-row {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
   }
 }
 
@@ -1163,4 +1163,22 @@ html[dir="rtl"] .admin-nav::after {
   html[dir="rtl"] .admin-topbar__back:hover .icon-directional {
     transform: scaleX(-1);
   }
+}
+
+.admin-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target-min);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-on-light);
+}
+
+.admin-checkbox input {
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--accent-crimson);
+  cursor: pointer;
 }

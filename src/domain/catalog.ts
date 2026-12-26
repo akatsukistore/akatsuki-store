@@ -1,18 +1,38 @@
 import { extractDigits, isOrderBanned } from "./banCheck";
 import type {
   CategoryFilter,
-  FulfillmentType,
   Offer,
   OrderValidationError,
   PaymentMethod,
   Product,
+  ProductSection,
 } from "./types";
 
-const CANONICAL_FULFILLMENT_TYPES: readonly FulfillmentType[] = [
-  "id",
-  "user",
-  "email",
+export const CANONICAL_PRODUCT_SECTIONS: readonly ProductSection[] = [
+  "games",
+  "live",
+  "cards",
 ];
+
+export function getProductSection(product: Product): ProductSection {
+  return product.section ?? "games";
+}
+
+export interface ProductSectionGroup {
+  section: ProductSection;
+  products: Product[];
+}
+
+export function groupProductsBySection(
+  products: readonly Product[],
+): ProductSectionGroup[] {
+  return CANONICAL_PRODUCT_SECTIONS.map((section) => ({
+    section,
+    products: products.filter(
+      (product) => getProductSection(product) === section,
+    ),
+  })).filter((group) => group.products.length > 0);
+}
 
 const SAFE_DATA_IMAGE_PATTERN =
   /^data:image\/(png|jpeg|jpg|webp|gif|avif);base64,[A-Za-z0-9+/=]+$/i;
@@ -39,24 +59,13 @@ export function filterProductsByCategory(
     return [...products];
   }
 
-  return products.filter((product) => product.fulfillmentType === category);
+  return products.filter(
+    (product) => getProductSection(product) === category,
+  );
 }
 
-export function getAvailableCategories(
-  products: readonly Product[],
-): CategoryFilter[] {
-  const presentTypes = new Set<FulfillmentType>(
-    products.map((product) => product.fulfillmentType),
-  );
-
-  const categories: CategoryFilter[] = ["all"];
-  for (const fulfillmentType of CANONICAL_FULFILLMENT_TYPES) {
-    if (presentTypes.has(fulfillmentType)) {
-      categories.push(fulfillmentType);
-    }
-  }
-
-  return categories;
+export function getAvailableCategories(): CategoryFilter[] {
+  return ["all", ...CANONICAL_PRODUCT_SECTIONS];
 }
 
 export function sanitizeAssetUrl(url: string, fallback = ""): string {
@@ -126,6 +135,32 @@ export function getLowestPriceLabel(offers: readonly Offer[]): string | null {
   }
 
   return lowestLabel ?? firstOffer.price;
+}
+
+export function getOfferDiscountPercent(offer: Offer): number | null {
+  if (!offer.compareAtPrice) {
+    return null;
+  }
+  const price = extractNumericPrice(offer.price);
+  const compareAt = extractNumericPrice(offer.compareAtPrice);
+  if (price === null || compareAt === null || compareAt <= price || price <= 0) {
+    return null;
+  }
+  const percent = Math.round((1 - price / compareAt) * 100);
+  return percent > 0 ? percent : null;
+}
+
+export function getBestDiscountPercent(
+  offers: readonly Offer[],
+): number | null {
+  let best: number | null = null;
+  for (const offer of offers) {
+    const percent = getOfferDiscountPercent(offer);
+    if (percent !== null && (best === null || percent > best)) {
+      best = percent;
+    }
+  }
+  return best;
 }
 
 export function validateOrderSubmission(
