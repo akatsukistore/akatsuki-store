@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isBraveBrowser,
   isDismissalActive,
   isIosDevice,
   isStandaloneDisplay,
@@ -65,5 +66,39 @@ describe("isDismissalActive", () => {
     expect(
       isDismissalActive(String(now - PWA_DISMISS_COOLDOWN_MS - 1000), now),
     ).toBe(false);
+  });
+});
+
+describe("isBraveBrowser", () => {
+  it("is true when navigator.brave.isBrave resolves true", async () => {
+    await expect(
+      isBraveBrowser({ brave: { isBrave: () => Promise.resolve(true) } }),
+    ).resolves.toBe(true);
+  });
+
+  it("is false when isBrave resolves false or is absent", async () => {
+    await expect(
+      isBraveBrowser({ brave: { isBrave: () => Promise.resolve(false) } }),
+    ).resolves.toBe(false);
+    await expect(isBraveBrowser({})).resolves.toBe(false);
+    await expect(isBraveBrowser({ brave: {} })).resolves.toBe(false);
+    await expect(isBraveBrowser(undefined)).resolves.toBe(false);
+  });
+
+  it("is false when isBrave throws or rejects", async () => {
+    await expect(
+      isBraveBrowser({
+        brave: {
+          isBrave: () => {
+            throw new Error("blocked");
+          },
+        },
+      }),
+    ).resolves.toBe(false);
+    await expect(
+      isBraveBrowser({
+        brave: { isBrave: () => Promise.reject(new Error("blocked")) },
+      }),
+    ).resolves.toBe(false);
   });
 });

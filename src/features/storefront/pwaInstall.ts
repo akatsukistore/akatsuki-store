@@ -31,6 +31,37 @@ export function isIosDevice(
   return platform === "MacIntel" && maxTouchPoints > 1;
 }
 
+export interface BraveNavigatorLike {
+  brave?: {
+    isBrave?: () => Promise<boolean>;
+  };
+}
+
+/**
+ * Brave exposes navigator.brave.isBrave(). Its PWA install prompt can hang
+ * on "downloading" without ever installing, so Brave users get guided to
+ * Chrome instead. Failure-safe: any error means "not Brave".
+ */
+export async function isBraveBrowser(
+  nav: BraveNavigatorLike | undefined,
+): Promise<boolean> {
+  try {
+    if (!nav?.brave || typeof nav.brave.isBrave !== "function") {
+      return false;
+    }
+    return await nav.brave.isBrave();
+  } catch {
+    return false;
+  }
+}
+
+function detectBrave(): Promise<boolean> {
+  if (typeof navigator === "undefined") {
+    return Promise.resolve(false);
+  }
+  return isBraveBrowser(navigator as Navigator & BraveNavigatorLike);
+}
+
 export function isDismissalActive(
   storedValue: string | null,
   now: number,
@@ -86,6 +117,8 @@ export interface PwaInstallState {
   /** True when running as an installed app (standalone display). */
   isInstalled: boolean;
   isIos: boolean;
+  /** Brave browser: native install prompt hangs, guide user to Chrome. */
+  isBrave: boolean;
   /** Native install prompt is available (Chrome/Android). */
   canPromptInstall: boolean;
   /** Banner may show: not installed and not within dismissal cooldown. */
@@ -102,9 +135,22 @@ export function usePwaInstall(): PwaInstallState {
     useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(detectStandalone);
   const [isIos] = useState<boolean>(detectIos);
+  const [isBrave, setIsBrave] = useState<boolean>(false);
   const [bannerDismissed, setBannerDismissed] =
     useState<boolean>(readDismissal);
   const [instructionsOpen, setInstructionsOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void detectBrave().then((brave) => {
+      if (!cancelled && brave) {
+        setIsBrave(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (event: Event): void => {
@@ -128,6 +174,14 @@ export function usePwaInstall(): PwaInstallState {
   }, []);
 
   const requestInstall = useCallback(async (): Promise<void> => {
+    // Re-check at tap time in case detection had not finished yet. In Brave
+    // the native prompt hangs on "downloading", so never trigger it there.
+    const brave = isBrave || (await detectBrave());
+    if (brave) {
+      setIsBrave(true);
+      setInstructionsOpen(true);
+      return;
+    }
     if (deferredPrompt !== null) {
       try {
         await deferredPrompt.prompt();
@@ -144,7 +198,7 @@ export function usePwaInstall(): PwaInstallState {
       return;
     }
     setInstructionsOpen(true);
-  }, [deferredPrompt]);
+  }, [deferredPrompt, isBrave]);
 
   const dismissBanner = useCallback((): void => {
     setBannerDismissed(true);
@@ -165,7 +219,8 @@ export function usePwaInstall(): PwaInstallState {
   return {
     isInstalled,
     isIos,
-    canPromptInstall: deferredPrompt !== null,
+    isBrave,
+    canPromptInstall: deferredPrompt !== null && !isBrave,
     showBanner: !isInstalled && !bannerDismissed,
     instructionsOpen,
     requestInstall,

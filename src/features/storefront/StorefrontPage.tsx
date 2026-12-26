@@ -164,12 +164,40 @@ function StorefrontFooter({
 
 function InstallInstructionsModal({
   isIos,
+  isBrave,
   onClose,
 }: {
   isIos: boolean;
+  isBrave: boolean;
   onClose: () => void;
 }): ReactElement {
   const { t } = useI18n();
+  const [linkCopied, setLinkCopied] = useState<boolean>(false);
+
+  const handleCopyLink = useCallback(async (): Promise<void> => {
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      return;
+    } catch {
+      // Clipboard API unavailable: fall back to a temporary textarea.
+    }
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = url;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- clipboard fallback for older browsers
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setLinkCopied(true);
+    } catch {
+      setLinkCopied(false);
+    }
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {
@@ -183,9 +211,11 @@ function InstallInstructionsModal({
     };
   }, [onClose]);
 
-  const steps = isIos
-    ? [t("pwa.iosStep1"), t("pwa.iosStep2"), t("pwa.iosStep3")]
-    : [t("pwa.androidStep1"), t("pwa.androidStep2"), t("pwa.androidStep3")];
+  const steps = isBrave
+    ? [t("pwa.braveStep1"), t("pwa.braveStep2"), t("pwa.braveStep3")]
+    : isIos
+      ? [t("pwa.iosStep1"), t("pwa.iosStep2"), t("pwa.iosStep3")]
+      : [t("pwa.androidStep1"), t("pwa.androidStep2"), t("pwa.androidStep3")];
 
   return (
     <div
@@ -218,6 +248,11 @@ function InstallInstructionsModal({
             <CloseIcon size={16} />
           </button>
         </div>
+        {isBrave ? (
+          <p className="sf-install-modal__notice" role="note">
+            {t("pwa.braveNotice")}
+          </p>
+        ) : null}
         <ol className="sf-install-modal__steps">
           {steps.map((step, index) => (
             <li key={step} className="sf-install-modal__step">
@@ -228,6 +263,18 @@ function InstallInstructionsModal({
             </li>
           ))}
         </ol>
+        {isBrave ? (
+          <button
+            type="button"
+            className="sf-install-modal__copy"
+            aria-live="polite"
+            onClick={() => {
+              void handleCopyLink();
+            }}
+          >
+            {linkCopied ? t("pwa.linkCopied") : t("pwa.copyLink")}
+          </button>
+        ) : null}
         <button
           type="button"
           className="sf-install-modal__done"
@@ -633,6 +680,7 @@ export function StorefrontPage({
       {pwaInstall.instructionsOpen ? (
         <InstallInstructionsModal
           isIos={pwaInstall.isIos}
+          isBrave={pwaInstall.isBrave}
           onClose={pwaInstall.closeInstructions}
         />
       ) : null}
