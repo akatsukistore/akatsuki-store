@@ -17,7 +17,7 @@ import {
   filterProductsByCategory,
   getAvailableCategories,
 } from "@/domain/catalog";
-import type { CategoryFilter, Offer } from "@/domain/types";
+import type { CategoryFilter, Offer, PaymentMethod } from "@/domain/types";
 import { normalizeWhatsAppNumber } from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
 import { CatalogHomeView } from "./CatalogHomeView";
@@ -72,12 +72,16 @@ function detectIosNonStandalone(): boolean {
 }
 
 interface StorefrontFooterProps {
+  storeName: string;
   storeWhatsapp: string;
+  paymentMethods: readonly PaymentMethod[];
   onNavigateAdmin: () => void;
 }
 
 function StorefrontFooter({
+  storeName,
   storeWhatsapp,
+  paymentMethods,
   onNavigateAdmin,
 }: StorefrontFooterProps): ReactElement {
   const { t } = useI18n();
@@ -178,26 +182,48 @@ function StorefrontFooter({
       ) : null}
 
       <div className="sf-footer">
-        <p className="sf-footer__rights">{t("footer.rights")}</p>
-        <div className="sf-footer__links">
-          {supportUrl ? (
-            <a
-              href={supportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sf-footer__link"
-            >
-              <span>{t("footer.whatsappDirect")}</span>
-              <ExternalLinkIcon size={14} />
-            </a>
+        <div className="sf-footer__grid">
+          <div className="sf-footer__col">
+            <p className="sf-footer__brand ltr-value">{storeName}</p>
+            <p className="sf-footer__rights">{t("footer.rights")}</p>
+          </div>
+
+          {paymentMethods.length > 0 ? (
+            <div className="sf-footer__col">
+              <p className="sf-footer__title">{t("footer.paymentsTitle")}</p>
+              <ul className="sf-footer__payments">
+                {paymentMethods.map((method) => (
+                  <li key={method.id} className="sf-footer__pay-chip">
+                    <span className="ltr-value">{method.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
-          <button
-            type="button"
-            className="sf-footer__admin"
-            onClick={onNavigateAdmin}
-          >
-            {t("footer.adminLink")}
-          </button>
+
+          <div className="sf-footer__col">
+            <p className="sf-footer__title">{t("footer.contactTitle")}</p>
+            <div className="sf-footer__links">
+              {supportUrl ? (
+                <a
+                  href={supportUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sf-footer__link"
+                >
+                  <span>{t("footer.whatsappDirect")}</span>
+                  <ExternalLinkIcon size={14} />
+                </a>
+              ) : null}
+              <button
+                type="button"
+                className="sf-footer__admin"
+                onClick={onNavigateAdmin}
+              >
+                {t("footer.adminLink")}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
@@ -228,6 +254,7 @@ export function StorefrontPage({
   } = useStoreData();
 
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [offerSelection, setOfferSelection] = useState<OfferSelectionState>(
     () => {
       const draft = readCheckoutDraft();
@@ -251,10 +278,18 @@ export function StorefrontPage({
     ? activeCategory
     : "all";
 
-  const filteredProducts = useMemo(
-    () => filterProductsByCategory(products, resolvedCategory),
-    [products, resolvedCategory],
-  );
+  const filteredProducts = useMemo(() => {
+    const byCategory = filterProductsByCategory(products, resolvedCategory);
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return byCategory;
+    }
+    return byCategory.filter(
+      (product) =>
+        product.name.toLowerCase().includes(query) ||
+        product.publisher.toLowerCase().includes(query),
+    );
+  }, [products, resolvedCategory, searchQuery]);
 
   const viewProduct = useMemo(() => {
     if (view.kind === "home") {
@@ -295,6 +330,7 @@ export function StorefrontPage({
 
   const handleResetFilter = useCallback((): void => {
     setActiveCategory("all");
+    setSearchQuery("");
   }, []);
 
   const handleSelectGame = useCallback(
@@ -364,6 +400,9 @@ export function StorefrontPage({
           categories={[]}
           activeCategory="all"
           showCategoryFilter={false}
+          searchQuery=""
+          showSearch={false}
+          onSearchChange={setSearchQuery}
           onSelectCategory={handleSelectCategory}
           onNavigateHome={onNavigateHome}
           onNavigateAdmin={onNavigateAdmin}
@@ -381,7 +420,6 @@ export function StorefrontPage({
           </section>
           <section
             className="sf-catalog-stage"
-            data-surface="light"
             aria-label={t("catalog.loading")}
           >
             <div className="sf-catalog-stage__inner">
@@ -389,10 +427,10 @@ export function StorefrontPage({
                 {t("catalog.loading")}
               </p>
               <div className="sf-catalog-grid">
-                <div className="sf-skeleton sf-skeleton--light sf-skeleton--poster" />
-                <div className="sf-skeleton sf-skeleton--light sf-skeleton--poster" />
-                <div className="sf-skeleton sf-skeleton--light sf-skeleton--poster" />
-                <div className="sf-skeleton sf-skeleton--light sf-skeleton--poster" />
+                <div className="sf-skeleton sf-skeleton--poster" />
+                <div className="sf-skeleton sf-skeleton--poster" />
+                <div className="sf-skeleton sf-skeleton--poster" />
+                <div className="sf-skeleton sf-skeleton--poster" />
               </div>
             </div>
           </section>
@@ -413,14 +451,17 @@ export function StorefrontPage({
           categories={[]}
           activeCategory="all"
           showCategoryFilter={false}
+          searchQuery=""
+          showSearch={false}
+          onSearchChange={setSearchQuery}
           onSelectCategory={handleSelectCategory}
           onNavigateHome={onNavigateHome}
           onNavigateAdmin={onNavigateAdmin}
         />
         <main id="main-content" className="sf-error-stage">
-          <div className="sf-error-card" data-surface="light">
+          <div className="sf-error-card">
             <h1 className="sf-error-card__title">{t("catalog.errorTitle")}</h1>
-            <StatusBanner tone="error" surface="light" message={error} />
+            <StatusBanner tone="error" surface="dark" message={error} />
             <button
               type="button"
               className="sf-error-card__retry"
@@ -455,6 +496,9 @@ export function StorefrontPage({
         categories={availableCategories}
         activeCategory={resolvedCategory}
         showCategoryFilter={isEffectiveHomeView}
+        searchQuery={searchQuery}
+        showSearch={isEffectiveHomeView}
+        onSearchChange={setSearchQuery}
         onSelectCategory={handleSelectCategory}
         onNavigateHome={onNavigateHome}
         onNavigateAdmin={onNavigateAdmin}
@@ -489,9 +533,12 @@ export function StorefrontPage({
             products={filteredProducts}
             backdropUrl={storeData.backdropUrl}
             transitioningProductId={transitioningProductId}
+            isSearching={searchQuery.trim().length > 0}
             onSelectGame={handleSelectGame}
             onResetFilter={
-              resolvedCategory !== "all" ? handleResetFilter : undefined
+              resolvedCategory !== "all" || searchQuery.trim().length > 0
+                ? handleResetFilter
+                : undefined
             }
           />
         ) : view.kind === "game" ? (
@@ -518,7 +565,9 @@ export function StorefrontPage({
       </main>
 
       <StorefrontFooter
+        storeName={storeData.name}
         storeWhatsapp={storeData.whatsapp}
+        paymentMethods={storeData.paymentMethods}
         onNavigateAdmin={onNavigateAdmin}
       />
     </div>

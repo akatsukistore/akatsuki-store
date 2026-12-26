@@ -1,5 +1,5 @@
 import { useCallback, useRef, type ReactElement } from "react";
-import { SettingsIcon } from "@/components/Icons";
+import { SearchIcon, SettingsIcon } from "@/components/Icons";
 import { sanitizeAssetUrl } from "@/domain/catalog";
 import type { CategoryFilter, Locale } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
@@ -11,6 +11,9 @@ export interface TopNavProps {
   categories: readonly CategoryFilter[];
   activeCategory: CategoryFilter;
   showCategoryFilter: boolean;
+  searchQuery: string;
+  showSearch: boolean;
+  onSearchChange: (query: string) => void;
   onSelectCategory: (category: CategoryFilter) => void;
   onNavigateHome: () => void;
   onNavigateAdmin: () => void;
@@ -38,6 +41,9 @@ export function TopNav({
   categories,
   activeCategory,
   showCategoryFilter,
+  searchQuery,
+  showSearch,
+  onSearchChange,
   onSelectCategory,
   onNavigateHome,
   onNavigateAdmin,
@@ -79,39 +85,28 @@ export function TopNav({
               className="sf-brand__mark"
               src={safeLogoUrl}
               alt=""
-              width={32}
-              height={32}
+              width={36}
+              height={36}
             />
           </span>
           <span className="sf-brand__name ltr-value">{storeName}</span>
         </button>
 
-        {showCategories ? (
-          <nav
-            className="sf-topbar__cats"
-            aria-label={t("nav.categoryFilter")}
-          >
-            {categories.map((category) => {
-              const isActive = category === activeCategory;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  className={
-                    isActive
-                      ? "sf-cat-tab sf-cat-tab--active"
-                      : "sf-cat-tab"
-                  }
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    onSelectCategory(category);
-                  }}
-                >
-                  {t(CATEGORY_LABEL_KEYS[category])}
-                </button>
-              );
-            })}
-          </nav>
+        {showSearch ? (
+          <label className="sf-search">
+            <SearchIcon size={18} className="sf-search__icon" />
+            <span className="sr-only">{t("nav.searchLabel")}</span>
+            <input
+              type="search"
+              className="sf-search__input"
+              value={searchQuery}
+              placeholder={t("nav.searchPlaceholder")}
+              aria-label={t("nav.searchLabel")}
+              onChange={(event) => {
+                onSearchChange(event.target.value);
+              }}
+            />
+          </label>
         ) : null}
 
         <div className="sf-topbar__controls">
@@ -156,10 +151,7 @@ export function TopNav({
       </div>
 
       {showCategories ? (
-        <nav
-          className="sf-mobile-cats"
-          aria-label={t("nav.categoryFilter")}
-        >
+        <nav className="sf-cats" aria-label={t("nav.categoryFilter")}>
           {categories.map((category) => {
             const isActive = category === activeCategory;
             return (
@@ -167,9 +159,7 @@ export function TopNav({
                 key={category}
                 type="button"
                 className={
-                  isActive
-                    ? "sf-mobile-cats__tab sf-mobile-cats__tab--active"
-                    : "sf-mobile-cats__tab"
+                  isActive ? "sf-cat-tab sf-cat-tab--active" : "sf-cat-tab"
                 }
                 aria-pressed={isActive}
                 onClick={() => {

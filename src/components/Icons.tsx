@@ -276,3 +276,37 @@ export function InfoIcon(props: IconProps): ReactElement {
     </BaseIcon>
   );
 }
+
+export function SearchIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M16.5 16.5L21 21" />
+    </BaseIcon>
+  );
+}
+
+export function ZapIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M13 2.5L4.5 13.5H11L9.5 21.5L19 10H12.5L13 2.5Z" />
+    </BaseIcon>
+  );
+}
+
+export function ShieldCheckIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 3L4.5 6V12C4.5 16.5 7.7 19.8 12 21.5C16.3 19.8 19.5 16.5 19.5 12V6L12 3Z" />
+      <path d="M8.5 12L11 14.5L15.5 9.5" />
+    </BaseIcon>
+  );
+}
+
+export function MessageIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M21 12C21 16.4 17 20 12 20C10.7 20 9.5 19.8 8.4 19.3L3.5 20.5L4.8 15.9C3.7 14.8 3 13.5 3 12C3 7.6 7 4 12 4C17 4 21 7.6 21 12Z" />
+    </BaseIcon>
+  );
+}

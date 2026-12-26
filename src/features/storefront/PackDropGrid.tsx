@@ -67,8 +67,14 @@ export function PackDropGrid({
       aria-labelledby="sf-packs-heading"
     >
       <div className="sf-section-head">
+        <span className="sf-step-circle" aria-hidden="true">
+          1
+        </span>
         <h2 id="sf-packs-heading" className="sf-section-head__title">
-          {t("catalog.packsHeading", { product: product.name })}
+          {t("game.stepSelectPack")}
+          <span className="sf-section-head__subtitle">
+            {t("catalog.packsHeading", { product: product.name })}
+          </span>
         </h2>
         <span className="sf-section-head__meta tabular-nums">
           {t("catalog.offersCount", { count: product.offers.length })}

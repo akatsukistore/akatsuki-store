@@ -486,7 +486,7 @@ export function OrderManifestForm({
       {bannedErrorCode ? (
         <StatusBanner
           tone="error"
-          surface="light"
+          surface="dark"
           message={t(VALIDATION_KEY_MAP[bannedErrorCode])}
         />
       ) : null}
@@ -494,7 +494,7 @@ export function OrderManifestForm({
       {offerErrorCode ? (
         <StatusBanner
           tone="error"
-          surface="light"
+          surface="dark"
           message={t(VALIDATION_KEY_MAP[offerErrorCode])}
         />
       ) : null}
@@ -502,10 +502,17 @@ export function OrderManifestForm({
       {paymentErrorCode ? (
         <StatusBanner
           tone="error"
-          surface="light"
+          surface="dark"
           message={t(VALIDATION_KEY_MAP[paymentErrorCode])}
         />
       ) : null}
+
+      <div className="sf-step-head">
+        <span className="sf-step-circle" aria-hidden="true">
+          2
+        </span>
+        <h2 className="sf-step-head__title">{t("checkout.stepDetails")}</h2>
+      </div>
 
       <div className="sf-field-grid">
         <div className="sf-field">
@@ -607,6 +614,13 @@ export function OrderManifestForm({
         </div>
       </div>
 
+      <div className="sf-step-head">
+        <span className="sf-step-circle" aria-hidden="true">
+          3
+        </span>
+        <h2 className="sf-step-head__title">{t("checkout.stepPayment")}</h2>
+      </div>
+
       <div className="sf-pay-group">
         <span className="sf-sub-label">{t("order.paymentTitle")}</span>
 
@@ -706,7 +720,7 @@ export function OrderManifestForm({
         ) : (
           <StatusBanner
             tone="warning"
-            surface="light"
+            surface="dark"
             message={t("admin.payments.empty")}
           />
         )}
@@ -839,7 +853,7 @@ export function OrderManifestForm({
       {launchedWhatsappUrl ? (
         <StatusBanner
           tone="success"
-          surface="light"
+          surface="dark"
           message={t("order.whatsappLaunched")}
           action={{
             label: t("order.submitWhatsapp"),
@@ -850,17 +864,19 @@ export function OrderManifestForm({
         />
       ) : null}
 
-      <button type="submit" className="sf-cta-btn sf-submit-btn">
+      <div className="sf-submit-bar">
+        <button type="submit" className="sf-cta-btn sf-submit-btn">
         <span className="sf-cta-btn__lead">
           <SendIcon size={18} />
           <span>{t("order.submitWhatsapp")}</span>
         </span>
-        {selectedOffer ? (
-          <span className="sf-cta-btn__total ltr-value tabular-nums">
-            {selectedOffer.price}
-          </span>
-        ) : null}
-      </button>
+          {selectedOffer ? (
+            <span className="sf-cta-btn__total ltr-value tabular-nums">
+              {selectedOffer.price}
+            </span>
+          ) : null}
+        </button>
+      </div>
     </form>
   );
 }

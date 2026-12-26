@@ -124,17 +124,16 @@ export function GameDropView({
             </h1>
 
             <p className="sf-game-meta">
-              <span className="sf-game-meta__publisher">
+              <span className="sf-game-meta__chip sf-game-meta__publisher">
                 {isPublisherLatin ? (
                   <span className="ltr-value">{product.publisher}</span>
                 ) : (
                   product.publisher
                 )}
               </span>
-              <span className="sf-game-meta__sep" aria-hidden="true">
-                /
+              <span className="sf-game-meta__chip sf-game-meta__chip--accent">
+                {deliveryLabel}
               </span>
-              <span>{deliveryLabel}</span>
             </p>
           </div>
         </div>
@@ -204,7 +203,7 @@ export function GameDropView({
         ) : null}
       </section>
 
-      <section className="sf-sheet sf-sheet--game" data-surface="light">
+      <section className="sf-sheet sf-sheet--game">
         <PackDropGrid
           product={product}
           selectedOfferId={selectedOffer?.id ?? null}

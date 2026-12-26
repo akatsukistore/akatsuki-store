@@ -1,13 +1,20 @@
 import type { CSSProperties, ReactElement } from "react";
+import {
+  MessageIcon,
+  ShieldCheckIcon,
+  ZapIcon,
+} from "@/components/Icons";
 import { getLowestPriceLabel, sanitizeAssetUrl } from "@/domain/catalog";
-import type { Product } from "@/domain/types";
+import type { FulfillmentType, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
+import type { TranslationKey } from "@/i18n/translations";
 import { isLatinLeading } from "./storefrontUtils";
 
 export interface CatalogHomeViewProps {
   products: readonly Product[];
   backdropUrl?: string | undefined;
   transitioningProductId?: string | null | undefined;
+  isSearching?: boolean | undefined;
   onSelectGame: (productId: string) => void;
   onResetFilter?: (() => void) | undefined;
 }
@@ -16,10 +23,17 @@ type ViewTransitionStyle = CSSProperties & {
   viewTransitionName?: string | undefined;
 };
 
+const FULFILLMENT_LABEL_KEYS: Readonly<Record<FulfillmentType, TranslationKey>> = {
+  id: "catalog.filterId",
+  user: "catalog.filterUser",
+  email: "catalog.filterEmail",
+};
+
 export function CatalogHomeView({
   products,
   backdropUrl,
   transitioningProductId,
+  isSearching = false,
   onSelectGame,
   onResetFilter,
 }: CatalogHomeViewProps): ReactElement {
@@ -32,30 +46,49 @@ export function CatalogHomeView({
   return (
     <div className="sf-home">
       <section className="sf-home-hero" aria-labelledby="sf-home-heading">
-        {safeBackdropUrl ? (
-          <img
-            src={safeBackdropUrl}
-            alt=""
-            aria-hidden="true"
-            className="sf-backdrop-img"
-            decoding="async"
-          />
-        ) : null}
+        <div className="sf-home-hero__banner">
+          {safeBackdropUrl ? (
+            <img
+              src={safeBackdropUrl}
+              alt=""
+              aria-hidden="true"
+              className="sf-backdrop-img"
+              decoding="async"
+            />
+          ) : null}
 
-        <div className="sf-home-hero__inner">
-          <h1 id="sf-home-heading" className="sf-home-hero__title">
-            {t("home.browseTitle")}
-          </h1>
-          <p className="sf-home-hero__tagline">{t("home.tagline")}</p>
+          <div className="sf-home-hero__inner">
+            <h1 id="sf-home-heading" className="sf-home-hero__title">
+              {t("home.browseTitle")}
+            </h1>
+            <p className="sf-home-hero__tagline">{t("home.tagline")}</p>
+            <ul className="sf-hero-chips">
+              <li className="sf-hero-chip">
+                <ZapIcon size={15} />
+                <span>{t("home.trustFast")}</span>
+              </li>
+              <li className="sf-hero-chip">
+                <ShieldCheckIcon size={15} />
+                <span>{t("home.trustSafe")}</span>
+              </li>
+              <li className="sf-hero-chip">
+                <MessageIcon size={15} />
+                <span>{t("home.trustSupport")}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section
-        className="sf-catalog-stage"
-        data-surface="light"
-        aria-label={t("catalog.title")}
-      >
+      <section className="sf-catalog-stage" aria-label={t("catalog.title")}>
         <div className="sf-catalog-stage__inner">
+          <div className="sf-catalog-head">
+            <h2 className="sf-catalog-head__title">{t("catalog.title")}</h2>
+            <span className="sf-catalog-head__count tabular-nums">
+              {t("catalog.productsCount", { count: products.length })}
+            </span>
+          </div>
+
           {products.length > 0 ? (
             <div className="sf-catalog-grid">
               {products.map((product, index) => {
@@ -78,10 +111,7 @@ export function CatalogHomeView({
                       onSelectGame(product.id);
                     }}
                   >
-                    <span
-                      className="sf-poster-card__media"
-                      style={mediaStyle}
-                    >
+                    <span className="sf-poster-card__media" style={mediaStyle}>
                       {safeCoverUrl ? (
                         <img
                           src={safeCoverUrl}
@@ -99,6 +129,9 @@ export function CatalogHomeView({
                           aria-hidden="true"
                         />
                       )}
+                      <span className="sf-poster-card__badge">
+                        {t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType])}
+                      </span>
                     </span>
 
                     <span className="sf-poster-card__body">
@@ -140,7 +173,9 @@ export function CatalogHomeView({
             </div>
           ) : (
             <div className="sf-empty-sheet">
-              <p className="sf-empty-sheet__text">{t("catalog.empty")}</p>
+              <p className="sf-empty-sheet__text">
+                {isSearching ? t("catalog.noResults") : t("catalog.empty")}
+              </p>
               {onResetFilter ? (
                 <button
                   type="button"

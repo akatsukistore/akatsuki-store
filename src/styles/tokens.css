@@ -69,6 +69,20 @@
   --space-11: 44px;
   --space-12: 48px;
 
+  /* Storefront (BitTopup/VGTopup-style, Akatsuki black/red) tokens */
+  --sf-bg: #0a0a0c;
+  --sf-card: #15151a;
+  --sf-card-raised: #1d1d24;
+  --sf-border: #26262f;
+  --sf-border-strong: #3a3a46;
+  --accent-bright: #e8262f;
+  --accent-deep: #8c1017;
+  --accent-gradient: linear-gradient(135deg, #e8262f 0%, #c81922 55%, #8c1017 100%);
+  --price-gold: #ffc531;
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  --radius-pill: 999px;
+
   /* Architectural geometry */
   --radius-sharp: 2px;
   --radius-none: 0px;

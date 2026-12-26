@@ -95,7 +95,6 @@ export function CheckoutView({
 
       <section
         className="sf-checkout-sheet"
-        data-surface="light"
         aria-labelledby="sf-checkout-heading"
       >
         <div className="sf-checkout-col">
