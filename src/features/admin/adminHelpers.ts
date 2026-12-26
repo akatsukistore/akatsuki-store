@@ -73,6 +73,8 @@ export function createEmptyProduct(
     fulfillmentType: "id",
     section: "games",
     featured: false,
+    available: true,
+    idFormat: { type: "alphanumeric", minLength: 4, maxLength: 20 },
     imageUrl: "",
     offers: [
       {
@@ -141,13 +143,13 @@ export function hasDuplicateBan(
 }
 
 const MOVE_UP_LABELS: Readonly<Record<Locale, string>> = {
-  ar: "نقل الباقة للأعلى",
+  ar: "نقل الباقة إلى الأعلى",
   en: "Move offer up",
   fr: "Monter l'offre",
 };
 
 const MOVE_DOWN_LABELS: Readonly<Record<Locale, string>> = {
-  ar: "نقل الباقة للأسفل",
+  ar: "نقل الباقة إلى الأسفل",
   en: "Move offer down",
   fr: "Descendre l'offre",
 };

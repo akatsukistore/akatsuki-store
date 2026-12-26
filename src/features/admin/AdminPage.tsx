@@ -668,6 +668,7 @@ export function AdminPage({
                   logoUrl={draft.logoUrl}
                   backdropUrl={draft.backdropUrl}
                   usdRateDzd={draft.usdRateDzd}
+                  announcement={draft.announcement}
                   onChange={handleSettingsChange}
                 />
               ) : activeSection === "bans" ? (

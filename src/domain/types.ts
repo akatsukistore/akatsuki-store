@@ -13,6 +13,20 @@ export interface Offer {
   compareAtPrice?: string | undefined;
 }
 
+export type IdFormatType = "numeric" | "alphanumeric" | "free";
+
+export interface PlayerIdFormat {
+  type: IdFormatType;
+  minLength: number;
+  maxLength: number;
+}
+
+export const DEFAULT_PLAYER_ID_FORMAT: PlayerIdFormat = {
+  type: "alphanumeric",
+  minLength: 4,
+  maxLength: 20,
+};
+
 export interface Product {
   id: string;
   name: string;
@@ -20,8 +34,16 @@ export interface Product {
   fulfillmentType: FulfillmentType;
   section?: ProductSection | undefined;
   featured?: boolean | undefined;
+  available?: boolean | undefined;
+  idFormat?: PlayerIdFormat | undefined;
   imageUrl: string;
   offers: Offer[];
+}
+
+export interface StoreAnnouncement {
+  ar: string;
+  en: string;
+  fr: string;
 }
 
 export type PaymentCurrency = "DZD" | "USD";
@@ -41,6 +63,7 @@ export interface StoreData {
   logoUrl: string;
   backdropUrl: string;
   usdRateDzd?: number | undefined;
+  announcement?: StoreAnnouncement | undefined;
   products: Product[];
   paymentMethods: PaymentMethod[];
   bannedIdentifiers: string[];
@@ -74,6 +97,9 @@ export type OrderValidationErrorCode =
   | "offerRequired"
   | "accountRequired"
   | "invalidEmail"
+  | "idInvalidChars"
+  | "idTooShort"
+  | "idTooLong"
   | "phoneRequired"
   | "phoneInvalid"
   | "paymentMethodRequired"
@@ -83,4 +109,5 @@ export type OrderValidationErrorCode =
 export interface OrderValidationError {
   field: OrderValidationField;
   code: OrderValidationErrorCode;
+  params?: Readonly<Record<string, string | number>> | undefined;
 }

@@ -1,11 +1,14 @@
 import { extractDigits, isOrderBanned } from "./banCheck";
-import type {
-  CategoryFilter,
-  Offer,
-  OrderValidationError,
-  PaymentMethod,
-  Product,
-  ProductSection,
+import {
+  DEFAULT_PLAYER_ID_FORMAT,
+  type CategoryFilter,
+  type Offer,
+  type OrderValidationError,
+  type OrderValidationErrorCode,
+  type PaymentMethod,
+  type PlayerIdFormat,
+  type Product,
+  type ProductSection,
 } from "./types";
 
 export const CANONICAL_PRODUCT_SECTIONS: readonly ProductSection[] = [
@@ -186,6 +189,18 @@ export function validateOrderSubmission(
     !EMAIL_PATTERN.test(trimmedAccount)
   ) {
     errors.push({ field: "accountIdentifier", code: "invalidEmail" });
+  } else if (input.product?.fulfillmentType === "id") {
+    const result = validatePlayerId(
+      trimmedAccount,
+      resolvePlayerIdFormat(input.product),
+    );
+    if (!result.valid && result.code !== null) {
+      errors.push({
+        field: "accountIdentifier",
+        code: result.code,
+        params: result.params,
+      });
+    }
   }
 
   if (trimmedPhone.length === 0) {
@@ -209,4 +224,92 @@ export function validateOrderSubmission(
   }
 
   return errors;
+}
+
+export function isProductAvailable(product: Product): boolean {
+  return product.available !== false;
+}
+
+export type ProductSort = "featured" | "priceAsc" | "priceDesc";
+
+export function getCheapestOfferPrice(product: Product): number | null {
+  let cheapest: number | null = null;
+  for (const offer of product.offers) {
+    const parsed = extractNumericPrice(offer.price);
+    if (parsed !== null && (cheapest === null || parsed < cheapest)) {
+      cheapest = parsed;
+    }
+  }
+  return cheapest;
+}
+
+export function sortProducts(
+  products: readonly Product[],
+  sort: ProductSort,
+): Product[] {
+  const indexed = products.map((product, index) => ({ product, index }));
+  indexed.sort((a, b) => {
+    if (sort === "featured") {
+      const featuredDelta =
+        Number(b.product.featured ?? false) -
+        Number(a.product.featured ?? false);
+      return featuredDelta !== 0 ? featuredDelta : a.index - b.index;
+    }
+    const priceA = getCheapestOfferPrice(a.product);
+    const priceB = getCheapestOfferPrice(b.product);
+    if (priceA === null && priceB === null) return a.index - b.index;
+    if (priceA === null) return 1;
+    if (priceB === null) return -1;
+    const delta = sort === "priceAsc" ? priceA - priceB : priceB - priceA;
+    return delta !== 0 ? delta : a.index - b.index;
+  });
+  return indexed.map((entry) => entry.product);
+}
+
+export function resolvePlayerIdFormat(product: Product): PlayerIdFormat {
+  const format = product.idFormat;
+  if (!format) return DEFAULT_PLAYER_ID_FORMAT;
+  const minLength = Math.max(1, Math.floor(format.minLength) || 1);
+  const maxLength = Math.max(minLength, Math.floor(format.maxLength) || minLength);
+  return { type: format.type, minLength, maxLength };
+}
+
+export interface PlayerIdValidationResult {
+  valid: boolean;
+  code: OrderValidationErrorCode | null;
+  params?: Readonly<Record<string, string | number>> | undefined;
+}
+
+export function validatePlayerId(
+  rawValue: string,
+  format: PlayerIdFormat,
+): PlayerIdValidationResult {
+  const value = rawValue.trim();
+  if (value.length === 0) {
+    return { valid: false, code: "accountRequired" };
+  }
+  if (value.length < format.minLength) {
+    return {
+      valid: false,
+      code: "idTooShort",
+      params: { min: format.minLength },
+    };
+  }
+  if (value.length > format.maxLength) {
+    return {
+      valid: false,
+      code: "idTooLong",
+      params: { max: format.maxLength },
+    };
+  }
+  if (format.type === "numeric" && !/^\d+$/.test(value)) {
+    return { valid: false, code: "idInvalidChars" };
+  }
+  if (format.type === "alphanumeric" && !/^[A-Za-z0-9]+$/.test(value)) {
+    return { valid: false, code: "idInvalidChars" };
+  }
+  if (format.type === "free" && /\s/.test(value)) {
+    return { valid: false, code: "idInvalidChars" };
+  }
+  return { valid: true, code: null };
 }

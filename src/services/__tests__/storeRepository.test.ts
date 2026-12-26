@@ -25,6 +25,7 @@ const validStoreData: StoreData = {
       fulfillmentType: "id",
       section: "games",
       featured: false,
+      available: true,
       imageUrl: "/assets/free-fire.jpg",
       offers: [{ id: "ff-110", label: "110 Diamonds", price: "290 DA" }],
     },

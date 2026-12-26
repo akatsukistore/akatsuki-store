@@ -12,9 +12,13 @@ import {
   UploadIcon,
 } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
-import { sanitizeAssetUrl } from "@/domain/catalog";
+import {
+  resolvePlayerIdFormat,
+  sanitizeAssetUrl,
+} from "@/domain/catalog";
 import type {
   FulfillmentType,
+  IdFormatType,
   Offer,
   Product,
   ProductSection,
@@ -44,6 +48,12 @@ function isFulfillmentType(value: string): value is FulfillmentType {
 
 function isProductSection(value: string): value is ProductSection {
   return value === "games" || value === "live" || value === "cards";
+}
+
+function isIdFormatType(value: string): value is IdFormatType {
+  return (
+    value === "numeric" || value === "alphanumeric" || value === "free"
+  );
 }
 
 export function ProductCatalogEditor({
@@ -510,6 +520,153 @@ export function ProductCatalogEditor({
                           />
                           <span>{t("catalog.featuredBadge")}</span>
                         </label>
+                      </div>
+
+                      <div className="admin-field">
+                        <span className="admin-field__label">
+                          {t("admin.catalog.available")}
+                        </span>
+                        <label className="admin-checkbox">
+                          <input
+                            type="checkbox"
+                            checked={product.available !== false}
+                            onChange={(event) => {
+                              const checked = event.target.checked;
+                              updateProductAt(productIndex, (current) => ({
+                                ...current,
+                                available: checked,
+                              }));
+                            }}
+                          />
+                          <span>{t("admin.catalog.availableLabel")}</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="admin-form-grid admin-form-grid--two">
+                      <div className="admin-field">
+                        <label
+                          htmlFor={`product-id-format-${productIndex}`}
+                          className="admin-field__label"
+                        >
+                          {t("admin.catalog.idFormat")} —{" "}
+                          {t("admin.catalog.idFormatType")}
+                        </label>
+                        <span className="admin-select-wrap">
+                          <select
+                            id={`product-id-format-${productIndex}`}
+                            className="admin-select"
+                            value={resolvePlayerIdFormat(product).type}
+                            onChange={(event) => {
+                              const nextType = event.target.value;
+                              if (isIdFormatType(nextType)) {
+                                updateProductAt(productIndex, (current) => ({
+                                  ...current,
+                                  idFormat: {
+                                    ...resolvePlayerIdFormat(current),
+                                    type: nextType,
+                                  },
+                                }));
+                              }
+                            }}
+                          >
+                            <option value="numeric">
+                              {t("admin.catalog.idFormatNumeric")}
+                            </option>
+                            <option value="alphanumeric">
+                              {t("admin.catalog.idFormatAlphanumeric")}
+                            </option>
+                            <option value="free">
+                              {t("admin.catalog.idFormatFree")}
+                            </option>
+                          </select>
+                          <ChevronDownIcon
+                            size={16}
+                            className="admin-select-wrap__icon"
+                          />
+                        </span>
+                        <span className="admin-field__hint">
+                          {t("admin.catalog.idFormatHint")}
+                        </span>
+                      </div>
+
+                      <div className="admin-field">
+                        <label
+                          htmlFor={`product-id-min-${productIndex}`}
+                          className="admin-field__label"
+                        >
+                          {t("admin.catalog.idMinLength")}
+                        </label>
+                        <input
+                          id={`product-id-min-${productIndex}`}
+                          type="number"
+                          min={1}
+                          max={64}
+                          className="admin-input admin-input--mono ltr-value tabular-nums"
+                          value={resolvePlayerIdFormat(product).minLength}
+                          onChange={(event) => {
+                            const parsed = Number.parseInt(
+                              event.target.value,
+                              10,
+                            );
+                            if (Number.isFinite(parsed) && parsed >= 1) {
+                              updateProductAt(productIndex, (current) => {
+                                const format =
+                                  resolvePlayerIdFormat(current);
+                                return {
+                                  ...current,
+                                  idFormat: {
+                                    ...format,
+                                    minLength: parsed,
+                                    maxLength: Math.max(
+                                      format.maxLength,
+                                      parsed,
+                                    ),
+                                  },
+                                };
+                              });
+                            }
+                          }}
+                        />
+                      </div>
+
+                      <div className="admin-field">
+                        <label
+                          htmlFor={`product-id-max-${productIndex}`}
+                          className="admin-field__label"
+                        >
+                          {t("admin.catalog.idMaxLength")}
+                        </label>
+                        <input
+                          id={`product-id-max-${productIndex}`}
+                          type="number"
+                          min={1}
+                          max={128}
+                          className="admin-input admin-input--mono ltr-value tabular-nums"
+                          value={resolvePlayerIdFormat(product).maxLength}
+                          onChange={(event) => {
+                            const parsed = Number.parseInt(
+                              event.target.value,
+                              10,
+                            );
+                            if (Number.isFinite(parsed) && parsed >= 1) {
+                              updateProductAt(productIndex, (current) => {
+                                const format =
+                                  resolvePlayerIdFormat(current);
+                                return {
+                                  ...current,
+                                  idFormat: {
+                                    ...format,
+                                    maxLength: Math.max(
+                                      parsed,
+                                      format.minLength,
+                                    ),
+                                  },
+                                };
+                              });
+                            }
+                          }}
+                        />
                       </div>
                     </div>
 

@@ -83,7 +83,7 @@ describe("translations and store-data copy hygiene", () => {
       "6 offers",
     );
     expect(translate("ar", "catalog.startingFrom", { price: "290 DA" })).toBe(
-      "ابتداء من 290 DA",
+      "ابتداءً من 290 DA",
     );
   });
 });

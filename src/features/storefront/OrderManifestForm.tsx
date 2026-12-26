@@ -23,7 +23,11 @@ import {
   UserIdIcon,
 } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
-import { validateOrderSubmission } from "@/domain/catalog";
+import {
+  resolvePlayerIdFormat,
+  validateOrderSubmission,
+  validatePlayerId,
+} from "@/domain/catalog";
 import {
   formatUsdAmount,
   getPayableAmount,
@@ -41,6 +45,7 @@ import { buildWhatsAppOrderUrl } from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { validateReceiptFile } from "@/services/imageProcessor";
+import type { SavedOrder } from "./customerActivity";
 import {
   clearCheckoutDraft,
   getNextRadioIndex,
@@ -58,6 +63,7 @@ export interface OrderManifestFormProps {
   usdRateDzd?: number | undefined;
   bannedIdentifiers: readonly string[];
   storeWhatsapp: string;
+  onOrderSent?: ((order: Omit<SavedOrder, "id" | "createdAt">) => void) | undefined;
 }
 
 interface FulfillmentFieldConfig {
@@ -101,6 +107,9 @@ const VALIDATION_KEY_MAP: Readonly<
   offerRequired: "validation.offerRequired",
   accountRequired: "validation.accountRequired",
   invalidEmail: "validation.invalidEmail",
+  idInvalidChars: "validation.idInvalidChars",
+  idTooShort: "validation.idTooShort",
+  idTooLong: "validation.idTooLong",
   phoneRequired: "validation.phoneRequired",
   phoneInvalid: "validation.phoneInvalid",
   paymentMethodRequired: "validation.paymentMethodRequired",
@@ -144,6 +153,7 @@ export function OrderManifestForm({
   usdRateDzd,
   bannedIdentifiers,
   storeWhatsapp,
+  onOrderSent,
 }: OrderManifestFormProps): ReactElement {
   const { dir, t } = useI18n();
   const baseId = useId();
@@ -183,6 +193,7 @@ export function OrderManifestForm({
   const [validationErrors, setValidationErrors] = useState<
     OrderValidationError[]
   >([]);
+  const [accountTouched, setAccountTouched] = useState<boolean>(false);
   const [launchedWhatsappUrl, setLaunchedWhatsappUrl] = useState<string | null>(
     null,
   );
@@ -471,6 +482,15 @@ export function OrderManifestForm({
         receiptFileName: receiptFile.name,
       });
 
+      onOrderSent?.({
+        productId: product.id,
+        productName: product.name,
+        offerId: selectedOffer.id,
+        offerLabel: selectedOffer.label,
+        amountLabel: payableLabel ?? selectedOffer.price,
+        paymentMethodName: activePaymentMethod.name,
+        accountIdentifier: accountIdentifier.trim(),
+      });
       clearCheckoutDraft();
       setLaunchedWhatsappUrl(whatsappUrl);
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -485,10 +505,27 @@ export function OrderManifestForm({
       bannedIdentifiers,
       storeWhatsapp,
       payable,
+      payableLabel,
+      onOrderSent,
     ],
   );
 
-  const accountErrorCode = getFieldError(validationErrors, "accountIdentifier");
+  const accountError = validationErrors.find(
+    (item) => item.field === "accountIdentifier",
+  );
+  const liveIdResult =
+    product.fulfillmentType === "id" &&
+    accountTouched &&
+    accountIdentifier.trim().length > 0
+      ? validatePlayerId(
+          accountIdentifier,
+          resolvePlayerIdFormat(product),
+        )
+      : null;
+  const accountErrorCode =
+    accountError?.code ??
+    (liveIdResult && !liveIdResult.valid ? liveIdResult.code : null);
+  const accountErrorParams = accountError?.params ?? liveIdResult?.params;
   const phoneErrorCode = getFieldError(validationErrors, "customerPhone");
   const receiptErrorCode = getFieldError(validationErrors, "receipt");
   const paymentErrorCode = getFieldError(validationErrors, "paymentMethod");
@@ -562,6 +599,10 @@ export function OrderManifestForm({
             dir={accountIdentifier.length > 0 ? "ltr" : undefined}
             value={accountIdentifier}
             placeholder={t(fulfillmentConfig.placeholderKey)}
+            onBlur={() => {
+              setAccountTouched(true);
+              setAccountIdentifier((prev) => prev.trim());
+            }}
             aria-invalid={accountErrorCode !== null}
             aria-describedby={accountErrorCode ? accountErrorId : undefined}
             className={
@@ -584,7 +625,7 @@ export function OrderManifestForm({
           />
           {accountErrorCode ? (
             <p id={accountErrorId} className="sf-field__error" role="alert">
-              {t(VALIDATION_KEY_MAP[accountErrorCode])}
+              {t(VALIDATION_KEY_MAP[accountErrorCode], accountErrorParams)}
             </p>
           ) : null}
         </div>

@@ -12,12 +12,20 @@ import {
   formatUsdAmount,
   getUsdRateDzd,
 } from "@/domain/currency";
-import type { StoreData } from "@/domain/types";
+import type { StoreAnnouncement, StoreData } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { compressImageToDataUrl } from "@/services/imageProcessor";
 
 export type StoreSettingsPatch = Partial<
-  Pick<StoreData, "name" | "whatsapp" | "logoUrl" | "backdropUrl" | "usdRateDzd">
+  Pick<
+    StoreData,
+    | "name"
+    | "whatsapp"
+    | "logoUrl"
+    | "backdropUrl"
+    | "usdRateDzd"
+    | "announcement"
+  >
 >;
 
 export interface StoreSettingsPanelProps {
@@ -26,6 +34,7 @@ export interface StoreSettingsPanelProps {
   logoUrl: string;
   backdropUrl: string;
   usdRateDzd?: number | undefined;
+  announcement?: StoreAnnouncement | undefined;
   onChange: (patch: StoreSettingsPatch) => void;
 }
 
@@ -38,6 +47,7 @@ export function StoreSettingsPanel({
   logoUrl,
   backdropUrl,
   usdRateDzd,
+  announcement,
   onChange,
 }: StoreSettingsPanelProps): ReactElement {
   const { t } = useI18n();
@@ -166,6 +176,50 @@ export function StoreSettingsPanel({
           </span>
         </div>
       </div>
+
+      <section className="admin-section">
+        <h3 className="admin-section__title">
+          {t("admin.settings.announcement")}
+        </h3>
+        <p className="admin-field__hint">
+          {t("admin.settings.announcementHint")}
+        </p>
+        <div className="admin-form-grid">
+          {(
+            [
+              ["ar", "admin.settings.announcementAr"],
+              ["en", "admin.settings.announcementEn"],
+              ["fr", "admin.settings.announcementFr"],
+            ] as const
+          ).map(([localeCode, labelKey]) => (
+            <div className="admin-field" key={localeCode}>
+              <label
+                htmlFor={`admin-announcement-${localeCode}`}
+                className="admin-field__label"
+              >
+                {t(labelKey)}
+              </label>
+              <input
+                id={`admin-announcement-${localeCode}`}
+                type="text"
+                maxLength={280}
+                className="admin-input"
+                value={announcement?.[localeCode] ?? ""}
+                onChange={(event) => {
+                  onChange({
+                    announcement: {
+                      ar: announcement?.ar ?? "",
+                      en: announcement?.en ?? "",
+                      fr: announcement?.fr ?? "",
+                      [localeCode]: event.target.value,
+                    },
+                  });
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="admin-section">
         <div className="admin-media-row">

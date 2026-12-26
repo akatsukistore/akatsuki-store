@@ -25,6 +25,24 @@ export const offerSchema = z.object({
     .optional(),
 });
 
+export const idFormatTypeSchema = z.enum(["numeric", "alphanumeric", "free"]);
+
+export const playerIdFormatSchema = z
+  .object({
+    type: idFormatTypeSchema.default("alphanumeric"),
+    minLength: z.number().int().min(1).max(64).default(4),
+    maxLength: z.number().int().min(1).max(128).default(20),
+  })
+  .refine((format) => format.maxLength >= format.minLength, {
+    message: "ID max length must be at least the min length",
+  });
+
+export const announcementSchema = z.object({
+  ar: z.string().trim().max(280).default(""),
+  en: z.string().trim().max(280).default(""),
+  fr: z.string().trim().max(280).default(""),
+});
+
 export const productSchema = z.object({
   id: z.string().trim().min(1, "Product ID is required"),
   name: z.string().trim().min(1, "Product name is required"),
@@ -32,6 +50,8 @@ export const productSchema = z.object({
   fulfillmentType: fulfillmentTypeSchema,
   section: productSectionSchema.default("games"),
   featured: z.boolean().default(false),
+  available: z.boolean().default(true),
+  idFormat: playerIdFormatSchema.optional(),
   imageUrl: safeAssetUrlSchema,
   offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
 });
@@ -56,6 +76,7 @@ export const storeDataSchema = z.object({
     .number()
     .positive("USD rate must be a positive number")
     .default(271.99),
+  announcement: announcementSchema.optional(),
   products: z.array(productSchema),
   paymentMethods: z.array(paymentMethodSchema),
   bannedIdentifiers: z.array(z.string().trim().min(1)),

@@ -119,7 +119,7 @@ describe("App native View Transitions choreography", () => {
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
     // Forward: Home -> Game
-    await user.click(screen.getByRole("button", { name: /Free Fire/i }));
+    await user.click(screen.getByRole("button", { name: /Free Fire Garena/i }));
     expect(
       screen.getByRole("heading", { level: 1, name: "Free Fire" }),
     ).toBeInTheDocument();
@@ -172,7 +172,7 @@ describe("App native View Transitions choreography", () => {
     render(<App />);
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
-    await user.click(screen.getByRole("button", { name: /Free Fire/i }));
+    await user.click(screen.getByRole("button", { name: /Free Fire Garena/i }));
     expect(
       screen.getByRole("heading", { level: 1, name: "Free Fire" }),
     ).toBeInTheDocument();

@@ -1,8 +1,10 @@
 import { useState, type CSSProperties, type ReactElement } from "react";
 import {
   ChevronDownIcon,
+  ClockIcon,
   GamepadIcon,
   GiftIcon,
+  HeartIcon,
   HelpCircleIcon,
   LayersIcon,
   LiveIcon,
@@ -17,7 +19,9 @@ import {
   getBestDiscountPercent,
   getLowestPriceLabel,
   groupProductsBySection,
+  isProductAvailable,
   sanitizeAssetUrl,
+  type ProductSort,
 } from "@/domain/catalog";
 import type {
   CategoryFilter,
@@ -39,6 +43,14 @@ export interface CatalogHomeViewProps {
   paymentMethods?: readonly PaymentMethod[] | undefined;
   onSelectGame: (productId: string) => void;
   onResetFilter?: (() => void) | undefined;
+  allProducts?: readonly Product[] | undefined;
+  sort?: ProductSort | undefined;
+  onSortChange?: ((sort: ProductSort) => void) | undefined;
+  availableOnly?: boolean | undefined;
+  onAvailableOnlyChange?: ((value: boolean) => void) | undefined;
+  favoriteIds?: readonly string[] | undefined;
+  recentIds?: readonly string[] | undefined;
+  onToggleFavorite?: ((productId: string) => void) | undefined;
 }
 
 type ViewTransitionStyle = CSSProperties & {
@@ -71,19 +83,24 @@ interface ProductCardProps {
   product: Product;
   isTransitionTarget: boolean;
   eager: boolean;
+  isFavorite: boolean;
   onSelectGame: (productId: string) => void;
+  onToggleFavorite?: ((productId: string) => void) | undefined;
 }
 
 function ProductCard({
   product,
   isTransitionTarget,
   eager,
+  isFavorite,
   onSelectGame,
+  onToggleFavorite,
 }: ProductCardProps): ReactElement {
   const { t } = useI18n();
   const safeCoverUrl = sanitizeAssetUrl(product.imageUrl);
   const lowestPrice = getLowestPriceLabel(product.offers);
   const discountPercent = getBestDiscountPercent(product.offers);
+  const available = isProductAvailable(product);
   const isNameLatin = isLatinLeading(product.name);
   const isPublisherLatin = isLatinLeading(product.publisher);
   const mediaStyle: ViewTransitionStyle | undefined = isTransitionTarget
@@ -91,13 +108,20 @@ function ProductCard({
     : undefined;
 
   return (
-    <button
-      type="button"
-      className="sf-poster-card"
-      onClick={() => {
-        onSelectGame(product.id);
-      }}
+    <div
+      className={
+        available
+          ? "sf-poster-card"
+          : "sf-poster-card sf-poster-card--unavailable"
+      }
     >
+      <button
+        type="button"
+        className="sf-poster-card__main"
+        onClick={() => {
+          onSelectGame(product.id);
+        }}
+      >
       <span className="sf-poster-card__media" style={mediaStyle}>
         {safeCoverUrl ? (
           <img
@@ -120,6 +144,11 @@ function ProductCard({
           <span className="sf-poster-card__featured-badge">
             <StarIcon size={12} />
             <span>{t("catalog.featuredBadge")}</span>
+          </span>
+        ) : null}
+        {!available ? (
+          <span className="sf-poster-card__unavailable-badge">
+            {t("catalog.unavailableBadge")}
           </span>
         ) : null}
         {discountPercent !== null ? (
@@ -158,7 +187,30 @@ function ProductCard({
           </span>
         </span>
       </span>
-    </button>
+      </button>
+      {onToggleFavorite ? (
+        <button
+          type="button"
+          className={
+            isFavorite
+              ? "sf-favorite-btn sf-favorite-btn--active"
+              : "sf-favorite-btn"
+          }
+          aria-pressed={isFavorite}
+          aria-label={t(
+            isFavorite
+              ? "catalog.removeFavorite"
+              : "catalog.addFavorite",
+            { product: product.name },
+          )}
+          onClick={() => {
+            onToggleFavorite(product.id);
+          }}
+        >
+          <HeartIcon size={17} />
+        </button>
+      ) : null}
+    </div>
   );
 }
 
@@ -274,6 +326,11 @@ function FaqSection({
 
 export function CatalogHomeView({
   products,
+  allProducts,
+  sort = "featured",
+  onSortChange,
+  availableOnly = false,
+  onAvailableOnlyChange,
   backdropUrl,
   transitioningProductId,
   isSearching = false,
@@ -281,6 +338,9 @@ export function CatalogHomeView({
   paymentMethods = [],
   onSelectGame,
   onResetFilter,
+  favoriteIds = [],
+  recentIds = [],
+  onToggleFavorite,
 }: CatalogHomeViewProps): ReactElement {
   const { t } = useI18n();
   const safeBackdropUrl = backdropUrl ? sanitizeAssetUrl(backdropUrl) : "";
@@ -288,15 +348,32 @@ export function CatalogHomeView({
   const featuredProducts = showExtras
     ? products.filter((product) => product.featured)
     : [];
+  const rowSource = allProducts ?? products;
+  const favoriteProducts = showExtras
+    ? favoriteIds
+        .map((id) => rowSource.find((product) => product.id === id))
+        .filter((product): product is Product => product !== undefined)
+    : [];
+  const recentProducts = showExtras
+    ? recentIds
+        .map((id) => rowSource.find((product) => product.id === id))
+        .filter((product): product is Product => product !== undefined)
+    : [];
   const sectionGroups = groupProductsBySection(products);
 
-  const renderCard = (product: Product, index: number): ReactElement => (
+  const renderCard = (
+    product: Product,
+    index: number,
+    tagTransition = false,
+  ): ReactElement => (
     <ProductCard
       key={product.id}
       product={product}
-      isTransitionTarget={product.id === transitioningProductId}
+      isTransitionTarget={tagTransition && product.id === transitioningProductId}
       eager={index < 2}
+      isFavorite={favoriteIds.includes(product.id)}
       onSelectGame={onSelectGame}
+      onToggleFavorite={onToggleFavorite}
     />
   );
 
@@ -339,6 +416,126 @@ export function CatalogHomeView({
 
       <section className="sf-catalog-stage" aria-label={t("catalog.title")}>
         <div className="sf-catalog-stage__inner">
+          {onSortChange || onAvailableOnlyChange ? (
+            <div className="sf-catalog-controls">
+              {onSortChange ? (
+                <label className="sf-sort-control">
+                  <span className="sf-sort-control__label">
+                    {t("catalog.sortLabel")}
+                  </span>
+                  <span className="sf-sort-control__wrap">
+                    <select
+                      className="sf-sort-control__select"
+                      value={sort}
+                      aria-label={t("catalog.sortLabel")}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        if (
+                          value === "featured" ||
+                          value === "priceAsc" ||
+                          value === "priceDesc"
+                        ) {
+                          onSortChange(value);
+                        }
+                      }}
+                    >
+                      <option value="featured">
+                        {t("catalog.sortFeatured")}
+                      </option>
+                      <option value="priceAsc">
+                        {t("catalog.sortPriceAsc")}
+                      </option>
+                      <option value="priceDesc">
+                        {t("catalog.sortPriceDesc")}
+                      </option>
+                    </select>
+                    <ChevronDownIcon
+                      size={15}
+                      className="sf-sort-control__icon"
+                    />
+                  </span>
+                </label>
+              ) : null}
+              {onAvailableOnlyChange ? (
+                <button
+                  type="button"
+                  className={
+                    availableOnly
+                      ? "sf-available-toggle sf-available-toggle--active"
+                      : "sf-available-toggle"
+                  }
+                  aria-pressed={availableOnly}
+                  onClick={() => {
+                    onAvailableOnlyChange(!availableOnly);
+                  }}
+                >
+                  <span
+                    className="sf-available-toggle__dot"
+                    aria-hidden="true"
+                  />
+                  <span>{t("catalog.availableOnly")}</span>
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+          {favoriteProducts.length > 0 ? (
+            <section
+              className="sf-home-block"
+              aria-labelledby="sf-favorites-heading"
+            >
+              <div className="sf-catalog-head">
+                <h2
+                  id="sf-favorites-heading"
+                  className="sf-catalog-head__title sf-catalog-head__title--icon"
+                >
+                  <span className="sf-catalog-head__icon" aria-hidden="true">
+                    <HeartIcon size={18} />
+                  </span>
+                  <span>{t("catalog.favoritesTitle")}</span>
+                </h2>
+                <span className="sf-catalog-head__count tabular-nums">
+                  {t("catalog.productsCount", {
+                    count: favoriteProducts.length,
+                  })}
+                </span>
+              </div>
+              <div className="sf-featured-row">
+                {favoriteProducts.map((product, index) =>
+                  renderCard(product, index),
+                )}
+              </div>
+            </section>
+          ) : null}
+
+          {recentProducts.length > 0 ? (
+            <section
+              className="sf-home-block"
+              aria-labelledby="sf-recent-heading"
+            >
+              <div className="sf-catalog-head">
+                <h2
+                  id="sf-recent-heading"
+                  className="sf-catalog-head__title sf-catalog-head__title--icon"
+                >
+                  <span className="sf-catalog-head__icon" aria-hidden="true">
+                    <ClockIcon size={18} />
+                  </span>
+                  <span>{t("catalog.recentTitle")}</span>
+                </h2>
+                <span className="sf-catalog-head__count tabular-nums">
+                  {t("catalog.productsCount", {
+                    count: recentProducts.length,
+                  })}
+                </span>
+              </div>
+              <div className="sf-featured-row">
+                {recentProducts.map((product, index) =>
+                  renderCard(product, index),
+                )}
+              </div>
+            </section>
+          ) : null}
+
           {featuredProducts.length > 0 ? (
             <section
               className="sf-home-block"
@@ -387,7 +584,7 @@ export function CatalogHomeView({
                 </div>
                 <div className="sf-catalog-grid">
                   {group.products.map((product, index) =>
-                    renderCard(product, index),
+                    renderCard(product, index, true),
                   )}
                 </div>
               </section>

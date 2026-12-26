@@ -1,8 +1,9 @@
 import type { ReactElement } from "react";
 import { ArrowLeftIcon } from "@/components/Icons";
-import { sanitizeAssetUrl } from "@/domain/catalog";
+import { isProductAvailable, sanitizeAssetUrl } from "@/domain/catalog";
 import type { PaymentMethod, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
+import type { SavedOrder } from "./customerActivity";
 import { OrderManifestForm } from "./OrderManifestForm";
 import { isLatinLeading } from "./storefrontUtils";
 
@@ -14,6 +15,7 @@ export interface CheckoutViewProps {
   bannedIdentifiers: readonly string[];
   storeWhatsapp: string;
   onChangePack: (productId: string) => void;
+  onOrderSent?: ((order: Omit<SavedOrder, "id" | "createdAt">) => void) | undefined;
 }
 
 export function CheckoutView({
@@ -24,6 +26,7 @@ export function CheckoutView({
   bannedIdentifiers,
   storeWhatsapp,
   onChangePack,
+  onOrderSent,
 }: CheckoutViewProps): ReactElement {
   const { t } = useI18n();
   const safeOfferIndex = product.offers[offerIndex] ? offerIndex : 0;
@@ -104,6 +107,7 @@ export function CheckoutView({
             {t("checkout.title")}
           </h1>
 
+          {isProductAvailable(product) ? (
           <OrderManifestForm
             headingId="sf-checkout-heading"
             product={product}
@@ -113,7 +117,18 @@ export function CheckoutView({
             usdRateDzd={usdRateDzd}
             bannedIdentifiers={bannedIdentifiers}
             storeWhatsapp={storeWhatsapp}
+            onOrderSent={onOrderSent}
           />
+          ) : (
+            <div className="sf-unavailable-note" role="note">
+              <strong className="sf-unavailable-note__title">
+                {t("game.unavailableTitle")}
+              </strong>
+              <p className="sf-unavailable-note__body">
+                {t("game.unavailableBody")}
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </div>

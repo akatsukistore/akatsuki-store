@@ -385,3 +385,49 @@ export function PackageCheckIcon(props: IconProps): ReactElement {
     </BaseIcon>
   );
 }
+
+export function HeartIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6C3.5 6.9 5.5 5 7.9 5C9.5 5 11 5.9 12 7.2C13 5.9 14.5 5 16.1 5C18.5 5 20.5 6.9 20.5 9.6C20.5 13.3 17 16.5 12 20.5Z" />
+    </BaseIcon>
+  );
+}
+
+export function ShareIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="17.5" cy="5.5" r="2.5" />
+      <circle cx="17.5" cy="18.5" r="2.5" />
+      <path d="M8.2 10.8L15.3 6.7M8.2 13.2L15.3 17.3" />
+    </BaseIcon>
+  );
+}
+
+export function ClockIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7V12L15.5 14" />
+    </BaseIcon>
+  );
+}
+
+export function ReceiptIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M6 3H18V21L15.5 19.5L13 21L10.5 19.5L8 21L6 19.8Z" />
+      <path d="M9 8H15M9 12H15" />
+    </BaseIcon>
+  );
+}
+
+export function BellIcon(props: IconProps): ReactElement {
+  return (
+    <BaseIcon {...props}>
+      <path d="M6 16V11C6 7.7 8.7 5 12 5C15.3 5 18 7.7 18 11V16L19.5 19H4.5Z" />
+      <path d="M10 21C10.6 21.6 13.4 21.6 14 21" />
+    </BaseIcon>
+  );
+}

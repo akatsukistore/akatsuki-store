@@ -1,9 +1,10 @@
 import { useState, type ReactElement } from "react";
-import { ArrowLeftIcon, CheckIcon } from "@/components/Icons";
-import { sanitizeAssetUrl } from "@/domain/catalog";
+import { ArrowLeftIcon, CheckIcon, HeartIcon, ShareIcon } from "@/components/Icons";
+import { isProductAvailable, sanitizeAssetUrl } from "@/domain/catalog";
 import type { FulfillmentType, Offer, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
+import { shareProductLink } from "./customerActivity";
 import { PackDropGrid } from "./PackDropGrid";
 import { isLatinLeading } from "./storefrontUtils";
 
@@ -16,6 +17,8 @@ export interface GameDropViewProps {
   onSelectGame: (productId: string) => void;
   onSelectOffer: (offer: Offer) => void;
   onProceedToCheckout: (productId: string, offerIndex: number) => void;
+  isFavorite?: boolean | undefined;
+  onToggleFavorite?: ((productId: string) => void) | undefined;
 }
 
 const FULFILLMENT_LABEL_KEYS: Readonly<Record<FulfillmentType, TranslationKey>> = {
@@ -33,10 +36,13 @@ export function GameDropView({
   onSelectGame,
   onSelectOffer,
   onProceedToCheckout,
+  isFavorite = false,
+  onToggleFavorite,
 }: GameDropViewProps): ReactElement {
   const { t } = useI18n();
   const [prevProductId, setPrevProductId] = useState<string>(product.id);
   const [hasSwitchedInPlace, setHasSwitchedInPlace] = useState<boolean>(false);
+  const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   if (product.id !== prevProductId) {
     setPrevProductId(product.id);
@@ -49,6 +55,7 @@ export function GameDropView({
   const isTitleLatin = isLatinLeading(product.name);
   const isPublisherLatin = isLatinLeading(product.publisher);
 
+  const available = isProductAvailable(product);
   const safeOfferIndex = product.offers[selectedOfferIndex]
     ? selectedOfferIndex
     : 0;
@@ -76,7 +83,59 @@ export function GameDropView({
             <ArrowLeftIcon size={16} />
             <span>{t("nav.allGames")}</span>
           </button>
+          <div className="sf-lookbook__actions">
+            {onToggleFavorite ? (
+              <button
+                type="button"
+                className={
+                  isFavorite
+                    ? "sf-icon-action sf-icon-action--active"
+                    : "sf-icon-action"
+                }
+                aria-pressed={isFavorite}
+                aria-label={t(
+                  isFavorite
+                    ? "catalog.removeFavorite"
+                    : "catalog.addFavorite",
+                  { product: product.name },
+                )}
+                onClick={() => {
+                  onToggleFavorite(product.id);
+                }}
+              >
+                <HeartIcon size={18} />
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="sf-icon-action sf-icon-action--label"
+              onClick={() => {
+                const url = `${window.location.origin}/game/${encodeURIComponent(product.id)}`;
+                void shareProductLink(
+                  product.name,
+                  t("game.shareText", { product: product.name }),
+                  url,
+                ).then((outcome) => {
+                  setShareFeedback(
+                    outcome === "copied"
+                      ? t("game.linkCopied")
+                      : outcome === "failed"
+                        ? t("game.shareFailed")
+                        : null,
+                  );
+                });
+              }}
+            >
+              <ShareIcon size={17} />
+              <span>{t("game.share")}</span>
+            </button>
+          </div>
         </div>
+        {shareFeedback ? (
+          <p className="sf-share-feedback" role="status" aria-live="polite">
+            {shareFeedback}
+          </p>
+        ) : null}
 
         <div className="sf-lookbook__identity">
           <div className="sf-drop-plate__media">
@@ -204,6 +263,16 @@ export function GameDropView({
       </section>
 
       <section className="sf-sheet sf-sheet--game">
+        {!available ? (
+          <div className="sf-unavailable-note" role="note">
+            <strong className="sf-unavailable-note__title">
+              {t("game.unavailableTitle")}
+            </strong>
+            <p className="sf-unavailable-note__body">
+              {t("game.unavailableBody")}
+            </p>
+          </div>
+        ) : null}
         <PackDropGrid
           product={product}
           selectedOfferId={selectedOffer?.id ?? null}
@@ -214,13 +283,17 @@ export function GameDropView({
           <button
             type="button"
             className="sf-cta-btn sf-continue-btn"
-            disabled={selectedOffer === null}
+            disabled={selectedOffer === null || !available}
             onClick={() => {
               onProceedToCheckout(product.id, safeOfferIndex);
             }}
           >
             <span className="sf-cta-btn__lead">
-              <span>{t("game.continueToCheckout")}</span>
+              <span>
+                {available
+                  ? t("game.continueToCheckout")
+                  : t("catalog.unavailableBadge")}
+              </span>
               {selectedOffer ? (
                 <span className="sf-cta-btn__pack">
                   {isLatinLeading(selectedOffer.label) ? (

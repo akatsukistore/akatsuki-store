@@ -6,6 +6,7 @@ import {
   type ReactElement,
 } from "react";
 import {
+  BellIcon,
   CloseIcon,
   ExternalLinkIcon,
   RefreshIcon,
@@ -17,6 +18,9 @@ import { useStoreData } from "@/context/StoreDataContext";
 import {
   filterProductsByCategory,
   getAvailableCategories,
+  isProductAvailable,
+  sortProducts,
+  type ProductSort,
 } from "@/domain/catalog";
 import type { CategoryFilter, Offer, PaymentMethod } from "@/domain/types";
 import {
@@ -25,6 +29,29 @@ import {
 } from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
 import { CatalogHomeView } from "./CatalogHomeView";
+import {
+  addSavedOrder,
+  clearSavedOrders,
+  readFavoriteIds,
+  readRecentIds,
+  readSavedOrders,
+  recordRecentId,
+  removeSavedOrder,
+  toggleFavoriteId,
+  type SavedOrder,
+} from "./customerActivity";
+import { OrdersView } from "./OrdersView";
+import {
+  dismissAnnouncement,
+  findNewProductIds,
+  getNotificationSupport,
+  isAnnouncementDismissed,
+  readCatalogSnapshot,
+  readNotificationsOptIn,
+  resolveAnnouncementText,
+  writeCatalogSnapshot,
+  writeNotificationsOptIn,
+} from "./storefrontFeatures";
 import { usePwaInstall } from "./pwaInstall";
 import { CheckoutView } from "./CheckoutView";
 import { GameDropView } from "./GameDropView";
@@ -55,6 +82,7 @@ interface StorefrontFooterProps {
   isIos: boolean;
   onInstallClick: () => void;
   onDismissInstallBanner: () => void;
+  onNavigateOrders: () => void;
 }
 
 function StorefrontFooter({
@@ -66,6 +94,7 @@ function StorefrontFooter({
   isIos,
   onInstallClick,
   onDismissInstallBanner,
+  onNavigateOrders,
 }: StorefrontFooterProps): ReactElement {
   const { t } = useI18n();
   const showPwaBar = showInstallBanner;
@@ -147,6 +176,13 @@ function StorefrontFooter({
                   <ExternalLinkIcon size={14} />
                 </a>
               ) : null}
+              <button
+                type="button"
+                className="sf-footer__admin"
+                onClick={onNavigateOrders}
+              >
+                {t("orders.title")}
+              </button>
               <button
                 type="button"
                 className="sf-footer__admin"
@@ -330,7 +366,7 @@ export function StorefrontPage({
   onProceedToCheckout,
   onNavigateAdmin,
 }: StorefrontPageProps): ReactElement {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const pwaInstall = usePwaInstall();
   const handleInstallClick = useCallback((): void => {
     void pwaInstall.requestInstall();
@@ -345,7 +381,26 @@ export function StorefrontPage({
   } = useStoreData();
 
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(readFavoriteIds);
+  const [recentIds, setRecentIds] = useState<string[]>(readRecentIds);
+  const [savedOrders, setSavedOrders] =
+    useState<SavedOrder[]>(readSavedOrders);
+  const [showOrders, setShowOrders] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [sort, setSort] = useState<ProductSort>("featured");
+  const [availableOnly, setAvailableOnly] = useState<boolean>(false);
+  const [announcementDismissed, setAnnouncementDismissed] =
+    useState<boolean>(false);
+  const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
+  const [notificationsOptIn, setNotificationsOptIn] = useState<boolean>(
+    readNotificationsOptIn,
+  );
+  const [notificationPermission, setNotificationPermission] =
+    useState<NotificationPermission | "unsupported">(() =>
+      getNotificationSupport() === "supported"
+        ? Notification.permission
+        : "unsupported",
+    );
   const [offerSelection, setOfferSelection] = useState<OfferSelectionState>(
     () => {
       const draft = readCheckoutDraft();
@@ -369,15 +424,18 @@ export function StorefrontPage({
   const filteredProducts = useMemo(() => {
     const byCategory = filterProductsByCategory(products, resolvedCategory);
     const query = searchQuery.trim().toLowerCase();
-    if (!query) {
-      return byCategory;
-    }
-    return byCategory.filter(
-      (product) =>
-        product.name.toLowerCase().includes(query) ||
-        product.publisher.toLowerCase().includes(query),
-    );
-  }, [products, resolvedCategory, searchQuery]);
+    const searched = !query
+      ? byCategory
+      : byCategory.filter(
+          (product) =>
+            product.name.toLowerCase().includes(query) ||
+            product.publisher.toLowerCase().includes(query),
+        );
+    const availabilityFiltered = availableOnly
+      ? searched.filter(isProductAvailable)
+      : searched;
+    return sortProducts(availabilityFiltered, sort);
+  }, [products, resolvedCategory, searchQuery, availableOnly, sort]);
 
   const viewProduct = useMemo(() => {
     if (view.kind === "home") {
@@ -385,6 +443,69 @@ export function StorefrontPage({
     }
     return products.find((product) => product.id === view.productId) ?? null;
   }, [products, view]);
+
+  const announcementText = resolveAnnouncementText(
+    storeData?.announcement,
+    locale,
+  );
+  const showAnnouncement =
+    announcementText.length > 0 &&
+    !announcementDismissed &&
+    !isAnnouncementDismissed(announcementText);
+
+  useEffect(() => {
+    if (products.length === 0) {
+      return;
+    }
+    const currentIds = products.map((product) => product.id);
+    const previousIds = readCatalogSnapshot();
+    const newIds = findNewProductIds(previousIds, currentIds);
+    if (
+      newIds.length > 0 &&
+      notificationsOptIn &&
+      getNotificationSupport() === "supported" &&
+      Notification.permission === "granted"
+    ) {
+      try {
+        new Notification(t("notifications.newProducts"), {
+          body: t("notifications.newProductsBody"),
+          icon: "/assets/logo.jpg",
+        });
+      } catch {
+        // Notification construction can fail on some mobile browsers.
+      }
+    }
+    writeCatalogSnapshot(currentIds);
+    // Run once per catalog load; t/notificationsOptIn read at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [products]);
+
+  const handleEnableNotifications = useCallback(async (): Promise<void> => {
+    if (getNotificationSupport() !== "supported") {
+      setNotificationPermission("unsupported");
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      setNotificationPermission(permission);
+      if (permission === "granted") {
+        writeNotificationsOptIn(true);
+        setNotificationsOptIn(true);
+      }
+    } catch {
+      setNotificationPermission(Notification.permission);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (view.kind !== "home") {
+      setRecentIds((prev) =>
+        prev[0] === view.productId
+          ? prev
+          : recordRecentId(prev, view.productId),
+      );
+    }
+  }, [view]);
 
   // Keep game-view offer selection synced when arriving from checkout
   useEffect(() => {
@@ -419,10 +540,46 @@ export function StorefrontPage({
   const handleResetFilter = useCallback((): void => {
     setActiveCategory("all");
     setSearchQuery("");
+    setAvailableOnly(false);
   }, []);
+
+  const handleToggleFavorite = useCallback((productId: string): void => {
+    setFavoriteIds((prev) => toggleFavoriteId(prev, productId));
+  }, []);
+
+  const handleOrderSent = useCallback(
+    (order: Omit<SavedOrder, "id" | "createdAt">): void => {
+      setSavedOrders((prev) => addSavedOrder(prev, order));
+    },
+    [],
+  );
+
+  const handleReorder = useCallback(
+    (order: SavedOrder): void => {
+      const product = products.find((item) => item.id === order.productId);
+      setShowOrders(false);
+      if (!product) {
+        onNavigateHome();
+        return;
+      }
+      const offerIndex = product.offers.findIndex(
+        (offer) => offer.id === order.offerId,
+      );
+      if (offerIndex >= 0) {
+        setOfferSelection({ productId: product.id, offerIndex });
+        patchCheckoutDraft({ productId: product.id, offerIndex });
+        onProceedToCheckout(product.id, offerIndex);
+      } else {
+        onSelectGame(product.id);
+      }
+    },
+    [onNavigateHome, onProceedToCheckout, onSelectGame, products],
+  );
 
   const handleSelectGame = useCallback(
     (productId: string): void => {
+      setShowOrders(false);
+      setRecentIds((prev) => recordRecentId(prev, productId));
       const nextProduct = products.find((item) => item.id === productId);
       const currentProduct =
         view.kind !== "home"
@@ -592,11 +749,42 @@ export function StorefrontPage({
         showSearch={isEffectiveHomeView}
         onSearchChange={setSearchQuery}
         onSelectCategory={handleSelectCategory}
-        onNavigateHome={onNavigateHome}
+        onNavigateHome={() => {
+          setShowOrders(false);
+          onNavigateHome();
+        }}
         onNavigateAdmin={onNavigateAdmin}
         showInstallButton={!pwaInstall.isInstalled}
         onInstallClick={handleInstallClick}
+        onNavigateOrders={() => {
+          setShowOrders(true);
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }}
+        ordersCount={savedOrders.length}
+        onNotificationsClick={() => {
+          setNotificationsOpen(true);
+        }}
+        notificationsEnabled={
+          notificationsOptIn && notificationPermission === "granted"
+        }
       />
+
+      {showAnnouncement ? (
+        <div className="sf-announcement" role="note">
+          <p className="sf-announcement__text">{announcementText}</p>
+          <button
+            type="button"
+            className="sf-announcement__dismiss"
+            aria-label={t("announcement.dismiss")}
+            onClick={() => {
+              dismissAnnouncement(announcementText);
+              setAnnouncementDismissed(true);
+            }}
+          >
+            <CloseIcon size={15} />
+          </button>
+        </div>
+      ) : null}
 
       {isDraft ? (
         <div className="sf-draft-strip">
@@ -622,9 +810,30 @@ export function StorefrontPage({
       ) : null}
 
       <main id="main-content" className="sf-main">
-        {isEffectiveHomeView ? (
+        {showOrders ? (
+          <OrdersView
+            orders={savedOrders}
+            products={products}
+            onNavigateHome={() => {
+              setShowOrders(false);
+              onNavigateHome();
+            }}
+            onReorder={handleReorder}
+            onDeleteOrder={(orderId) => {
+              setSavedOrders((prev) => removeSavedOrder(prev, orderId));
+            }}
+            onClearOrders={() => {
+              setSavedOrders(clearSavedOrders());
+            }}
+          />
+        ) : isEffectiveHomeView ? (
           <CatalogHomeView
             products={filteredProducts}
+            allProducts={products}
+            sort={sort}
+            onSortChange={setSort}
+            availableOnly={availableOnly}
+            onAvailableOnlyChange={setAvailableOnly}
             backdropUrl={storeData.backdropUrl}
             transitioningProductId={transitioningProductId}
             isSearching={searchQuery.trim().length > 0}
@@ -632,10 +841,15 @@ export function StorefrontPage({
             paymentMethods={storeData.paymentMethods}
             onSelectGame={handleSelectGame}
             onResetFilter={
-              resolvedCategory !== "all" || searchQuery.trim().length > 0
+              resolvedCategory !== "all" ||
+              searchQuery.trim().length > 0 ||
+              availableOnly
                 ? handleResetFilter
                 : undefined
             }
+            favoriteIds={favoriteIds}
+            recentIds={recentIds}
+            onToggleFavorite={handleToggleFavorite}
           />
         ) : view.kind === "game" ? (
           <GameDropView
@@ -647,6 +861,8 @@ export function StorefrontPage({
             onSelectGame={handleSelectGame}
             onSelectOffer={handleSelectOffer}
             onProceedToCheckout={handleProceedToCheckout}
+            isFavorite={favoriteIds.includes(viewProduct.id)}
+            onToggleFavorite={handleToggleFavorite}
           />
         ) : (
           <CheckoutView
@@ -657,6 +873,7 @@ export function StorefrontPage({
             bannedIdentifiers={storeData.bannedIdentifiers}
             storeWhatsapp={storeData.whatsapp}
             onChangePack={handleSelectGame}
+            onOrderSent={handleOrderSent}
           />
         )}
       </main>
@@ -675,7 +892,76 @@ export function StorefrontPage({
         isIos={pwaInstall.isIos}
         onInstallClick={handleInstallClick}
         onDismissInstallBanner={pwaInstall.dismissBanner}
+        onNavigateOrders={() => {
+          setShowOrders(true);
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }}
       />
+
+      {notificationsOpen ? (
+        <div
+          className="sf-install-modal__overlay"
+          role="presentation"
+          onClick={() => {
+            setNotificationsOpen(false);
+          }}
+        >
+          <div
+            className="sf-install-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("notifications.title")}
+            onClick={(event) => {
+              event.stopPropagation();
+            }}
+          >
+            <div className="sf-install-modal__head">
+              <span className="sf-pwa-bar__icon" aria-hidden="true">
+                <BellIcon size={17} />
+              </span>
+              <h2 className="sf-install-modal__title">
+                {t("notifications.title")}
+              </h2>
+              <button
+                type="button"
+                className="sf-pwa-bar__dismiss"
+                aria-label={t("pwa.dismiss")}
+                onClick={() => {
+                  setNotificationsOpen(false);
+                }}
+              >
+                <CloseIcon size={16} />
+              </button>
+            </div>
+            <p className="sf-install-modal__notice" role="note">
+              {notificationPermission === "unsupported"
+                ? t("notifications.unsupported")
+                : notificationPermission === "denied"
+                  ? t("notifications.denied")
+                  : t("notifications.body")}
+            </p>
+            {notificationPermission !== "unsupported" &&
+            notificationPermission !== "denied" ? (
+              <button
+                type="button"
+                className="sf-install-modal__done"
+                disabled={
+                  notificationsOptIn &&
+                  notificationPermission === "granted"
+                }
+                onClick={() => {
+                  void handleEnableNotifications();
+                }}
+              >
+                {notificationsOptIn &&
+                notificationPermission === "granted"
+                  ? t("notifications.enabled")
+                  : t("notifications.enable")}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {pwaInstall.instructionsOpen ? (
         <InstallInstructionsModal

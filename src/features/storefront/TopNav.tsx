@@ -1,5 +1,11 @@
 import { useCallback, useRef, type ReactElement } from "react";
-import { DownloadIcon, SearchIcon, SettingsIcon } from "@/components/Icons";
+import {
+  BellIcon,
+  DownloadIcon,
+  ReceiptIcon,
+  SearchIcon,
+  SettingsIcon,
+} from "@/components/Icons";
 import { sanitizeAssetUrl } from "@/domain/catalog";
 import type { CategoryFilter, Locale } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
@@ -19,6 +25,10 @@ export interface TopNavProps {
   onNavigateAdmin: () => void;
   showInstallButton?: boolean | undefined;
   onInstallClick?: (() => void) | undefined;
+  onNavigateOrders?: (() => void) | undefined;
+  ordersCount?: number | undefined;
+  onNotificationsClick?: (() => void) | undefined;
+  notificationsEnabled?: boolean | undefined;
 }
 
 const LOCALES: readonly { readonly code: Locale; readonly label: string }[] = [
@@ -51,6 +61,10 @@ export function TopNav({
   onNavigateAdmin,
   showInstallButton = false,
   onInstallClick,
+  onNavigateOrders,
+  ordersCount = 0,
+  onNotificationsClick,
+  notificationsEnabled = false,
 }: TopNavProps): ReactElement {
   const { locale, setLocale, t } = useI18n();
   const tapTimestampsRef = useRef<number[]>([]);
@@ -155,6 +169,40 @@ export function TopNav({
               );
             })}
           </div>
+
+          {onNavigateOrders ? (
+            <button
+              type="button"
+              className="sf-orders-btn"
+              onClick={onNavigateOrders}
+              aria-label={t("orders.title")}
+            >
+              <ReceiptIcon size={16} />
+              <span className="sf-orders-btn__label">{t("orders.title")}</span>
+              {ordersCount > 0 ? (
+                <span className="sf-orders-btn__count tabular-nums">
+                  {ordersCount}
+                </span>
+              ) : null}
+            </button>
+          ) : null}
+
+          {onNotificationsClick ? (
+            <button
+              type="button"
+              className={
+                notificationsEnabled
+                  ? "sf-bell-btn sf-bell-btn--active"
+                  : "sf-bell-btn"
+              }
+              aria-pressed={notificationsEnabled}
+              aria-label={t("notifications.title")}
+              title={t("notifications.title")}
+              onClick={onNotificationsClick}
+            >
+              <BellIcon size={17} />
+            </button>
+          ) : null}
 
           <button
             type="button"
