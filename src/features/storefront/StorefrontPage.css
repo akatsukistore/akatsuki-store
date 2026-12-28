@@ -2794,14 +2794,13 @@ html[lang="ar"] .sf-footer__title {
 
 @media (max-width: 560px) {
   .sf-cats {
-    overflow-x: visible;
+    overflow-x: auto;
   }
 
   .sf-cat-tab {
-    flex: 1 1 0;
-    min-inline-size: 0;
-    padding-inline: 2px;
-    font-size: 0.75rem;
+    flex: 0 0 auto;
+    padding-inline: var(--space-3);
+    font-size: 0.8125rem;
     letter-spacing: 0;
   }
 }
@@ -3030,8 +3029,9 @@ html[lang="ar"] .sf-footer__title {
 
 /* ===== Tap-to-open: icon rail, offers strip, quick view, suggestions ===== */
 .sf-icon-rail-block, .sf-offers-block {
-  max-inline-size: 1180px; margin-inline: auto;
-  padding: 18px 16px 2px;
+  inline-size: 100%;
+  max-inline-size: 1320px; margin-inline: auto;
+  padding: 18px var(--space-3) 2px;
 }
 .sf-icon-rail__title { font-size: 1.05rem; margin: 0 0 12px; }
 .sf-icon-rail, .sf-offers-row {
@@ -3094,7 +3094,7 @@ html[lang="ar"] .sf-footer__title {
   -webkit-tap-highlight-color: transparent;
 }
 .sf-quickview-btn:active { transform: scale(.92); }
-.sf-search-wrap { position: relative; flex: 1 1 auto; min-inline-size: 0; }
+.sf-search-wrap { position: relative; order: 3; flex: 1 1 100%; min-inline-size: 0; }
 .sf-search-wrap .sf-search { inline-size: 100%; }
 .sf-search-suggestions {
   position: absolute; inset-block-start: calc(100% + 8px); inset-inline: 0; z-index: 60;
@@ -3209,4 +3209,41 @@ html[lang="ar"] .sf-footer__title {
 @media (prefers-reduced-motion: reduce) {
   .sf-quickview, .sf-quickview__overlay { animation: none; }
   .sf-icon-tile__img, .sf-offer-card, .sf-quickview__pack { transition: none; }
+}
+
+/* Responsive fixes: desktop gets the wide layout, phone the compact one */
+@media (min-width: 640px) {
+  .sf-icon-rail-block, .sf-offers-block { padding-inline: var(--space-5); }
+}
+@media (min-width: 900px) {
+  .sf-search-wrap {
+    order: 2; flex: 1 1 auto;
+    max-inline-size: 560px; margin-inline: auto;
+  }
+  .sf-icon-tile { inline-size: 96px; }
+  .sf-icon-tile__img, .sf-icon-tile__placeholder {
+    inline-size: 76px; block-size: 76px; border-radius: 22px;
+  }
+  .sf-offers-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    overflow-x: visible;
+  }
+  .sf-offer-card { inline-size: auto; }
+  .sf-featured-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    overflow-x: visible;
+  }
+}
+@media (min-width: 720px) {
+  .sf-quickview { inline-size: min(640px, 100%); }
+  .sf-quickview__packs { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 639px) {
+  .sf-featured-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
 }
