@@ -1,19 +1,11 @@
-import {
-  useRef,
-  useState,
-  type ChangeEvent,
-  type ReactElement,
-  type SyntheticEvent,
-} from "react";
+import { useState, type ReactElement, type SyntheticEvent } from "react";
 import {
   ArrowLeftIcon,
   CheckIcon,
-  DownloadIcon,
   KeyIcon,
   RefreshIcon,
   SendIcon,
   TrashIcon,
-  UploadIcon,
 } from "@/components/Icons";
 import { StatusBanner, type StatusBannerTone } from "@/components/StatusBanner";
 import { parseStoreData } from "@/domain/schema";
@@ -27,13 +19,10 @@ import {
   type GitHubConfig,
 } from "@/services/githubPublisher";
 import {
-  parseImportedStoreJson,
-  serializeStoreData,
-} from "@/services/storeRepository";
-import {
   getConfigClearedMessage,
   getConfigSavedMessage,
 } from "./adminHelpers";
+import { BackupPanel } from "./BackupPanel";
 
 export interface PublishPanelProps {
   draft: StoreData;
@@ -49,27 +38,6 @@ interface FeedbackMessage {
   tone: StatusBannerTone;
   message: string;
   issues?: readonly string[] | undefined;
-}
-
-function readFileText(file: File): Promise<string> {
-  if (typeof file.text === "function") {
-    return file.text();
-  }
-
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        resolve(reader.result);
-      } else {
-        reject(new Error("Failed to read JSON file"));
-      }
-    };
-    reader.onerror = () => {
-      reject(new Error("Failed to read JSON file"));
-    };
-    reader.readAsText(file);
-  });
 }
 
 export function PublishPanel({
@@ -89,14 +57,10 @@ export function PublishPanel({
   const [confirmingClearGithub, setConfirmingClearGithub] =
     useState<boolean>(false);
   const [isDiscarding, setIsDiscarding] = useState<boolean>(false);
-  const [backupFeedback, setBackupFeedback] = useState<FeedbackMessage | null>(
-    null,
-  );
   const [githubFeedback, setGitHubFeedback] = useState<FeedbackMessage | null>(
     null,
   );
   const [isPublishing, setIsPublishing] = useState<boolean>(false);
-  const jsonFileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleConfirmDiscard = async (): Promise<void> => {
     setIsDiscarding(true);
@@ -105,66 +69,6 @@ export function PublishPanel({
       setConfirmingDiscard(false);
     } finally {
       setIsDiscarding(false);
-    }
-  };
-
-  const handleExportJson = (): void => {
-    setBackupFeedback(null);
-    try {
-      const jsonContent = serializeStoreData(draft);
-      const blob = new Blob([jsonContent], { type: "application/json" });
-      const objectUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = objectUrl;
-      anchor.download = "store-data.json";
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-      URL.revokeObjectURL(objectUrl);
-    } catch (caught: unknown) {
-      const message =
-        caught instanceof Error ? caught.message : "Export failed";
-      setBackupFeedback({
-        tone: "error",
-        message: t("admin.backup.importError", { message }),
-      });
-    }
-  };
-
-  const handleImportJson = async (
-    event: ChangeEvent<HTMLInputElement>,
-  ): Promise<void> => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) {
-      return;
-    }
-
-    setBackupFeedback(null);
-    try {
-      const text = await readFileText(file);
-      const parsed = parseImportedStoreJson(text);
-      if (!parsed.success) {
-        setBackupFeedback({
-          tone: "error",
-          message: t("admin.backup.importError", { message: parsed.error }),
-          issues: parsed.issues.length > 1 ? parsed.issues : undefined,
-        });
-        return;
-      }
-
-      onImportData(parsed.data);
-      setBackupFeedback({
-        tone: "success",
-        message: t("admin.backup.importSuccess"),
-      });
-    } catch (caught: unknown) {
-      const message =
-        caught instanceof Error ? caught.message : "Failed to read file";
-      setBackupFeedback({
-        tone: "error",
-        message: t("admin.backup.importError", { message }),
-      });
     }
   };
 
@@ -311,61 +215,11 @@ export function PublishPanel({
       </section>
 
       {/* Section 2: JSON Backup & Import */}
-      <section className="admin-section">
-        <h3 className="admin-section__title">{t("admin.backup.title")}</h3>
-        <p className="admin-section__subtitle">{t("admin.backup.subtitle")}</p>
-
-        <div className="admin-inline-actions">
-          <button
-            type="button"
-            className="admin-btn admin-btn--secondary"
-            onClick={handleExportJson}
-          >
-            <DownloadIcon size={16} />
-            <span>{t("admin.backup.exportJson")}</span>
-          </button>
-
-          <button
-            type="button"
-            className="admin-btn admin-btn--secondary"
-            onClick={() => {
-              jsonFileInputRef.current?.click();
-            }}
-          >
-            <UploadIcon size={16} />
-            <span>{t("admin.backup.importJson")}</span>
-          </button>
-          <input
-            ref={jsonFileInputRef}
-            id="admin-json-import-input"
-            type="file"
-            accept=".json,application/json"
-            className="admin-file-input"
-            tabIndex={-1}
-            aria-hidden="true"
-            onChange={(event) => {
-              void handleImportJson(event);
-            }}
-          />
-        </div>
-
-        {backupFeedback ? (
-          <div>
-            <StatusBanner
-              tone={backupFeedback.tone}
-              surface="light"
-              message={backupFeedback.message}
-            />
-            {backupFeedback.issues && backupFeedback.issues.length > 0 ? (
-              <ul className="admin-issues-list">
-                {backupFeedback.issues.map((issue, idx) => (
-                  <li key={`${issue}-${idx}`}>{issue}</li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        ) : null}
-      </section>
+      <BackupPanel
+        data={draft}
+        onImportData={onImportData}
+        inputId="admin-json-import-input"
+      />
 
       {/* Section 3: Direct GitHub Publish */}
       <section className="admin-section">

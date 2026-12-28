@@ -45,7 +45,14 @@ import { buildWhatsAppOrderUrl } from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { validateReceiptFile } from "@/services/imageProcessor";
-import type { SavedOrder } from "./customerActivity";
+import {
+  clearSavedCustomerDetails,
+  hasSavedCustomerDetails,
+  readSavedCustomerDetails,
+  saveCustomerDetails,
+  type SavedCustomerDetails,
+  type SavedOrder,
+} from "./customerActivity";
 import {
   clearCheckoutDraft,
   getNextRadioIndex,
@@ -165,10 +172,17 @@ export function OrderManifestForm({
   const receiptErrorId = `${baseId}-receipt-error`;
 
   const [initialDraft] = useState(() => readCheckoutDraft());
-
-  const [accountIdentifier, setAccountIdentifier] = useState<string>(
-    () => initialDraft.accountIdentifier ?? "",
+  const [savedDetails, setSavedDetails] = useState<SavedCustomerDetails>(
+    readSavedCustomerDetails,
   );
+
+  const [accountIdentifier, setAccountIdentifier] = useState<string>(() => {
+    const draftIdentifier = initialDraft.accountIdentifier ?? "";
+    if (draftIdentifier.trim().length > 0) {
+      return draftIdentifier;
+    }
+    return savedDetails.playerIds[product.id] ?? "";
+  });
   const [customerPhone, setCustomerPhone] = useState<string>(
     () => initialDraft.customerPhone ?? "",
   );
@@ -179,6 +193,13 @@ export function OrderManifestForm({
       paymentMethods.some((method) => method.id === draftPaymentId)
     ) {
       return draftPaymentId;
+    }
+    const savedPaymentId = savedDetails.paymentMethodId;
+    if (
+      savedPaymentId &&
+      paymentMethods.some((method) => method.id === savedPaymentId)
+    ) {
+      return savedPaymentId;
     }
     return paymentMethods[0]?.id ?? "";
   });
@@ -198,9 +219,10 @@ export function OrderManifestForm({
     null,
   );
 
-  const previousFulfillmentTypeRef = useRef<FulfillmentType>(
-    product.fulfillmentType,
-  );
+  const previousProductRef = useRef<{
+    id: string;
+    fulfillmentType: FulfillmentType;
+  }>({ id: product.id, fulfillmentType: product.fulfillmentType });
   const accountInputRef = useRef<HTMLInputElement | null>(null);
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
   const receiptInputRef = useRef<HTMLInputElement | null>(null);
@@ -209,19 +231,31 @@ export function OrderManifestForm({
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (previousFulfillmentTypeRef.current !== product.fulfillmentType) {
-      previousFulfillmentTypeRef.current = product.fulfillmentType;
-      setAccountIdentifier("");
-      patchCheckoutDraft({
-        productId: product.id,
-        offerIndex: selectedOfferIndex,
-        accountIdentifier: "",
-      });
-      setValidationErrors((prev) =>
-        prev.filter((err) => err.field !== "accountIdentifier"),
-      );
+    const previous = previousProductRef.current;
+    if (
+      previous.id === product.id &&
+      previous.fulfillmentType === product.fulfillmentType
+    ) {
+      return;
     }
-  }, [product.fulfillmentType, product.id, selectedOfferIndex]);
+    previousProductRef.current = {
+      id: product.id,
+      fulfillmentType: product.fulfillmentType,
+    };
+    const nextIdentifier =
+      previous.id !== product.id
+        ? (savedDetails.playerIds[product.id] ?? "")
+        : "";
+    setAccountIdentifier(nextIdentifier);
+    patchCheckoutDraft({
+      productId: product.id,
+      offerIndex: selectedOfferIndex,
+      accountIdentifier: nextIdentifier,
+    });
+    setValidationErrors((prev) =>
+      prev.filter((err) => err.field !== "accountIdentifier"),
+    );
+  }, [product.fulfillmentType, product.id, savedDetails, selectedOfferIndex]);
 
   useEffect(() => {
     if (paymentMethods.length === 0) {
@@ -482,6 +516,13 @@ export function OrderManifestForm({
         receiptFileName: receiptFile.name,
       });
 
+      setSavedDetails(
+        saveCustomerDetails({
+          productId: product.id,
+          playerId: accountIdentifier.trim(),
+          paymentMethodId: activePaymentMethod.id,
+        }),
+      );
       onOrderSent?.({
         productId: product.id,
         productName: product.name,
@@ -509,6 +550,20 @@ export function OrderManifestForm({
       onOrderSent,
     ],
   );
+
+  const handleClearSavedDetails = useCallback((): void => {
+    setSavedDetails(clearSavedCustomerDetails());
+    setAccountIdentifier("");
+    const firstPaymentId = paymentMethods[0]?.id ?? "";
+    setSelectedPaymentId(firstPaymentId);
+    patchCheckoutDraft({
+      productId: product.id,
+      offerIndex: selectedOfferIndex,
+      accountIdentifier: "",
+      customerPhone,
+      paymentMethodId: firstPaymentId,
+    });
+  }, [customerPhone, paymentMethods, product.id, selectedOfferIndex]);
 
   const accountError = validationErrors.find(
     (item) => item.field === "accountIdentifier",
@@ -677,6 +732,22 @@ export function OrderManifestForm({
           ) : null}
         </div>
       </div>
+
+      {hasSavedCustomerDetails(savedDetails) ? (
+        <div className="sf-saved-details">
+          <p className="sf-saved-details__hint">
+            {t("order.savedDetailsHint")}
+          </p>
+          <button
+            type="button"
+            className="sf-saved-details__clear"
+            onClick={handleClearSavedDetails}
+          >
+            <TrashIcon size={15} />
+            <span>{t("order.clearSavedDetails")}</span>
+          </button>
+        </div>
+      ) : null}
 
       <div className="sf-step-head">
         <span className="sf-step-circle" aria-hidden="true">

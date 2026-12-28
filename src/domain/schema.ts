@@ -52,6 +52,10 @@ export const productSchema = z.object({
   featured: z.boolean().default(false),
   available: z.boolean().default(true),
   idFormat: playerIdFormatSchema.optional(),
+  aliases: z
+    .array(z.string().trim().min(1).max(60))
+    .max(20)
+    .default([]),
   imageUrl: safeAssetUrlSchema,
   offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
 });

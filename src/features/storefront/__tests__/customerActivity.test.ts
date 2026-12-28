@@ -1,11 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  CUSTOMER_DETAILS_STORAGE_KEY,
   FAVORITES_STORAGE_KEY,
   MAX_RECENT_PRODUCTS,
   MAX_SAVED_ORDERS,
   ORDERS_STORAGE_KEY,
   addSavedOrder,
+  clearSavedCustomerDetails,
   clearSavedOrders,
+  hasSavedCustomerDetails,
+  mergeSavedCustomerDetails,
+  parseSavedCustomerDetails,
+  readSavedCustomerDetails,
+  saveCustomerDetails,
   readFavoriteIds,
   readRecentIds,
   readSavedOrders,
@@ -131,5 +138,75 @@ describe("shareProductLink", () => {
       shareProductLink("Free Fire", "text", "https://example.com/game/ff"),
     ).resolves.toBe("copied");
     expect(writeText).toHaveBeenCalledWith("https://example.com/game/ff");
+  });
+});
+
+describe("saved customer details", () => {
+  it("parses only valid player ids and payment method", () => {
+    expect(
+      parseSavedCustomerDetails({
+        playerIds: { "free-fire": " 123456 ", pubg: "", bad: 42 },
+        paymentMethodId: " binance ",
+        receipt: "should-be-dropped",
+      }),
+    ).toEqual({
+      playerIds: { "free-fire": "123456" },
+      paymentMethodId: "binance",
+    });
+    expect(parseSavedCustomerDetails(null)).toEqual({ playerIds: {} });
+    expect(parseSavedCustomerDetails("nope")).toEqual({ playerIds: {} });
+    expect(parseSavedCustomerDetails({ playerIds: ["x"] })).toEqual({
+      playerIds: {},
+    });
+  });
+
+  it("merges patches per product without losing other products", () => {
+    const first = mergeSavedCustomerDetails(
+      { playerIds: {} },
+      { productId: "free-fire", playerId: "111", paymentMethodId: "binance" },
+    );
+    const second = mergeSavedCustomerDetails(first, {
+      productId: "pubg-mobile",
+      playerId: "222",
+    });
+    expect(second).toEqual({
+      playerIds: { "free-fire": "111", "pubg-mobile": "222" },
+      paymentMethodId: "binance",
+    });
+
+    const clearedOne = mergeSavedCustomerDetails(second, {
+      productId: "free-fire",
+      playerId: "",
+      paymentMethodId: "",
+    });
+    expect(clearedOne).toEqual({ playerIds: { "pubg-mobile": "222" } });
+    expect(hasSavedCustomerDetails(clearedOne)).toBe(true);
+    expect(hasSavedCustomerDetails({ playerIds: {} })).toBe(false);
+  });
+
+  it("saves, reads and clears details in localStorage", () => {
+    saveCustomerDetails({
+      productId: "free-fire",
+      playerId: "123456",
+      paymentMethodId: "baridimob",
+    });
+    expect(readSavedCustomerDetails()).toEqual({
+      playerIds: { "free-fire": "123456" },
+      paymentMethodId: "baridimob",
+    });
+    expect(
+      window.localStorage.getItem(CUSTOMER_DETAILS_STORAGE_KEY),
+    ).not.toContain("receipt");
+
+    expect(clearSavedCustomerDetails()).toEqual({ playerIds: {} });
+    expect(readSavedCustomerDetails()).toEqual({ playerIds: {} });
+    expect(
+      window.localStorage.getItem(CUSTOMER_DETAILS_STORAGE_KEY),
+    ).toBeNull();
+  });
+
+  it("ignores corrupted storage", () => {
+    window.localStorage.setItem(CUSTOMER_DETAILS_STORAGE_KEY, "{bad");
+    expect(readSavedCustomerDetails()).toEqual({ playerIds: {} });
   });
 });

@@ -22,7 +22,9 @@ const AdminPage = lazy(() =>
 export type StorefrontView =
   | { kind: "home" }
   | { kind: "game"; productId: string }
-  | { kind: "checkout"; productId: string; offerIndex: number };
+  | { kind: "checkout"; productId: string; offerIndex: number }
+  | { kind: "about" }
+  | { kind: "policy" };
 
 export type AppRoute =
   | { kind: "admin" }
@@ -46,7 +48,10 @@ function hasViewTransitionApi(
 }
 
 function getRouteProductId(route: AppRoute): string | null {
-  if (route.kind !== "storefront" || route.view.kind === "home") {
+  if (
+    route.kind !== "storefront" ||
+    (route.view.kind !== "game" && route.view.kind !== "checkout")
+  ) {
     return null;
   }
   return route.view.productId;
@@ -64,10 +69,10 @@ function getStorefrontViewDepth(view: StorefrontView): number {
   if (view.kind === "home") {
     return 0;
   }
-  if (view.kind === "game") {
-    return 1;
+  if (view.kind === "checkout") {
+    return 2;
   }
-  return 2;
+  return 1;
 }
 
 function resolveNavDirection(
@@ -175,6 +180,12 @@ function resolveRouteFromParts(pathname: string, search: string): AppRoute {
   }
 
   const segments = normalizedPath.split("/").filter((segment) => segment.length > 0);
+  if (segments.length === 1 && segments[0] === "about") {
+    return { kind: "storefront", view: { kind: "about" } };
+  }
+  if (segments.length === 1 && segments[0] === "policy") {
+    return { kind: "storefront", view: { kind: "policy" } };
+  }
   if (segments[0] === "game" && segments.length === 3 && segments[2] === "checkout") {
     const productId = safeDecodeSegment(segments[1] ?? "");
     if (productId !== null) {
@@ -228,6 +239,10 @@ function buildRouteUrl(route: AppRoute, currentSearch: string): string {
   } else if (route.view.kind === "checkout") {
     nextPath = `/game/${encodeURIComponent(route.view.productId)}/checkout`;
     nextParams.set("offer", String(normalizeOfferIndex(route.view.offerIndex)));
+  } else if (route.view.kind === "about") {
+    nextPath = "/about";
+  } else if (route.view.kind === "policy") {
+    nextPath = "/policy";
   } else {
     nextPath = "/";
   }
@@ -345,6 +360,13 @@ function AppRouter(): ReactElement {
     navigate({ kind: "storefront", view: { kind: "home" } });
   }, [navigate]);
 
+  const handleNavigateInfo = useCallback(
+    (kind: "about" | "policy"): void => {
+      navigate({ kind: "storefront", view: { kind } });
+    },
+    [navigate],
+  );
+
   const handleSelectGame = useCallback(
     (productId: string): void => {
       navigate({ kind: "storefront", view: { kind: "game", productId } });
@@ -382,6 +404,7 @@ function AppRouter(): ReactElement {
       onSelectGame={handleSelectGame}
       onProceedToCheckout={handleProceedToCheckout}
       onNavigateAdmin={handleNavigateAdmin}
+      onNavigateInfo={handleNavigateInfo}
     />
   );
 }

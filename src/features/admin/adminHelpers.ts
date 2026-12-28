@@ -21,8 +21,11 @@ export function cloneStoreData(data: StoreData): StoreData {
     logoUrl: data.logoUrl,
     backdropUrl: data.backdropUrl,
     usdRateDzd: data.usdRateDzd,
+    announcement: data.announcement ? { ...data.announcement } : undefined,
     products: data.products.map((product) => ({
       ...product,
+      aliases: product.aliases ? [...product.aliases] : undefined,
+      idFormat: product.idFormat ? { ...product.idFormat } : undefined,
       offers: product.offers.map((offer) => ({ ...offer })),
     })),
     paymentMethods: data.paymentMethods.map((method) => ({ ...method })),
@@ -75,6 +78,7 @@ export function createEmptyProduct(
     featured: false,
     available: true,
     idFormat: { type: "alphanumeric", minLength: 4, maxLength: 20 },
+    aliases: [],
     imageUrl: "",
     offers: [
       {

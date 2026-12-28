@@ -32,6 +32,8 @@ import type {
 } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
+import { collectHighlightOffers } from "@/domain/quickView";
+import { QuickViewSheet } from "./QuickViewSheet";
 import { isLatinLeading } from "./storefrontUtils";
 
 export interface CatalogHomeViewProps {
@@ -51,6 +53,7 @@ export interface CatalogHomeViewProps {
   favoriteIds?: readonly string[] | undefined;
   recentIds?: readonly string[] | undefined;
   onToggleFavorite?: ((productId: string) => void) | undefined;
+  onQuickOrder?: ((productId: string, offerIndex: number) => void) | undefined;
 }
 
 type ViewTransitionStyle = CSSProperties & {
@@ -86,6 +89,7 @@ interface ProductCardProps {
   isFavorite: boolean;
   onSelectGame: (productId: string) => void;
   onToggleFavorite?: ((productId: string) => void) | undefined;
+  onQuickView?: ((product: Product) => void) | undefined;
 }
 
 function ProductCard({
@@ -95,6 +99,7 @@ function ProductCard({
   isFavorite,
   onSelectGame,
   onToggleFavorite,
+  onQuickView,
 }: ProductCardProps): ReactElement {
   const { t } = useI18n();
   const safeCoverUrl = sanitizeAssetUrl(product.imageUrl);
@@ -188,6 +193,19 @@ function ProductCard({
         </span>
       </span>
       </button>
+      {onQuickView ? (
+        <button
+          type="button"
+          className="sf-quickview-btn"
+          aria-label={t("quickView.open", { product: product.name })}
+          onClick={() => {
+            onQuickView(product);
+          }}
+        >
+          <ZapIcon size={15} />
+          <span>{t("quickView.title")}</span>
+        </button>
+      ) : null}
       {onToggleFavorite ? (
         <button
           type="button"
@@ -341,8 +359,13 @@ export function CatalogHomeView({
   favoriteIds = [],
   recentIds = [],
   onToggleFavorite,
+  onQuickOrder,
 }: CatalogHomeViewProps): ReactElement {
   const { t } = useI18n();
+  const [quickView, setQuickView] = useState<{
+    product: Product;
+    offerIndex: number;
+  } | null>(null);
   const safeBackdropUrl = backdropUrl ? sanitizeAssetUrl(backdropUrl) : "";
   const showExtras = activeCategory === "all" && !isSearching;
   const featuredProducts = showExtras
@@ -360,6 +383,7 @@ export function CatalogHomeView({
         .filter((product): product is Product => product !== undefined)
     : [];
   const sectionGroups = groupProductsBySection(products);
+  const highlightOffers = showExtras ? collectHighlightOffers(rowSource) : [];
 
   const renderCard = (
     product: Product,
@@ -374,6 +398,13 @@ export function CatalogHomeView({
       isFavorite={favoriteIds.includes(product.id)}
       onSelectGame={onSelectGame}
       onToggleFavorite={onToggleFavorite}
+      onQuickView={
+        onQuickOrder
+          ? (product) => {
+              setQuickView({ product, offerIndex: 0 });
+            }
+          : undefined
+      }
     />
   );
 
@@ -413,6 +444,94 @@ export function CatalogHomeView({
           </div>
         </div>
       </section>
+
+      {showExtras && onQuickOrder && rowSource.length > 0 ? (
+        <section className="sf-icon-rail-block" aria-labelledby="sf-icon-rail-heading">
+          <h2 id="sf-icon-rail-heading" className="sf-icon-rail__title">
+            {t("home.iconRailTitle")}
+          </h2>
+          <div className="sf-icon-rail">
+            {rowSource.map((product) => {
+              const iconUrl = sanitizeAssetUrl(product.imageUrl);
+              return (
+                <button
+                  key={product.id}
+                  type="button"
+                  className="sf-icon-tile"
+                  aria-label={t("quickView.open", { product: product.name })}
+                  onClick={() => {
+                    setQuickView({ product, offerIndex: 0 });
+                  }}
+                >
+                  <span className="sf-icon-tile__img-wrap">
+                    {iconUrl ? (
+                      <img src={iconUrl} alt="" aria-hidden="true" className="sf-icon-tile__img" width={64} height={64} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="sf-icon-tile__placeholder" aria-hidden="true" />
+                    )}
+                    {product.featured ? (
+                      <span className="sf-icon-tile__star" aria-hidden="true"><StarIcon size={11} /></span>
+                    ) : null}
+                  </span>
+                  <span className="sf-icon-tile__name ltr-value">{product.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {showExtras && onQuickOrder && highlightOffers.length > 0 ? (
+        <section className="sf-offers-block" aria-labelledby="sf-offers-heading">
+          <div className="sf-catalog-head">
+            <h2 id="sf-offers-heading" className="sf-catalog-head__title sf-catalog-head__title--icon">
+              <span className="sf-catalog-head__icon" aria-hidden="true"><ZapIcon size={18} /></span>
+              <span>{t("home.offersTitle")}</span>
+            </h2>
+          </div>
+          <p className="sf-offers-hint">{t("home.offersHint")}</p>
+          <div className="sf-offers-row">
+            {highlightOffers.map(({ product, offer, offerIndex, discountPercent }) => {
+              const iconUrl = sanitizeAssetUrl(product.imageUrl);
+              return (
+                <button
+                  key={`${product.id}-${offer.id}`}
+                  type="button"
+                  className="sf-offer-card"
+                  aria-label={t("quickView.open", { product: product.name })}
+                  onClick={() => {
+                    setQuickView({ product, offerIndex });
+                  }}
+                >
+                  {iconUrl ? (
+                    <img src={iconUrl} alt="" aria-hidden="true" className="sf-offer-card__img" width={48} height={48} loading="lazy" decoding="async" />
+                  ) : null}
+                  <span className="sf-offer-card__body">
+                    <span className="sf-offer-card__product ltr-value">{product.name}</span>
+                    <span className="sf-offer-card__label ltr-value">{offer.label}</span>
+                    <span className="sf-offer-card__price tabular-nums">
+                      {offer.price}
+                      {offer.compareAtPrice && discountPercent !== null ? (
+                        <s className="sf-offer-card__compare">{offer.compareAtPrice}</s>
+                      ) : null}
+                    </span>
+                  </span>
+                  {discountPercent !== null ? (
+                    <span className="sf-offer-card__discount tabular-nums">
+                      {t("catalog.discountBadge", { percent: discountPercent })}
+                    </span>
+                  ) : product.featured ? (
+                    <span className="sf-offer-card__featured">
+                      <StarIcon size={11} />
+                      <span>{t("catalog.featuredBadge")}</span>
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className="sf-catalog-stage" aria-label={t("catalog.title")}>
         <div className="sf-catalog-stage__inner">
@@ -610,6 +729,24 @@ export function CatalogHomeView({
           {showExtras ? <FaqSection paymentMethods={paymentMethods} /> : null}
         </div>
       </section>
+
+      {quickView && onQuickOrder ? (
+        <QuickViewSheet
+          product={quickView.product}
+          initialOfferIndex={quickView.offerIndex}
+          onClose={() => {
+            setQuickView(null);
+          }}
+          onOrder={(productId, offerIndex) => {
+            setQuickView(null);
+            onQuickOrder(productId, offerIndex);
+          }}
+          onOpenFullPage={(productId) => {
+            setQuickView(null);
+            onSelectGame(productId);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

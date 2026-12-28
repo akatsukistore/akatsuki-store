@@ -7,6 +7,8 @@ import {
   SettingsIcon,
 } from "@/components/Icons";
 import { sanitizeAssetUrl } from "@/domain/catalog";
+import { getSearchSuggestions } from "@/domain/quickView";
+import type { Product } from "@/domain/types";
 import type { CategoryFilter, Locale } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
@@ -29,6 +31,8 @@ export interface TopNavProps {
   ordersCount?: number | undefined;
   onNotificationsClick?: (() => void) | undefined;
   notificationsEnabled?: boolean | undefined;
+  searchSuggestions?: readonly Product[] | undefined;
+  onSelectSuggestion?: ((productId: string) => void) | undefined;
 }
 
 const LOCALES: readonly { readonly code: Locale; readonly label: string }[] = [
@@ -65,6 +69,8 @@ export function TopNav({
   ordersCount = 0,
   onNotificationsClick,
   notificationsEnabled = false,
+  searchSuggestions = [],
+  onSelectSuggestion,
 }: TopNavProps): ReactElement {
   const { locale, setLocale, t } = useI18n();
   const tapTimestampsRef = useRef<number[]>([]);
@@ -111,6 +117,7 @@ export function TopNav({
         </button>
 
         {showSearch ? (
+          <div className="sf-search-wrap">
           <label className="sf-search">
             <SearchIcon size={18} className="sf-search__icon" />
             <span className="sr-only">{t("nav.searchLabel")}</span>
@@ -125,6 +132,48 @@ export function TopNav({
               }}
             />
           </label>
+          {onSelectSuggestion &&
+          getSearchSuggestions(searchSuggestions, searchQuery).length > 0 ? (
+            <ul
+              className="sf-search-suggestions"
+              aria-label={t("nav.searchSuggestions")}
+            >
+              {getSearchSuggestions(searchSuggestions, searchQuery).map(
+                (product) => {
+                  const iconUrl = sanitizeAssetUrl(product.imageUrl);
+                  return (
+                    <li key={product.id}>
+                      <button
+                        type="button"
+                        className="sf-search-suggestion"
+                        onClick={() => {
+                          onSelectSuggestion(product.id);
+                        }}
+                      >
+                        {iconUrl ? (
+                          <img
+                            src={iconUrl}
+                            alt=""
+                            aria-hidden="true"
+                            className="sf-search-suggestion__img"
+                            width={36}
+                            height={36}
+                          />
+                        ) : null}
+                        <span className="sf-search-suggestion__name ltr-value">
+                          {product.name}
+                        </span>
+                        <span className="sf-search-suggestion__publisher ltr-value">
+                          {product.publisher}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                },
+              )}
+            </ul>
+          ) : null}
+          </div>
         ) : null}
 
         <div className="sf-topbar__controls">

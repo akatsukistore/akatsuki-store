@@ -36,6 +36,7 @@ export interface Product {
   featured?: boolean | undefined;
   available?: boolean | undefined;
   idFormat?: PlayerIdFormat | undefined;
+  aliases?: string[] | undefined;
   imageUrl: string;
   offers: Offer[];
 }

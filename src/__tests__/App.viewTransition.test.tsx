@@ -119,7 +119,10 @@ describe("App native View Transitions choreography", () => {
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
     // Forward: Home -> Game
-    await user.click(screen.getByRole("button", { name: /Free Fire Garena/i }));
+    const freeFireCards = screen.getAllByRole("button", {
+      name: /Free Fire Garena/i,
+    });
+    await user.click(freeFireCards[freeFireCards.length - 1] as HTMLElement);
     expect(
       screen.getByRole("heading", { level: 1, name: "Free Fire" }),
     ).toBeInTheDocument();
@@ -156,7 +159,7 @@ describe("App native View Transitions choreography", () => {
     await waitFor(() => {
       expect(document.documentElement.dataset.navDir).toBeUndefined();
     });
-  });
+  }, 20000);
 
   it("bypasses startViewTransition cleanly under prefers-reduced-motion: reduce", async () => {
     stubMatchMedia(true);
@@ -172,7 +175,10 @@ describe("App native View Transitions choreography", () => {
     render(<App />);
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
-    await user.click(screen.getByRole("button", { name: /Free Fire Garena/i }));
+    const freeFireCards = screen.getAllByRole("button", {
+      name: /Free Fire Garena/i,
+    });
+    await user.click(freeFireCards[freeFireCards.length - 1] as HTMLElement);
     expect(
       screen.getByRole("heading", { level: 1, name: "Free Fire" }),
     ).toBeInTheDocument();

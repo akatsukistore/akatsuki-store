@@ -670,6 +670,8 @@ export function AdminPage({
                   usdRateDzd={draft.usdRateDzd}
                   announcement={draft.announcement}
                   onChange={handleSettingsChange}
+                  backupData={draft}
+                  onImportData={handleImportData}
                 />
               ) : activeSection === "bans" ? (
                 <BanListEditor

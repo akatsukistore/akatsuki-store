@@ -15,6 +15,7 @@ import {
 import type { StoreAnnouncement, StoreData } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { compressImageToDataUrl } from "@/services/imageProcessor";
+import { BackupPanel } from "./BackupPanel";
 
 export type StoreSettingsPatch = Partial<
   Pick<
@@ -36,6 +37,9 @@ export interface StoreSettingsPanelProps {
   usdRateDzd?: number | undefined;
   announcement?: StoreAnnouncement | undefined;
   onChange: (patch: StoreSettingsPatch) => void;
+  /** Full current draft, used by the backup panel when provided. */
+  backupData?: StoreData | undefined;
+  onImportData?: ((nextData: StoreData) => void) | undefined;
 }
 
 const LOGO_MAX_DIMENSION = 300;
@@ -49,6 +53,8 @@ export function StoreSettingsPanel({
   usdRateDzd,
   announcement,
   onChange,
+  backupData,
+  onImportData,
 }: StoreSettingsPanelProps): ReactElement {
   const { t } = useI18n();
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -385,6 +391,14 @@ export function StoreSettingsPanel({
           </div>
         </div>
       </section>
+
+      {backupData && onImportData ? (
+        <BackupPanel
+          data={backupData}
+          onImportData={onImportData}
+          inputId="admin-settings-backup-import-input"
+        />
+      ) : null}
     </div>
   );
 }

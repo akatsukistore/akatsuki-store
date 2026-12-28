@@ -370,6 +370,7 @@ describe("AdminPage", () => {
   });
 
   it("reports validation errors on invalid JSON import and accepts valid JSON import", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
     const user = userEvent.setup();
     renderAdminPage();
 
@@ -417,6 +418,9 @@ describe("AdminPage", () => {
     expect(
       await screen.findByText("Backup imported and validated successfully."),
     ).toBeInTheDocument();
+    expect(confirmSpy).toHaveBeenCalledWith(
+      expect.stringContaining("products"),
+    );
 
     // Verify imported data took effect in Settings and Bans
     await user.click(screen.getByRole("tab", { name: /Settings/i }));

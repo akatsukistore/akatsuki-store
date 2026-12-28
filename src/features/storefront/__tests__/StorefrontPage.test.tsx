@@ -7,6 +7,7 @@ import type { Locale, StoreData } from "@/domain/types";
 import { I18nProvider, LOCALE_STORAGE_KEY } from "@/i18n/I18nContext";
 import { DRAFT_STORAGE_KEY } from "@/services/storeRepository";
 import {
+  CUSTOMER_DETAILS_STORAGE_KEY,
   FAVORITES_STORAGE_KEY,
   ORDERS_STORAGE_KEY,
 } from "../customerActivity";
@@ -128,6 +129,9 @@ function StatefulStorefrontHarness({
         setView({ kind: "checkout", productId, offerIndex });
       }}
       onNavigateAdmin={onNavigateAdmin}
+      onNavigateInfo={(kind) => {
+        setView({ kind });
+      }}
     />
   );
 }
@@ -195,10 +199,10 @@ describe("StorefrontPage 3-view distilled flow", () => {
     ).toBeInTheDocument();
 
     // All 4 game poster cards appear with starting prices and offer counts
-    expect(screen.getByRole("button", { name: /Free Fire Garena/i })).toHaveTextContent(
+    expect(screen.getAllByRole("button", { name: /Free Fire Garena/i })[0] as HTMLElement).toHaveTextContent(
       "From 290 DA",
     );
-    expect(screen.getByRole("button", { name: /Free Fire Garena/i })).toHaveTextContent(
+    expect(screen.getAllByRole("button", { name: /Free Fire Garena/i })[0] as HTMLElement).toHaveTextContent(
       "6 offers",
     );
     expect(screen.getByRole("button", { name: /PUBG Mobile Krafton/i })).toBeInTheDocument();
@@ -218,7 +222,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
     // Click Free Fire card -> View 2 (GameDropView)
-    await user.click(screen.getByRole("button", { name: /Free Fire Garena/i }));
+    await user.click(screen.getAllByRole("button", { name: /Free Fire Garena/i })[0] as HTMLElement);
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Free Fire" }),
@@ -421,7 +425,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
 
     // View 1 -> View 2
-    await user.click(screen.getByRole("button", { name: /Free Fire Garena/i }));
+    await user.click(screen.getAllByRole("button", { name: /Free Fire Garena/i })[0] as HTMLElement);
     await user.click(screen.getByRole("radio", { name: /231 Diamonds/i }));
 
     // View 2 -> View 3
@@ -467,6 +471,16 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(decoded).toContain("Phone: 0661234567");
     expect(decoded).toContain("Payment Method: Bybit ID");
     expect(decoded).toContain("Receipt: baridi-proof.jpg (attached in chat)");
+
+    // Player ID + payment method remembered on this device (no receipt)
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(CUSTOMER_DETAILS_STORAGE_KEY) ?? "{}",
+      ),
+    ).toEqual({
+      playerIds: { "free-fire": "2849104721" },
+      paymentMethodId: "bybit",
+    });
 
     expect(screen.getByRole("status")).toBeInTheDocument();
   });
@@ -764,7 +778,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
       JSON.parse(window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]"),
     ).toEqual(["free-fire"]);
 
-    const pubgCards = screen.getAllByRole("button", { name: /PUBG Mobile/ });
+    const pubgCards = screen.getAllByRole("button", { name: /PUBG Mobile Krafton/ });
     await user.click(pubgCards[0] as HTMLElement);
     await screen.findByRole("heading", { level: 1, name: /PUBG Mobile/ });
     // Share button is available on the product page
@@ -809,6 +823,122 @@ describe("StorefrontPage 3-view distilled flow", () => {
     await user.click(screen.getByRole("button", { name: "Reorder" }));
     expect(
       await screen.findByRole("heading", { name: "Checkout" }),
+    ).toBeInTheDocument();
+  });
+
+  it("finds products by Arabic aliases and short search terms", async () => {
+    const user = userEvent.setup();
+    renderStorefront({ initialLocale: "en" });
+    await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
+
+    const searchInput = screen.getByLabelText(/Search games and services/i);
+    await user.type(searchInput, "بوبجي");
+    expect(
+      screen.getAllByRole("button", { name: /PUBG Mobile Krafton/i }).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.queryByRole("button", { name: /Free Fire Garena/i }),
+    ).not.toBeInTheDocument();
+
+    await user.clear(searchInput);
+    await user.type(searchInput, "ff");
+    expect(
+      screen.getAllByRole("button", { name: /Free Fire Garena/i })[0] as HTMLElement,
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /PUBG Mobile Krafton/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("opens About and Policy pages from the footer", async () => {
+    const user = userEvent.setup();
+    renderStorefront({ initialLocale: "ar" });
+    await screen.findByRole("heading", { level: 1 });
+
+    await user.click(screen.getByRole("button", { name: "من نحن" }));
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "من نحن" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "وسائل الدفع" })).toBeInTheDocument();
+    expect(screen.getAllByText(/BaridiMob/).length).toBeGreaterThan(0);
+
+    await user.click(
+      screen.getAllByRole("button", {
+        name: "سياسة الاستبدال والاسترجاع",
+      })[0] as HTMLElement,
+    );
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "سياسة الاستبدال والاسترجاع",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/تحقق من المعرف قبل الطلب/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "العودة إلى المتجر" }));
+    expect(
+      await screen.findByRole("heading", { level: 1 }),
+    ).toBeInTheDocument();
+  });
+
+  it("prefills saved player ID and payment method, and clears them on request", async () => {
+    window.localStorage.setItem(
+      CUSTOMER_DETAILS_STORAGE_KEY,
+      JSON.stringify({
+        playerIds: { "free-fire": "99887766" },
+        paymentMethodId: "binance",
+      }),
+    );
+    const user = userEvent.setup();
+    renderStorefront({
+      initialLocale: "en",
+      initialView: { kind: "checkout", productId: "free-fire", offerIndex: 0 },
+    });
+
+    expect(await screen.findByLabelText(/Player ID/i)).toHaveValue("99887766");
+    expect(screen.getByRole("radio", { name: /Binance/i })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Clear saved details" }),
+    );
+    expect(screen.getByLabelText(/Player ID/i)).toHaveValue("");
+    expect(
+      window.localStorage.getItem(CUSTOMER_DETAILS_STORAGE_KEY),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Clear saved details" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("opens quick view from the app icon rail and orders the chosen pack", async () => {
+    const user = userEvent.setup();
+    renderStorefront({ initialLocale: "en" });
+    await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
+
+    const iconTiles = screen.getAllByRole("button", {
+      name: "Quick view of PUBG Mobile",
+    });
+    await user.click(iconTiles[0] as HTMLElement);
+
+    const dialog = await screen.findByRole("dialog", {
+      name: "Quick view of PUBG Mobile",
+    });
+    expect(within(dialog).getByText("Choose a pack")).toBeInTheDocument();
+    expect(within(dialog).getByText("Best value")).toBeInTheDocument();
+
+    await user.click(
+      within(dialog).getByRole("radio", { name: /660 UC/ }),
+    );
+    expect(within(dialog).getByText("Total to pay")).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole("button", { name: /Order this pack/ }),
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: /Checkout|PUBG/i }),
     ).toBeInTheDocument();
   });
 });

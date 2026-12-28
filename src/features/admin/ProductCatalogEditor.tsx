@@ -56,6 +56,63 @@ function isIdFormatType(value: string): value is IdFormatType {
   );
 }
 
+function parseAliasesInput(text: string): string[] {
+  const seen = new Set<string>();
+  const aliases: string[] = [];
+  for (const part of text.split(/[,\u060c]/)) {
+    const alias = part.trim();
+    const key = alias.toLowerCase();
+    if (alias.length > 0 && !seen.has(key)) {
+      seen.add(key);
+      aliases.push(alias);
+    }
+  }
+  return aliases.slice(0, 20);
+}
+
+interface ProductAliasesInputProps {
+  productIndex: number;
+  aliases: readonly string[] | undefined;
+  onAliasesChange: (aliases: string[]) => void;
+}
+
+function ProductAliasesInput({
+  productIndex,
+  aliases,
+  onAliasesChange,
+}: ProductAliasesInputProps): ReactElement {
+  const { t } = useI18n();
+  // Local text state so typing a trailing comma is not reformatted away;
+  // the parent remounts this input per product via key.
+  const [text, setText] = useState<string>(() => (aliases ?? []).join(", "));
+
+  return (
+    <div className="admin-field">
+      <label
+        htmlFor={`product-aliases-${productIndex}`}
+        className="admin-field__label"
+      >
+        {t("admin.catalog.aliases")}
+      </label>
+      <input
+        id={`product-aliases-${productIndex}`}
+        type="text"
+        className="admin-input"
+        value={text}
+        placeholder={t("admin.catalog.aliasesPlaceholder")}
+        onChange={(event) => {
+          const nextText = event.target.value;
+          setText(nextText);
+          onAliasesChange(parseAliasesInput(nextText));
+        }}
+      />
+      <span className="admin-field__hint">
+        {t("admin.catalog.aliasesHint")}
+      </span>
+    </div>
+  );
+}
+
 export function ProductCatalogEditor({
   products,
   onChange,
@@ -541,6 +598,20 @@ export function ProductCatalogEditor({
                           <span>{t("admin.catalog.availableLabel")}</span>
                         </label>
                       </div>
+                    </div>
+
+                    <div className="admin-form-grid">
+                      <ProductAliasesInput
+                        key={productKey}
+                        productIndex={productIndex}
+                        aliases={product.aliases}
+                        onAliasesChange={(aliases) => {
+                          updateProductAt(productIndex, (current) => ({
+                            ...current,
+                            aliases,
+                          }));
+                        }}
+                      />
                     </div>
 
                     <div className="admin-form-grid admin-form-grid--two">

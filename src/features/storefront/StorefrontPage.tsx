@@ -22,6 +22,7 @@ import {
   sortProducts,
   type ProductSort,
 } from "@/domain/catalog";
+import { productMatchesSearch } from "@/domain/search";
 import type { CategoryFilter, Offer, PaymentMethod } from "@/domain/types";
 import {
   buildWhatsAppGreetingUrl,
@@ -54,6 +55,7 @@ import {
 } from "./storefrontFeatures";
 import { usePwaInstall } from "./pwaInstall";
 import { CheckoutView } from "./CheckoutView";
+import { InfoPageView, type InfoPageKind } from "./InfoPageView";
 import { GameDropView } from "./GameDropView";
 import { TopNav } from "./TopNav";
 import { patchCheckoutDraft, readCheckoutDraft } from "./storefrontUtils";
@@ -62,7 +64,9 @@ import "./StorefrontPage.css";
 export type StorefrontView =
   | { kind: "home" }
   | { kind: "game"; productId: string }
-  | { kind: "checkout"; productId: string; offerIndex: number };
+  | { kind: "checkout"; productId: string; offerIndex: number }
+  | { kind: "about" }
+  | { kind: "policy" };
 
 export interface StorefrontPageProps {
   view: StorefrontView;
@@ -71,6 +75,7 @@ export interface StorefrontPageProps {
   onSelectGame: (productId: string) => void;
   onProceedToCheckout: (productId: string, offerIndex: number) => void;
   onNavigateAdmin: () => void;
+  onNavigateInfo?: ((kind: InfoPageKind) => void) | undefined;
 }
 
 interface StorefrontFooterProps {
@@ -83,6 +88,7 @@ interface StorefrontFooterProps {
   onInstallClick: () => void;
   onDismissInstallBanner: () => void;
   onNavigateOrders: () => void;
+  onNavigateInfo?: ((kind: InfoPageKind) => void) | undefined;
 }
 
 function StorefrontFooter({
@@ -95,6 +101,7 @@ function StorefrontFooter({
   onInstallClick,
   onDismissInstallBanner,
   onNavigateOrders,
+  onNavigateInfo,
 }: StorefrontFooterProps): ReactElement {
   const { t } = useI18n();
   const showPwaBar = showInstallBanner;
@@ -183,6 +190,28 @@ function StorefrontFooter({
               >
                 {t("orders.title")}
               </button>
+              {onNavigateInfo ? (
+                <>
+                  <button
+                    type="button"
+                    className="sf-footer__admin"
+                    onClick={() => {
+                      onNavigateInfo("about");
+                    }}
+                  >
+                    {t("footer.about")}
+                  </button>
+                  <button
+                    type="button"
+                    className="sf-footer__admin"
+                    onClick={() => {
+                      onNavigateInfo("policy");
+                    }}
+                  >
+                    {t("footer.policy")}
+                  </button>
+                </>
+              ) : null}
               <button
                 type="button"
                 className="sf-footer__admin"
@@ -365,6 +394,7 @@ export function StorefrontPage({
   onSelectGame,
   onProceedToCheckout,
   onNavigateAdmin,
+  onNavigateInfo,
 }: StorefrontPageProps): ReactElement {
   const { locale, t } = useI18n();
   const pwaInstall = usePwaInstall();
@@ -423,14 +453,9 @@ export function StorefrontPage({
 
   const filteredProducts = useMemo(() => {
     const byCategory = filterProductsByCategory(products, resolvedCategory);
-    const query = searchQuery.trim().toLowerCase();
-    const searched = !query
-      ? byCategory
-      : byCategory.filter(
-          (product) =>
-            product.name.toLowerCase().includes(query) ||
-            product.publisher.toLowerCase().includes(query),
-        );
+    const searched = byCategory.filter((product) =>
+      productMatchesSearch(product, searchQuery),
+    );
     const availabilityFiltered = availableOnly
       ? searched.filter(isProductAvailable)
       : searched;
@@ -438,7 +463,7 @@ export function StorefrontPage({
   }, [products, resolvedCategory, searchQuery, availableOnly, sort]);
 
   const viewProduct = useMemo(() => {
-    if (view.kind === "home") {
+    if (view.kind !== "game" && view.kind !== "checkout") {
       return null;
     }
     return products.find((product) => product.id === view.productId) ?? null;
@@ -498,7 +523,7 @@ export function StorefrontPage({
   }, []);
 
   useEffect(() => {
-    if (view.kind !== "home") {
+    if (view.kind === "game" || view.kind === "checkout") {
       setRecentIds((prev) =>
         prev[0] === view.productId
           ? prev
@@ -582,7 +607,7 @@ export function StorefrontPage({
       setRecentIds((prev) => recordRecentId(prev, productId));
       const nextProduct = products.find((item) => item.id === productId);
       const currentProduct =
-        view.kind !== "home"
+        view.kind === "game" || view.kind === "checkout"
           ? products.find((item) => item.id === view.productId)
           : products.find((item) => item.id === offerSelection.productId);
 
@@ -731,7 +756,11 @@ export function StorefrontPage({
     return <div className="sf-shell" />;
   }
 
-  const isEffectiveHomeView = view.kind === "home" || viewProduct === null;
+  const isInfoView = view.kind === "about" || view.kind === "policy";
+  const isEffectiveHomeView =
+    view.kind === "home" ||
+    ((view.kind === "game" || view.kind === "checkout") &&
+      viewProduct === null);
 
   return (
     <div className="sf-shell">
@@ -767,6 +796,11 @@ export function StorefrontPage({
         notificationsEnabled={
           notificationsOptIn && notificationPermission === "granted"
         }
+        searchSuggestions={products}
+        onSelectSuggestion={(productId) => {
+          setSearchQuery("");
+          handleSelectGame(productId);
+        }}
       />
 
       {showAnnouncement ? (
@@ -826,6 +860,15 @@ export function StorefrontPage({
               setSavedOrders(clearSavedOrders());
             }}
           />
+        ) : isInfoView ? (
+          <InfoPageView
+            kind={view.kind}
+            storeName={storeData.name}
+            storeWhatsapp={storeData.whatsapp}
+            paymentMethods={storeData.paymentMethods}
+            onNavigateHome={onNavigateHome}
+            onNavigateInfo={onNavigateInfo}
+          />
         ) : isEffectiveHomeView ? (
           <CatalogHomeView
             products={filteredProducts}
@@ -850,8 +893,9 @@ export function StorefrontPage({
             favoriteIds={favoriteIds}
             recentIds={recentIds}
             onToggleFavorite={handleToggleFavorite}
+            onQuickOrder={handleProceedToCheckout}
           />
-        ) : view.kind === "game" ? (
+        ) : view.kind === "game" && viewProduct !== null ? (
           <GameDropView
             product={viewProduct}
             products={products}
@@ -864,7 +908,7 @@ export function StorefrontPage({
             isFavorite={favoriteIds.includes(viewProduct.id)}
             onToggleFavorite={handleToggleFavorite}
           />
-        ) : (
+        ) : view.kind === "checkout" && viewProduct !== null ? (
           <CheckoutView
             product={viewProduct}
             offerIndex={view.offerIndex}
@@ -875,7 +919,7 @@ export function StorefrontPage({
             onChangePack={handleSelectGame}
             onOrderSent={handleOrderSent}
           />
-        )}
+        ) : null}
       </main>
 
       <FloatingWhatsAppButton
@@ -896,6 +940,14 @@ export function StorefrontPage({
           setShowOrders(true);
           window.scrollTo({ top: 0, behavior: "auto" });
         }}
+        onNavigateInfo={
+          onNavigateInfo
+            ? (kind) => {
+                setShowOrders(false);
+                onNavigateInfo(kind);
+              }
+            : undefined
+        }
       />
 
       {notificationsOpen ? (

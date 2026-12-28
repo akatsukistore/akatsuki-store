@@ -175,3 +175,148 @@ export async function shareProductLink(
   }
   return "failed";
 }
+
+export const CUSTOMER_DETAILS_STORAGE_KEY = "aks_customer_details";
+
+/**
+ * Remembered checkout details, kept only on this device: the player ID per
+ * product and the preferred payment method. Receipts and passwords are
+ * never stored.
+ */
+export interface SavedCustomerDetails {
+  playerIds: Record<string, string>;
+  paymentMethodId?: string | undefined;
+}
+
+export const EMPTY_CUSTOMER_DETAILS: SavedCustomerDetails = {
+  playerIds: {},
+};
+
+export interface CustomerDetailsPatch {
+  productId?: string | undefined;
+  playerId?: string | undefined;
+  paymentMethodId?: string | undefined;
+}
+
+type DetailsStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+function defaultDetailsStorage(): DetailsStorage | undefined {
+  return typeof window === "undefined" ? undefined : window.localStorage;
+}
+
+export function parseSavedCustomerDetails(
+  value: unknown,
+): SavedCustomerDetails {
+  if (typeof value !== "object" || value === null) {
+    return { playerIds: {} };
+  }
+  const record = value as Record<string, unknown>;
+  const playerIds: Record<string, string> = {};
+  if (
+    typeof record.playerIds === "object" &&
+    record.playerIds !== null &&
+    !Array.isArray(record.playerIds)
+  ) {
+    for (const [productId, playerId] of Object.entries(
+      record.playerIds as Record<string, unknown>,
+    )) {
+      if (
+        productId.trim().length > 0 &&
+        typeof playerId === "string" &&
+        playerId.trim().length > 0
+      ) {
+        playerIds[productId] = playerId.trim();
+      }
+    }
+  }
+  const paymentMethodId =
+    typeof record.paymentMethodId === "string" &&
+    record.paymentMethodId.trim().length > 0
+      ? record.paymentMethodId.trim()
+      : undefined;
+  return paymentMethodId ? { playerIds, paymentMethodId } : { playerIds };
+}
+
+export function mergeSavedCustomerDetails(
+  current: SavedCustomerDetails,
+  patch: CustomerDetailsPatch,
+): SavedCustomerDetails {
+  let playerIds = { ...current.playerIds };
+  if (patch.productId && patch.playerId !== undefined) {
+    const playerId = patch.playerId.trim();
+    if (playerId.length > 0) {
+      playerIds[patch.productId] = playerId;
+    } else {
+      const removedId = patch.productId;
+      playerIds = Object.fromEntries(
+        Object.entries(playerIds).filter(([id]) => id !== removedId),
+      );
+    }
+  }
+  let paymentMethodId = current.paymentMethodId;
+  if (patch.paymentMethodId !== undefined) {
+    const nextPaymentMethodId = patch.paymentMethodId.trim();
+    paymentMethodId =
+      nextPaymentMethodId.length > 0 ? nextPaymentMethodId : undefined;
+  }
+  return paymentMethodId ? { playerIds, paymentMethodId } : { playerIds };
+}
+
+export function hasSavedCustomerDetails(
+  details: SavedCustomerDetails,
+): boolean {
+  return (
+    Object.keys(details.playerIds).length > 0 ||
+    details.paymentMethodId !== undefined
+  );
+}
+
+export function readSavedCustomerDetails(
+  storage: DetailsStorage | undefined = defaultDetailsStorage(),
+): SavedCustomerDetails {
+  try {
+    const raw = storage?.getItem(CUSTOMER_DETAILS_STORAGE_KEY);
+    return raw
+      ? parseSavedCustomerDetails(JSON.parse(raw) as unknown)
+      : { playerIds: {} };
+  } catch {
+    return { playerIds: {} };
+  }
+}
+
+export function writeSavedCustomerDetails(
+  details: SavedCustomerDetails,
+  storage: DetailsStorage | undefined = defaultDetailsStorage(),
+): SavedCustomerDetails {
+  const sanitized = parseSavedCustomerDetails(details);
+  try {
+    storage?.setItem(
+      CUSTOMER_DETAILS_STORAGE_KEY,
+      JSON.stringify(sanitized),
+    );
+  } catch {
+    // Storage may be unavailable in restricted browsing contexts.
+  }
+  return sanitized;
+}
+
+export function saveCustomerDetails(
+  patch: CustomerDetailsPatch,
+  storage: DetailsStorage | undefined = defaultDetailsStorage(),
+): SavedCustomerDetails {
+  return writeSavedCustomerDetails(
+    mergeSavedCustomerDetails(readSavedCustomerDetails(storage), patch),
+    storage,
+  );
+}
+
+export function clearSavedCustomerDetails(
+  storage: DetailsStorage | undefined = defaultDetailsStorage(),
+): SavedCustomerDetails {
+  try {
+    storage?.removeItem(CUSTOMER_DETAILS_STORAGE_KEY);
+  } catch {
+    // Storage may be unavailable in restricted browsing contexts.
+  }
+  return { playerIds: {} };
+}
