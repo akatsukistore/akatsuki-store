@@ -5,6 +5,7 @@ import type { FulfillmentType, Offer, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { shareProductLink } from "./customerActivity";
+import { IdNotice } from "./IdNotice";
 import { PackDropGrid } from "./PackDropGrid";
 import { isLatinLeading } from "./storefrontUtils";
 
@@ -298,6 +299,8 @@ export function GameDropView({
           selectedOfferId={selectedOffer?.id ?? null}
           onSelectOffer={onSelectOffer}
         />
+
+        <IdNotice />
 
         <div className="sf-game-action">
           <button

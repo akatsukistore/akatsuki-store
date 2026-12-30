@@ -3268,3 +3268,8 @@ html[lang="ar"] .sf-footer__title {
 .sf-product-info{display:grid;gap:1rem;margin:0 0 1.25rem;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:1rem;background:rgba(255,255,255,.03)}
 .sf-product-info__title{font-size:1rem;margin:0 0 .5rem}
 .sf-product-info__body{margin:0;line-height:1.8;opacity:.88;white-space:pre-line}
+.sf-id-notice{display:grid;gap:1rem;margin:1.25rem 0;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:1rem;background:rgba(255,255,255,.03)}
+.sf-id-notice__title{font-size:1rem;margin:0 0 .5rem}
+.sf-id-notice__body{margin:0;line-height:1.8;opacity:.88}
+.sf-id-notice__warning{padding:.85rem 1rem;border:1px solid rgba(229,9,20,.45);border-radius:.75rem;background:rgba(229,9,20,.08)}
+.sf-field .sf-id-notice{margin:.75rem 0 0}

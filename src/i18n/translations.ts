@@ -54,7 +54,7 @@ export const en = {
   "faq.q4": "Do you need my account password?",
   "faq.a4": "No, never. We only need your player ID or username to deliver the top-up. Never share your password with anyone.",
   "faq.q5": "What if I entered the wrong ID?",
-  "faq.a5": "Contact us on WhatsApp immediately with your order details. If the top-up has not been processed yet, we will correct the ID. Please double-check your ID before sending the order.",
+  "faq.a5": "La recharge est envoyée à l'ID ou au nom d'utilisateur écrit dans votre commande. Si vous saisissez un ID incorrect, vous ne serez ni compensé ni remboursé, car l'erreur vient du fait que vous n'avez pas vérifié vos informations avant de les envoyer. Vérifiez chaque chiffre et chaque lettre avant de commander.",
   "support.whatsappFloat": "Chat with us on WhatsApp",
   "support.greeting": "Hello akatsuki-Store, I have a question about a top-up.",
   "catalog.favoritesTitle": "My Favorites",
@@ -326,7 +326,7 @@ export const en = {
   "info.policyCheckTitle": "Check your ID before ordering",
   "info.policyCheckBody": "Make sure the player ID or username you enter is correct and belongs to your account. The top-up is sent to the ID written in the order.",
   "info.policyWrongIdTitle": "If you entered the wrong ID",
-  "info.policyWrongIdBody": "Contact us immediately on WhatsApp with your order details. Correcting the ID is possible only if the top-up has not been processed yet. Once a top-up has been delivered to the ID in the order, it cannot be moved to another account.",
+  "info.policyWrongIdBody": "The top-up is sent to the ID or username written in your order. If you enter a wrong ID or username, the top-up will go to that account and you will not be compensated or refunded, because the mistake came from not verifying your information before sending it.",
   "info.policyContactTitle": "Contact us to resolve it",
   "info.policyContactBody": "If something went wrong with your order, message us on WhatsApp with the product, the ID you entered, and your payment receipt, and we will review the order with you and look for a solution.",
   "admin.backup.lastExport": "Last backup exported: {{date}}",
@@ -351,6 +351,10 @@ export const en = {
   "quickView.total": "Total to pay",
   "quickView.savings": "You save {{amount}}",
   "quickView.checkId": "Check your player ID carefully before ordering. No password is ever needed.",
+  "game.findIdTitle": "How to find your ID / username",
+  "game.findIdBody": "Open the game or app, go to your profile or account page, and copy the player ID or username exactly as it appears there. For Mobile Legends, you need both the User ID and the Zone ID shown next to your name in your profile. Paste it here without adding spaces, and compare it character by character before ordering.",
+  "game.wrongIdTitle": "Important: check your ID before ordering",
+  "game.wrongIdBody": "The top-up is sent to the ID or username written in your order. If you enter a wrong ID or username, the top-up will go to that account and you will not be compensated or refunded, because the mistake came from not verifying your information before sending it. Please double-check every digit and letter before you order.",
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -409,7 +413,7 @@ export const ar: TranslationDictionary = {
   "faq.q4": "هل تحتاجون إلى كلمة سر حسابي؟",
   "faq.a4": "لا، أبداً. نحتاج فقط إلى معرف اللاعب أو اسم المستخدم لإيصال الشحن. لا تشارك كلمة السر الخاصة بك مع أي شخص.",
   "faq.q5": "ماذا يحدث إذا أدخلت معرفاً خاطئاً؟",
-  "faq.a5": "تواصل معنا عبر واتساب مباشرة مع تفاصيل طلبك. إذا لم تتم معالجة الشحن بعد، سنصحح المعرف. تأكد من معرفك قبل إرسال الطلب.",
+  "faq.a5": "يُرسل الشحن إلى المعرف أو اسم المستخدم المكتوب في طلبك. فإذا أدخلت معرفاً أو اسم مستخدم خاطئاً، فلن يتم تعويضك أو استرجاع مبلغك، لأن الخطأ ناتج عن عدم التحقق من معلوماتك قبل إرسالها. يرجى التأكد جيداً من كل رقم وحرف قبل الطلب.",
   "support.whatsappFloat": "تواصل معنا عبر واتساب",
   "support.greeting": "مرحباً akatsuki-Store، لدي سؤال حول الشحن.",
   "catalog.favoritesTitle": "المفضلة",
@@ -681,7 +685,7 @@ export const ar: TranslationDictionary = {
   "info.policyCheckTitle": "تحقق من المعرف قبل الطلب",
   "info.policyCheckBody": "تأكد من أن معرف اللاعب أو اسم المستخدم الذي تدخله صحيح ويخص حسابك، لأن الشحن يُرسل إلى المعرف المكتوب في الطلب.",
   "info.policyWrongIdTitle": "إذا أدخلت معرفاً خاطئاً",
-  "info.policyWrongIdBody": "تواصل معنا فوراً عبر واتساب مع تفاصيل طلبك. تصحيح المعرف ممكن فقط إذا لم تتم معالجة الشحن بعد. أما إذا وصل الشحن إلى المعرف المكتوب في الطلب، فلا يمكن نقله إلى حساب آخر.",
+  "info.policyWrongIdBody": "يُرسل الشحن إلى المعرف أو اسم المستخدم المكتوب في طلبك. فإذا أدخلت معرفاً أو اسم مستخدم خاطئاً، سيصل الشحن إلى ذلك الحساب ولن يتم تعويضك أو استرجاع مبلغك، لأن الخطأ ناتج عن عدم التحقق من معلوماتك قبل إرسالها.",
   "info.policyContactTitle": "تواصل معنا لحل المشكلة",
   "info.policyContactBody": "إذا حدثت مشكلة في طلبك، راسلنا عبر واتساب مع اسم المنتج والمعرف الذي أدخلته ووصل الدفع، وسنراجع الطلب معك ونبحث عن حل.",
   "admin.backup.lastExport": "آخر نسخة احتياطية تم تحميلها: {{date}}",
@@ -706,6 +710,10 @@ export const ar: TranslationDictionary = {
   "quickView.total": "المبلغ الإجمالي",
   "quickView.savings": "توفّر {{amount}}",
   "quickView.checkId": "تحقق من معرف اللاعب جيداً قبل الطلب. لا نحتاج كلمة المرور أبداً.",
+  "game.findIdTitle": "كيف تعثر على المعرف أو اسم المستخدم؟",
+  "game.findIdBody": "افتح اللعبة أو التطبيق، ثم ادخل إلى صفحة ملفك الشخصي أو حسابك، وانسخ معرف اللاعب أو اسم المستخدم كما يظهر تماماً هناك. وفي لعبة Mobile Legends تحتاج إلى معرف المستخدم (User ID) ومعرف المنطقة (Zone ID) الظاهرين بجانب اسمك في ملفك الشخصي. الصقه هنا دون إضافة مسافات، وقارنه حرفاً بحرف قبل الطلب.",
+  "game.wrongIdTitle": "تنبيه مهم: تحقق من المعرف قبل الطلب",
+  "game.wrongIdBody": "يُرسل الشحن إلى المعرف أو اسم المستخدم المكتوب في طلبك. فإذا أدخلت معرفاً أو اسم مستخدم خاطئاً، سيصل الشحن إلى ذلك الحساب ولن يتم تعويضك أو استرجاع مبلغك، لأن الخطأ ناتج عن عدم التحقق من معلوماتك قبل إرسالها. يرجى التأكد جيداً من كل رقم وحرف قبل الطلب.",
 };
 
 export const fr: TranslationDictionary = {
@@ -1034,7 +1042,7 @@ export const fr: TranslationDictionary = {
   "info.policyCheckTitle": "Vérifiez votre identifiant avant de commander",
   "info.policyCheckBody": "Assurez-vous que l'identifiant de joueur ou le nom d'utilisateur saisi est correct et appartient à votre compte. La recharge est envoyée à l'identifiant écrit dans la commande.",
   "info.policyWrongIdTitle": "Si vous avez saisi un mauvais identifiant",
-  "info.policyWrongIdBody": "Contactez-nous immédiatement sur WhatsApp avec les détails de votre commande. La correction de l'identifiant n'est possible que si la recharge n'a pas encore été traitée. Une fois la recharge livrée à l'identifiant de la commande, elle ne peut pas être transférée vers un autre compte.",
+  "info.policyWrongIdBody": "La recharge est envoyée à l'ID ou au nom d'utilisateur écrit dans votre commande. Si vous saisissez un ID incorrect, la recharge ira sur ce compte et vous ne serez ni compensé ni remboursé, car l'erreur vient du fait que vous n'avez pas vérifié vos informations avant de les envoyer.",
   "info.policyContactTitle": "Contactez-nous pour résoudre le problème",
   "info.policyContactBody": "Si un problème survient avec votre commande, écrivez-nous sur WhatsApp avec le produit, l'identifiant saisi et votre reçu de paiement : nous examinerons la commande avec vous et chercherons une solution.",
   "admin.backup.lastExport": "Dernière sauvegarde exportée : {{date}}",
@@ -1059,6 +1067,10 @@ export const fr: TranslationDictionary = {
   "quickView.total": "Total à payer",
   "quickView.savings": "Vous économisez {{amount}}",
   "quickView.checkId": "Vérifiez soigneusement votre identifiant avant de commander. Aucun mot de passe n'est jamais demandé.",
+  "game.findIdTitle": "Comment trouver votre ID / nom d'utilisateur",
+  "game.findIdBody": "Ouvrez le jeu ou l'application, allez sur votre profil ou votre compte, et copiez l'ID joueur ou le nom d'utilisateur exactement comme il y apparaît. Pour Mobile Legends, il faut l'User ID et le Zone ID affichés à côté de votre nom dans votre profil. Collez-le ici sans espaces et comparez-le caractère par caractère avant de commander.",
+  "game.wrongIdTitle": "Important : vérifiez votre ID avant de commander",
+  "game.wrongIdBody": "La recharge est envoyée à l'ID ou au nom d'utilisateur écrit dans votre commande. Si vous saisissez un ID ou un nom d'utilisateur incorrect, la recharge ira sur ce compte et vous ne serez ni compensé ni remboursé, car l'erreur vient du fait que vous n'avez pas vérifié vos informations avant de les envoyer. Vérifiez soigneusement chaque chiffre et chaque lettre avant de commander.",
 };
 
 export const translations: Readonly<Record<Locale, TranslationDictionary>> = {

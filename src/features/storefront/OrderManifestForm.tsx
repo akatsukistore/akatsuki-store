@@ -43,6 +43,7 @@ import type {
 } from "@/domain/types";
 import { buildWhatsAppOrderUrl } from "@/domain/whatsapp";
 import { useI18n } from "@/i18n/I18nContext";
+import { IdNotice } from "./IdNotice";
 import type { TranslationKey } from "@/i18n/translations";
 import { validateReceiptFile } from "@/services/imageProcessor";
 import {
@@ -683,6 +684,7 @@ export function OrderManifestForm({
               {t(VALIDATION_KEY_MAP[accountErrorCode], accountErrorParams)}
             </p>
           ) : null}
+          <IdNotice />
         </div>
 
         <div className="sf-field">
