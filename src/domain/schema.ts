@@ -43,6 +43,12 @@ export const announcementSchema = z.object({
   fr: z.string().trim().max(280).default(""),
 });
 
+export const localizedTextSchema = z.object({
+  ar: z.string().trim().max(2000).default(""),
+  en: z.string().trim().max(2000).default(""),
+  fr: z.string().trim().max(2000).default(""),
+});
+
 export const productSchema = z.object({
   id: z.string().trim().min(1, "Product ID is required"),
   name: z.string().trim().min(1, "Product name is required"),
@@ -56,6 +62,8 @@ export const productSchema = z.object({
     .array(z.string().trim().min(1).max(60))
     .max(20)
     .default([]),
+  description: localizedTextSchema.optional(),
+  howTo: localizedTextSchema.optional(),
   imageUrl: safeAssetUrlSchema,
   offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
 });

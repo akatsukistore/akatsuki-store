@@ -39,7 +39,7 @@ export function GameDropView({
   isFavorite = false,
   onToggleFavorite,
 }: GameDropViewProps): ReactElement {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [prevProductId, setPrevProductId] = useState<string>(product.id);
   const [hasSwitchedInPlace, setHasSwitchedInPlace] = useState<boolean>(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
@@ -271,6 +271,26 @@ export function GameDropView({
             <p className="sf-unavailable-note__body">
               {t("game.unavailableBody")}
             </p>
+          </div>
+        ) : null}
+        {product.description?.[locale] || product.howTo?.[locale] ? (
+          <div className="sf-product-info">
+            {product.description?.[locale] ? (
+              <section aria-labelledby="sf-product-description">
+                <h2 id="sf-product-description" className="sf-product-info__title">
+                  {t("game.description")}
+                </h2>
+                <p className="sf-product-info__body">{product.description[locale]}</p>
+              </section>
+            ) : null}
+            {product.howTo?.[locale] ? (
+              <section aria-labelledby="sf-product-howto">
+                <h2 id="sf-product-howto" className="sf-product-info__title">
+                  {t("game.howTo")}
+                </h2>
+                <p className="sf-product-info__body sf-product-info__body--steps">{product.howTo[locale]}</p>
+              </section>
+            ) : null}
           </div>
         ) : null}
         <PackDropGrid

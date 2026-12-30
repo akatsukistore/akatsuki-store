@@ -25,6 +25,8 @@ export function cloneStoreData(data: StoreData): StoreData {
     products: data.products.map((product) => ({
       ...product,
       aliases: product.aliases ? [...product.aliases] : undefined,
+      description: product.description ? { ...product.description } : undefined,
+      howTo: product.howTo ? { ...product.howTo } : undefined,
       idFormat: product.idFormat ? { ...product.idFormat } : undefined,
       offers: product.offers.map((offer) => ({ ...offer })),
     })),

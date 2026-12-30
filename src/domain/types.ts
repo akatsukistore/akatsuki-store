@@ -27,6 +27,12 @@ export const DEFAULT_PLAYER_ID_FORMAT: PlayerIdFormat = {
   maxLength: 20,
 };
 
+export interface LocalizedText {
+  ar: string;
+  en: string;
+  fr: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -37,6 +43,8 @@ export interface Product {
   available?: boolean | undefined;
   idFormat?: PlayerIdFormat | undefined;
   aliases?: string[] | undefined;
+  description?: LocalizedText | undefined;
+  howTo?: LocalizedText | undefined;
   imageUrl: string;
   offers: Offer[];
 }

@@ -614,6 +614,37 @@ export function ProductCatalogEditor({
                       />
                     </div>
 
+                    {(["description", "howTo"] as const).map((field) => (
+                      <div className="admin-form-grid" key={field}>
+                        <div className="admin-field">
+                          <span className="admin-field__label">
+                            {t(field === "description" ? "admin.catalog.description" : "admin.catalog.howTo")}
+                          </span>
+                          {(["ar", "en", "fr"] as const).map((loc) => (
+                            <textarea
+                              key={loc}
+                              className="admin-input"
+                              rows={3}
+                              aria-label={`${field}-${loc}`}
+                              value={product[field]?.[loc] ?? ""}
+                              onChange={(event) => {
+                                const value = event.target.value;
+                                updateProductAt(productIndex, (current) => ({
+                                  ...current,
+                                  [field]: {
+                                    ar: current[field]?.ar ?? "",
+                                    en: current[field]?.en ?? "",
+                                    fr: current[field]?.fr ?? "",
+                                    [loc]: value,
+                                  },
+                                }));
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+
                     <div className="admin-form-grid admin-form-grid--two">
                       <div className="admin-field">
                         <label

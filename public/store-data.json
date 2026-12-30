@@ -920,6 +920,147 @@
      "price": "5,460 DA"
     }
    ]
+  },
+  {
+   "id": "mobile-legends",
+   "name": "Mobile Legends",
+   "publisher": "Moonton",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": true,
+   "aliases": [
+    "MLBB",
+    "موبايل ليجندز",
+    "Mobile Legends: Bang Bang"
+   ],
+   "imageUrl": "https://play-lh.googleusercontent.com/Uy5mfLgen2nt_L6OR4wgC9LXHao8KpcHt1Q-zflvSOgaMntIANIoGpZafT4eG3ADE64=s512",
+   "offers": [
+    {
+     "id": "mlbb-78-8-diamonds",
+     "label": "78+8 Diamonds",
+     "price": "988 DA"
+    },
+    {
+     "id": "mlbb-weekly-diamond-pass",
+     "label": "Weekly Diamond Pass",
+     "price": "1,089 DA"
+    },
+    {
+     "id": "mlbb-150-15-diamonds",
+     "label": "150+15 Diamonds",
+     "price": "1,354 DA"
+    },
+    {
+     "id": "mlbb-250-25-diamonds",
+     "label": "250+25 Diamonds",
+     "price": "1,824 DA"
+    },
+    {
+     "id": "mlbb-468-46-diamonds",
+     "label": "468+46 Diamonds",
+     "price": "2,936 DA"
+    },
+    {
+     "id": "mlbb-500-65-diamonds",
+     "label": "500+65 Diamonds",
+     "price": "3,135 DA"
+    },
+    {
+     "id": "mlbb-twilight-pass",
+     "label": "Twilight Pass",
+     "price": "3,243 DA"
+    },
+    {
+     "id": "mlbb-625-81-diamonds",
+     "label": "625+81 Diamonds",
+     "price": "3,763 DA"
+    },
+    {
+     "id": "mlbb-859-104-diamonds",
+     "label": "859+104 Diamonds",
+     "price": "4,937 DA"
+    },
+    {
+     "id": "mlbb-937-113-diamonds",
+     "label": "937+113 Diamonds",
+     "price": "5,373 DA"
+    },
+    {
+     "id": "mlbb-1296-150-diamonds",
+     "label": "1296+150 Diamonds",
+     "price": "7,294 DA"
+    },
+    {
+     "id": "mlbb-1589-181-diamonds",
+     "label": "1589+181 Diamonds",
+     "price": "8,876 DA"
+    },
+    {
+     "id": "mlbb-2172-367-diamonds",
+     "label": "2172+367 Diamonds",
+     "price": "11,808 DA"
+    },
+    {
+     "id": "mlbb-2485-416-diamonds",
+     "label": "2485+416 Diamonds",
+     "price": "13,376 DA"
+    },
+    {
+     "id": "mlbb-3099-589-diamonds",
+     "label": "3099+589 Diamonds",
+     "price": "16,622 DA"
+    },
+    {
+     "id": "mlbb-3724-670-diamonds",
+     "label": "3724+670 Diamonds",
+     "price": "19,801 DA"
+    },
+    {
+     "id": "mlbb-4649-883-diamonds",
+     "label": "4649+883 Diamonds",
+     "price": "24,778 DA"
+    },
+    {
+     "id": "mlbb-5117-929-diamonds",
+     "label": "5117+929 Diamonds",
+     "price": "27,135 DA"
+    },
+    {
+     "id": "mlbb-6132-1050-diamonds",
+     "label": "6132+1050 Diamonds",
+     "price": "32,332 DA"
+    },
+    {
+     "id": "mlbb-6509-1218-diamonds",
+     "label": "6509+1218 Diamonds",
+     "price": "34,392 DA"
+    },
+    {
+     "id": "mlbb-7740-1548-diamonds",
+     "label": "7740+1548 Diamonds",
+     "price": "40,789 DA"
+    },
+    {
+     "id": "mlbb-10225-1964-diamonds",
+     "label": "10225+1964 Diamonds",
+     "price": "53,585 DA"
+    },
+    {
+     "id": "mlbb-12389-2431-diamonds",
+     "label": "12389+2431 Diamonds",
+     "price": "64,987 DA"
+    }
+   ],
+   "description": {
+    "ar": "اشحن ماسات Mobile Legends وباقات Weekly Diamond Pass وTwilight Pass مباشرة إلى حسابك باستخدام معرّف المستخدم User ID ومعرّف المنطقة Zone ID فقط، دون الحاجة إلى كلمة المرور. يجب أن تطابق منطقة الشحن بلد تسجيل حسابك في اللعبة، لأن الباقات المخصصة لمنطقة أخرى لا يمكن إضافتها إلى الحساب.",
+    "en": "Top up Mobile Legends Diamonds, Weekly Diamond Pass and Twilight Pass directly to your account using only your User ID and Zone ID, with no password needed. The top-up region must match the country your game account is registered in, as packs for another region cannot be credited.",
+    "fr": "Rechargez des diamants Mobile Legends, le Weekly Diamond Pass et le Twilight Pass directement sur votre compte avec uniquement votre User ID et Zone ID, sans mot de passe. La région de recharge doit correspondre au pays d'enregistrement de votre compte, car les packs d'une autre région ne peuvent pas être crédités."
+   },
+   "howTo": {
+    "ar": "1. افتح اللعبة واضغط على صورتك الشخصية لعرض User ID وZone ID، ويظهر Zone ID بين قوسين.\n2. اختر الباقة المناسبة وأدخل المعرّفين بدقة عند الطلب.\n3. أكمل الدفع وأرسل الطلب عبر واتساب.\n4. تصل الماسات إلى حسابك بعد تنفيذ الطلب. إذا لم يتحدث الرصيد، أعد تشغيل اللعبة.",
+    "en": "1. Open the game and tap your avatar to see your User ID and Zone ID (Zone ID is shown in brackets).\n2. Choose a pack and enter both IDs carefully when ordering.\n3. Complete payment and send your order via WhatsApp.\n4. Diamonds are credited after your order is processed. If the balance does not update, restart the game.",
+    "fr": "1. Ouvrez le jeu et touchez votre avatar pour voir votre User ID et Zone ID (le Zone ID est entre parenthèses).\n2. Choisissez un pack et saisissez les deux identifiants avec soin lors de la commande.\n3. Effectuez le paiement et envoyez votre commande via WhatsApp.\n4. Les diamants sont crédités après le traitement. Si le solde ne se met pas à jour, redémarrez le jeu."
+   }
   }
  ],
  "paymentMethods": [

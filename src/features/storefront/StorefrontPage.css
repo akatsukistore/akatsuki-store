@@ -3264,3 +3264,7 @@ html[lang="ar"] .sf-footer__title {
     overflow-x: visible;
   }
 }
+
+.sf-product-info{display:grid;gap:1rem;margin:0 0 1.25rem;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:1rem;background:rgba(255,255,255,.03)}
+.sf-product-info__title{font-size:1rem;margin:0 0 .5rem}
+.sf-product-info__body{margin:0;line-height:1.8;opacity:.88;white-space:pre-line}
