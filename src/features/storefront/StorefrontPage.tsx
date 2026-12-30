@@ -590,7 +590,9 @@ export function StorefrontPage({
       const offerIndex = product.offers.findIndex(
         (offer) => offer.id === order.offerId,
       );
-      if (offerIndex >= 0) {
+      if (!isProductAvailable(product)) {
+        onSelectGame(product.id);
+      } else if (offerIndex >= 0) {
         setOfferSelection({ productId: product.id, offerIndex });
         patchCheckoutDraft({ productId: product.id, offerIndex });
         onProceedToCheckout(product.id, offerIndex);
@@ -651,11 +653,16 @@ export function StorefrontPage({
 
   const handleProceedToCheckout = useCallback(
     (productId: string, offerIndex: number): void => {
+      const product = products.find((item) => item.id === productId);
+      if (product && !isProductAvailable(product)) {
+        onSelectGame(productId);
+        return;
+      }
       setOfferSelection({ productId, offerIndex });
       patchCheckoutDraft({ productId, offerIndex });
       onProceedToCheckout(productId, offerIndex);
     },
-    [onProceedToCheckout],
+    [onProceedToCheckout, onSelectGame, products],
   );
 
   if (isLoading && storeData === null) {

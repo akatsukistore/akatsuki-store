@@ -941,4 +941,70 @@ describe("StorefrontPage 3-view distilled flow", () => {
       await screen.findByRole("heading", { name: /Checkout|PUBG/i }),
     ).toBeInTheDocument();
   });
+
+  it("marks an unavailable product, keeps it out of offers/featured, and blocks ordering", async () => {
+    const user = userEvent.setup();
+    const data: StoreData = {
+      ...BASE_STORE_DATA,
+      products: BASE_STORE_DATA.products.map((product) =>
+        product.id === "free-fire"
+          ? { ...product, section: "games", featured: true, available: false }
+          : { ...product, section: "games", featured: true },
+      ),
+    };
+    renderStorefront({ data, initialLocale: "en" });
+    await screen.findByRole("heading", { level: 1, name: "Choose Your Game" });
+
+    // Visible with a clear unavailable badge on its card and icon tile.
+    expect(
+      screen.getAllByText("Currently unavailable").length,
+    ).toBeGreaterThanOrEqual(2);
+    const iconTile = screen.getByRole("button", {
+      name: "Quick view of Free Fire — Currently unavailable",
+    });
+
+    // Not sold in the highlighted-offers strip or the featured row.
+    const offersSection = screen
+      .getByRole("heading", { name: "Highlighted offers" })
+      .closest("section") as HTMLElement;
+    expect(within(offersSection).queryByText("Free Fire")).not.toBeInTheDocument();
+    expect(within(offersSection).getByText("PUBG Mobile")).toBeInTheDocument();
+    const featuredSection = screen
+      .getByRole("heading", { name: "Featured Products" })
+      .closest("section") as HTMLElement;
+    expect(
+      within(featuredSection).queryByRole("button", {
+        name: /Free Fire Garena/i,
+      }),
+    ).not.toBeInTheDocument();
+
+    // Quick view from the icon rail shows unavailability, order disabled.
+    await user.click(iconTile);
+    const dialog = await screen.findByRole("dialog", {
+      name: "Quick view of Free Fire",
+    });
+    expect(
+      within(dialog).getByText(
+        "This product is currently unavailable for ordering.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("button", { name: /Currently unavailable/ }),
+    ).toBeDisabled();
+    await user.click(
+      within(dialog).getByRole("button", { name: "Close quick view" }),
+    );
+
+    // Product page shows the note and cannot continue to checkout.
+    await user.click(
+      screen.getAllByRole("button", { name: /Free Fire Garena/i })[0] as HTMLElement,
+    );
+    expect(
+      await screen.findByText("This product is currently unavailable"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Currently unavailable/ }),
+    ).toBeDisabled();
+    expect(screen.queryByLabelText(/Player ID/i)).not.toBeInTheDocument();
+  });
 });

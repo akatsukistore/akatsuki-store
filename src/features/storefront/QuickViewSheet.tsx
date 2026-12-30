@@ -217,7 +217,11 @@ export function QuickViewSheet({
             }}
           >
             <ZapIcon size={16} />
-            <span>{t("quickView.orderNow")}</span>
+            <span>
+              {available
+                ? t("quickView.orderNow")
+                : t("catalog.unavailableBadge")}
+            </span>
           </button>
         </div>
         <button

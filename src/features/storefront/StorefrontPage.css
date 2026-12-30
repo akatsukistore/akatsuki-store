@@ -3059,6 +3059,15 @@ html[lang="ar"] .sf-footer__title {
   inline-size: 20px; block-size: 20px; display: grid; place-items: center;
 }
 .sf-icon-tile__name { font-size: .78rem; text-align: center; line-height: 1.25; }
+.sf-icon-tile--unavailable .sf-icon-tile__img,
+.sf-icon-tile--unavailable .sf-icon-tile__placeholder { filter: grayscale(0.85); opacity: 0.55; }
+.sf-icon-tile--unavailable .sf-icon-tile__name { color: var(--ink-on-dark-muted, #a7a7b3); }
+.sf-icon-tile__unavailable {
+  padding-block: 2px; padding-inline: 8px; border-radius: var(--radius-pill);
+  background-color: rgba(10, 10, 12, 0.88); color: #ffb3b8;
+  border: 1px solid rgba(232, 38, 47, 0.65);
+  font-size: 0.68rem; font-weight: 800; line-height: 1.3; text-align: center;
+}
 .sf-offers-hint { color: var(--ink-on-dark-muted, #a7a7b3); font-size: .88rem; margin: -4px 0 12px; }
 .sf-offer-card {
   flex: 0 0 auto; scroll-snap-align: start; inline-size: 248px;
@@ -3094,6 +3103,14 @@ html[lang="ar"] .sf-footer__title {
   -webkit-tap-highlight-color: transparent;
 }
 .sf-quickview-btn:active { transform: scale(.92); }
+/* Reserve a bottom row inside the card so the absolute quick-view and
+   favorite buttons never cover the price / offers-count line. */
+.sf-poster-card:has(> .sf-quickview-btn, > .sf-favorite-btn) .sf-poster-card__body {
+  padding-block-end: calc(var(--space-3) + 48px);
+}
+.sf-poster-card > .sf-favorite-btn {
+  inset-inline-end: auto; inset-inline-start: var(--space-2);
+}
 .sf-search-wrap { position: relative; order: 3; flex: 1 1 100%; min-inline-size: 0; }
 .sf-search-wrap .sf-search { inline-size: 100%; }
 .sf-search-suggestions {

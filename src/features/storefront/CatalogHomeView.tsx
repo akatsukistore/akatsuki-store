@@ -145,7 +145,7 @@ function ProductCard({
         <span className="sf-poster-card__badge">
           {t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType])}
         </span>
-        {product.featured ? (
+        {product.featured && available ? (
           <span className="sf-poster-card__featured-badge">
             <StarIcon size={12} />
             <span>{t("catalog.featuredBadge")}</span>
@@ -156,7 +156,7 @@ function ProductCard({
             {t("catalog.unavailableBadge")}
           </span>
         ) : null}
-        {discountPercent !== null ? (
+        {available && discountPercent !== null ? (
           <span className="sf-poster-card__discount-badge tabular-nums">
             {t("catalog.discountBadge", { percent: discountPercent })}
           </span>
@@ -369,7 +369,9 @@ export function CatalogHomeView({
   const safeBackdropUrl = backdropUrl ? sanitizeAssetUrl(backdropUrl) : "";
   const showExtras = activeCategory === "all" && !isSearching;
   const featuredProducts = showExtras
-    ? products.filter((product) => product.featured)
+    ? products.filter(
+        (product) => product.featured && isProductAvailable(product),
+      )
     : [];
   const rowSource = allProducts ?? products;
   const favoriteProducts = showExtras
@@ -453,12 +455,21 @@ export function CatalogHomeView({
           <div className="sf-icon-rail">
             {rowSource.map((product) => {
               const iconUrl = sanitizeAssetUrl(product.imageUrl);
+              const available = isProductAvailable(product);
               return (
                 <button
                   key={product.id}
                   type="button"
-                  className="sf-icon-tile"
-                  aria-label={t("quickView.open", { product: product.name })}
+                  className={
+                    available
+                      ? "sf-icon-tile"
+                      : "sf-icon-tile sf-icon-tile--unavailable"
+                  }
+                  aria-label={
+                    available
+                      ? t("quickView.open", { product: product.name })
+                      : `${t("quickView.open", { product: product.name })} — ${t("catalog.unavailableBadge")}`
+                  }
                   onClick={() => {
                     setQuickView({ product, offerIndex: 0 });
                   }}
@@ -469,11 +480,16 @@ export function CatalogHomeView({
                     ) : (
                       <span className="sf-icon-tile__placeholder" aria-hidden="true" />
                     )}
-                    {product.featured ? (
+                    {product.featured && available ? (
                       <span className="sf-icon-tile__star" aria-hidden="true"><StarIcon size={11} /></span>
                     ) : null}
                   </span>
                   <span className="sf-icon-tile__name ltr-value">{product.name}</span>
+                  {!available ? (
+                    <span className="sf-icon-tile__unavailable">
+                      {t("catalog.unavailableBadge")}
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
