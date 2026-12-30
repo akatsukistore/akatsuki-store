@@ -46,6 +46,11 @@ describe("storeDataSchema", () => {
       "super-live",
       "blood-strike-max",
       "mobile-legends",
+      "genshin-impact",
+      "honkai-star-rail",
+      "steam-wallet",
+      "google-play-gift-card",
+      "roblox-gift-card",
     ]);
     expect(
       result.data.products.map((product) => [
@@ -79,6 +84,11 @@ describe("storeDataSchema", () => {
       ["super-live", "live", true],
       ["blood-strike-max", "games", true],
       ["mobile-legends", "games", true],
+      ["genshin-impact", "games", true],
+      ["honkai-star-rail", "games", true],
+      ["steam-wallet", "cards", true],
+      ["google-play-gift-card", "cards", true],
+      ["roblox-gift-card", "cards", true],
     ]);
     // Free Fire top-ups are currently unavailable (owner, 2026-12-27):
     // it stays listed with its prices, flagged available: false. Flip that
@@ -111,6 +121,11 @@ describe("storeDataSchema", () => {
       ["super-live", true],
       ["blood-strike-max", true],
       ["mobile-legends", true],
+      ["genshin-impact", true],
+      ["honkai-star-rail", true],
+      ["steam-wallet", true],
+      ["google-play-gift-card", true],
+      ["roblox-gift-card", true],
     ]);
     expect(result.data.paymentMethods.map((method) => method.id)).toEqual([
       "baridimob",
