@@ -54,7 +54,7 @@ export const en = {
   "faq.q4": "Do you need my account password?",
   "faq.a4": "No, never. We only need your player ID or username to deliver the top-up. Never share your password with anyone.",
   "faq.q5": "What if I entered the wrong ID?",
-  "faq.a5": "La recharge est envoyée à l'ID ou au nom d'utilisateur écrit dans votre commande. Si vous saisissez un ID incorrect, vous ne serez ni compensé ni remboursé, car l'erreur vient du fait que vous n'avez pas vérifié vos informations avant de les envoyer. Vérifiez chaque chiffre et chaque lettre avant de commander.",
+  "faq.a5": "The top-up is sent to the ID or username written in your order. If you enter a wrong ID or username, you will not be compensated or refunded, because the mistake came from not verifying your information before sending it. Please double-check every digit and letter before ordering.",
   "support.whatsappFloat": "Chat with us on WhatsApp",
   "support.greeting": "Hello akatsuki-Store, I have a question about a top-up.",
   "catalog.favoritesTitle": "My Favorites",

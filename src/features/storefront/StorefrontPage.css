@@ -3273,3 +3273,57 @@ html[lang="ar"] .sf-footer__title {
 .sf-id-notice__body{margin:0;line-height:1.8;opacity:.88}
 .sf-id-notice__warning{padding:.85rem 1rem;border:1px solid rgba(229,9,20,.45);border-radius:.75rem;background:rgba(229,9,20,.08)}
 .sf-field .sf-id-notice{margin:.75rem 0 0}
+
+/* --- Neon brand name + touch press effects (2027-01-01) --- */
+@property --sf-neon-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.sf-brand__name {
+  position: relative; overflow: visible; text-overflow: clip;
+  padding-block: 6px; padding-inline: 12px; border-radius: 999px;
+  text-shadow: 0 0 10px rgba(255,42,51,.55), 0 0 22px rgba(200,25,34,.35);
+  animation: sf-brand-glow 2.6s ease-in-out infinite;
+}
+.sf-brand__name::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--sf-neon-angle),
+    rgba(255,42,51,.14) 0deg, rgba(255,42,51,.14) 235deg,
+    #ff2a33 295deg, #ffd7da 322deg, #ff2a33 340deg, rgba(255,42,51,.14) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  filter: drop-shadow(0 0 6px rgba(255,42,51,.85));
+  animation: sf-neon-trace 2.6s linear infinite; pointer-events: none;
+}
+@keyframes sf-neon-trace { to { --sf-neon-angle: 360deg; } }
+@keyframes sf-brand-glow {
+  0%,100% { text-shadow: 0 0 8px rgba(255,42,51,.45), 0 0 18px rgba(200,25,34,.3); }
+  50% { text-shadow: 0 0 14px rgba(255,42,51,.8), 0 0 30px rgba(200,25,34,.5); }
+}
+.sf-poster-card, .sf-pack-card, .sf-game-tile, .sf-offer-card, .sf-icon-tile {
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sf-poster-card::after, .sf-pack-card::after, .sf-offer-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--sf-neon-angle), transparent 0deg, transparent 250deg,
+    rgba(255,42,51,.95) 315deg, #ffd7da 335deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 180ms ease; pointer-events: none; z-index: 4;
+}
+.sf-poster-card:hover::after, .sf-pack-card:hover::after, .sf-offer-card:hover::after,
+.sf-poster-card:active::after, .sf-pack-card:active::after, .sf-offer-card:active::after,
+.sf-pack-card--selected::after {
+  opacity: 1; animation: sf-neon-trace 1.15s linear infinite;
+}
+.sf-poster-card:active, .sf-offer-card:active { transform: scale(.965); box-shadow: 0 0 0 1px rgba(255,42,51,.8), 0 10px 30px rgba(200,25,34,.45); }
+.sf-pack-card:active { transform: scale(.96); box-shadow: 0 0 0 1px rgba(255,42,51,.85), 0 10px 30px rgba(200,25,34,.5); }
+.sf-pack-card:hover { box-shadow: 0 12px 30px rgba(200,25,34,.32); }
+.sf-game-tile:active { transform: scale(.94); border-color: var(--accent-bright); box-shadow: 0 0 18px rgba(255,42,51,.55); }
+.sf-icon-tile__img, .sf-icon-tile__placeholder { transition: transform 160ms var(--ease-out-expo), border-color 160ms, box-shadow 160ms; }
+.sf-icon-tile:hover .sf-icon-tile__img { box-shadow: 0 0 0 1.5px rgba(255,42,51,.85), 0 10px 24px rgba(200,25,34,.45); }
+.sf-icon-tile:active .sf-icon-tile__img { transform: scale(.86); box-shadow: 0 0 0 2px #ff2a33, 0 0 22px rgba(255,42,51,.8); }
+.sf-icon-tile:active .sf-icon-tile__name { color: #ffb3b8; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-brand__name, .sf-brand__name::before,
+  .sf-poster-card::after, .sf-pack-card::after, .sf-offer-card::after { animation: none; }
+  .sf-poster-card:active, .sf-pack-card:active, .sf-offer-card:active,
+  .sf-game-tile:active, .sf-icon-tile:active .sf-icon-tile__img { transform: none; }
+}

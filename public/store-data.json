@@ -920,6 +920,3810 @@
      "price": "5,460 DA"
     }
    ]
+  },
+  {
+   "id": "mobile-legends",
+   "name": "Mobile Legends",
+   "publisher": "Moonton",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Mobile Legends عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Mobile Legends top-up by player ID, no account password needed.",
+    "fr": "Recharge Mobile Legends par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Mobile Legends وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. أدخل رقم الخادم (السيرفر/المنطقة) كما يظهر داخل اللعبة بجانب معرف اللاعب.",
+    "en": "Open Mobile Legends, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Mobile Legends, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/r54MhnxVyVOhlNQm5QDkwJqwTbiBDojbQ0ZhC1iGGkZo1Z0upUQuzF8rqVbw-Q91PL2ADXz0SzkK1mrO4xwqug=s512",
+   "offers": [
+    {
+     "id": "mobile-legends-1",
+     "label": "165",
+     "price": "1,007 DA"
+    },
+    {
+     "id": "mobile-legends-2",
+     "label": "172",
+     "price": "1,037 DA"
+    },
+    {
+     "id": "mobile-legends-3",
+     "label": "257",
+     "price": "1,377 DA"
+    },
+    {
+     "id": "mobile-legends-4",
+     "label": "275",
+     "price": "1,435 DA"
+    },
+    {
+     "id": "mobile-legends-5",
+     "label": "Monthly Elite Pack",
+     "price": "1,481 DA"
+    },
+    {
+     "id": "mobile-legends-6",
+     "label": "343",
+     "price": "1,748 DA"
+    },
+    {
+     "id": "mobile-legends-7",
+     "label": "344",
+     "price": "1,775 DA"
+    },
+    {
+     "id": "mobile-legends-8",
+     "label": "429",
+     "price": "2,115 DA"
+    },
+    {
+     "id": "mobile-legends-9",
+     "label": "430",
+     "price": "2,145 DA"
+    },
+    {
+     "id": "mobile-legends-10",
+     "label": "514",
+     "price": "2,454 DA"
+    },
+    {
+     "id": "mobile-legends-11",
+     "label": "516",
+     "price": "2,509 DA"
+    },
+    {
+     "id": "mobile-legends-12",
+     "label": "565",
+     "price": "2,635 DA"
+    },
+    {
+     "id": "mobile-legends-13",
+     "label": "Twilight",
+     "price": "2,730 DA"
+    },
+    {
+     "id": "mobile-legends-14",
+     "label": "600",
+     "price": "2,824 DA"
+    },
+    {
+     "id": "mobile-legends-15",
+     "label": "602",
+     "price": "2,880 DA"
+    },
+    {
+     "id": "mobile-legends-16",
+     "label": "706",
+     "price": "3,204 DA"
+    },
+    {
+     "id": "mobile-legends-17",
+     "label": "792",
+     "price": "3,574 DA"
+    },
+    {
+     "id": "mobile-legends-18",
+     "label": "878",
+     "price": "3,941 DA"
+    },
+    {
+     "id": "mobile-legends-19",
+     "label": "963",
+     "price": "4,281 DA"
+    },
+    {
+     "id": "mobile-legends-20",
+     "label": "964",
+     "price": "4,312 DA"
+    },
+    {
+     "id": "mobile-legends-21",
+     "label": "1050",
+     "price": "4,679 DA"
+    },
+    {
+     "id": "mobile-legends-22",
+     "label": "1060",
+     "price": "4,709 DA"
+    },
+    {
+     "id": "mobile-legends-23",
+     "label": "1136",
+     "price": "5,049 DA"
+    },
+    {
+     "id": "mobile-legends-24",
+     "label": "1222",
+     "price": "5,416 DA"
+    },
+    {
+     "id": "mobile-legends-25",
+     "label": "1308",
+     "price": "5,787 DA"
+    },
+    {
+     "id": "mobile-legends-26",
+     "label": "1412",
+     "price": "6,108 DA"
+    },
+    {
+     "id": "mobile-legends-27",
+     "label": "1498",
+     "price": "6,481 DA"
+    },
+    {
+     "id": "mobile-legends-28",
+     "label": "1584",
+     "price": "6,845 DA"
+    },
+    {
+     "id": "mobile-legends-29",
+     "label": "1670",
+     "price": "7,219 DA"
+    },
+    {
+     "id": "mobile-legends-30",
+     "label": "1756",
+     "price": "7,583 DA"
+    },
+    {
+     "id": "mobile-legends-31",
+     "label": "1842",
+     "price": "7,956 DA"
+    },
+    {
+     "id": "mobile-legends-32",
+     "label": "1928",
+     "price": "8,320 DA"
+    },
+    {
+     "id": "mobile-legends-33",
+     "label": "2195",
+     "price": "9,085 DA"
+    },
+    {
+     "id": "mobile-legends-34",
+     "label": "2281",
+     "price": "9,455 DA"
+    },
+    {
+     "id": "mobile-legends-35",
+     "label": "2367",
+     "price": "9,820 DA"
+    },
+    {
+     "id": "mobile-legends-36",
+     "label": "2453",
+     "price": "10,193 DA"
+    },
+    {
+     "id": "mobile-legends-37",
+     "label": "2539",
+     "price": "10,557 DA"
+    },
+    {
+     "id": "mobile-legends-38",
+     "label": "2625",
+     "price": "10,928 DA"
+    },
+    {
+     "id": "mobile-legends-39",
+     "label": "2711",
+     "price": "11,295 DA"
+    },
+    {
+     "id": "mobile-legends-40",
+     "label": "2797",
+     "price": "11,665 DA"
+    },
+    {
+     "id": "mobile-legends-41",
+     "label": "2901",
+     "price": "11,989 DA"
+    },
+    {
+     "id": "mobile-legends-42",
+     "label": "2987",
+     "price": "12,359 DA"
+    },
+    {
+     "id": "mobile-legends-43",
+     "label": "3073",
+     "price": "12,727 DA"
+    },
+    {
+     "id": "mobile-legends-44",
+     "label": "3159",
+     "price": "13,097 DA"
+    },
+    {
+     "id": "mobile-legends-45",
+     "label": "3245",
+     "price": "13,461 DA"
+    },
+    {
+     "id": "mobile-legends-46",
+     "label": "3331",
+     "price": "13,834 DA"
+    },
+    {
+     "id": "mobile-legends-47",
+     "label": "3417",
+     "price": "14,198 DA"
+    },
+    {
+     "id": "mobile-legends-48",
+     "label": "3503",
+     "price": "14,569 DA"
+    },
+    {
+     "id": "mobile-legends-49",
+     "label": "3688",
+     "price": "14,951 DA"
+    },
+    {
+     "id": "mobile-legends-50",
+     "label": "3774",
+     "price": "15,325 DA"
+    },
+    {
+     "id": "mobile-legends-51",
+     "label": "3860",
+     "price": "15,689 DA"
+    },
+    {
+     "id": "mobile-legends-52",
+     "label": "3946",
+     "price": "16,059 DA"
+    },
+    {
+     "id": "mobile-legends-53",
+     "label": "4032",
+     "price": "16,426 DA"
+    },
+    {
+     "id": "mobile-legends-54",
+     "label": "4118",
+     "price": "16,796 DA"
+    },
+    {
+     "id": "mobile-legends-55",
+     "label": "4204",
+     "price": "17,164 DA"
+    },
+    {
+     "id": "mobile-legends-56",
+     "label": "4290",
+     "price": "17,534 DA"
+    },
+    {
+     "id": "mobile-legends-57",
+     "label": "4394",
+     "price": "17,858 DA"
+    },
+    {
+     "id": "mobile-legends-58",
+     "label": "4480",
+     "price": "18,229 DA"
+    },
+    {
+     "id": "mobile-legends-59",
+     "label": "4566",
+     "price": "18,593 DA"
+    },
+    {
+     "id": "mobile-legends-60",
+     "label": "4652",
+     "price": "18,966 DA"
+    },
+    {
+     "id": "mobile-legends-61",
+     "label": "4738",
+     "price": "19,330 DA"
+    },
+    {
+     "id": "mobile-legends-62",
+     "label": "4824",
+     "price": "19,700 DA"
+    },
+    {
+     "id": "mobile-legends-63",
+     "label": "4910",
+     "price": "20,068 DA"
+    },
+    {
+     "id": "mobile-legends-64",
+     "label": "4996",
+     "price": "20,438 DA"
+    },
+    {
+     "id": "mobile-legends-65",
+     "label": "5100",
+     "price": "20,762 DA"
+    },
+    {
+     "id": "mobile-legends-66",
+     "label": "5186",
+     "price": "21,133 DA"
+    },
+    {
+     "id": "mobile-legends-67",
+     "label": "5272",
+     "price": "21,500 DA"
+    },
+    {
+     "id": "mobile-legends-68",
+     "label": "5358",
+     "price": "21,870 DA"
+    },
+    {
+     "id": "mobile-legends-69",
+     "label": "5444",
+     "price": "22,234 DA"
+    },
+    {
+     "id": "mobile-legends-70",
+     "label": "5532",
+     "price": "22,402 DA"
+    },
+    {
+     "id": "mobile-legends-71",
+     "label": "5618",
+     "price": "22,776 DA"
+    },
+    {
+     "id": "mobile-legends-72",
+     "label": "5704",
+     "price": "23,140 DA"
+    },
+    {
+     "id": "mobile-legends-73",
+     "label": "5790",
+     "price": "23,510 DA"
+    },
+    {
+     "id": "mobile-legends-74",
+     "label": "5876",
+     "price": "23,874 DA"
+    },
+    {
+     "id": "mobile-legends-75",
+     "label": "5962",
+     "price": "24,248 DA"
+    },
+    {
+     "id": "mobile-legends-76",
+     "label": "6048",
+     "price": "24,612 DA"
+    },
+    {
+     "id": "mobile-legends-77",
+     "label": "6134",
+     "price": "24,985 DA"
+    },
+    {
+     "id": "mobile-legends-78",
+     "label": "6238",
+     "price": "25,310 DA"
+    },
+    {
+     "id": "mobile-legends-79",
+     "label": "6754",
+     "price": "27,519 DA"
+    },
+    {
+     "id": "mobile-legends-80",
+     "label": "6944",
+     "price": "28,213 DA"
+    },
+    {
+     "id": "mobile-legends-81",
+     "label": "7727",
+     "price": "31,188 DA"
+    },
+    {
+     "id": "mobile-legends-82",
+     "label": "8433",
+     "price": "34,092 DA"
+    },
+    {
+     "id": "mobile-legends-83",
+     "label": "9288",
+     "price": "37,029 DA"
+    },
+    {
+     "id": "mobile-legends-84",
+     "label": "9994",
+     "price": "39,933 DA"
+    },
+    {
+     "id": "mobile-legends-85",
+     "label": "10080",
+     "price": "40,304 DA"
+    },
+    {
+     "id": "mobile-legends-86",
+     "label": "10700",
+     "price": "42,837 DA"
+    },
+    {
+     "id": "mobile-legends-87",
+     "label": "11483",
+     "price": "45,812 DA"
+    },
+    {
+     "id": "mobile-legends-88",
+     "label": "12189",
+     "price": "48,718 DA"
+    },
+    {
+     "id": "mobile-legends-89",
+     "label": "12976",
+     "price": "51,680 DA"
+    },
+    {
+     "id": "mobile-legends-90",
+     "label": "13682",
+     "price": "54,584 DA"
+    },
+    {
+     "id": "mobile-legends-91",
+     "label": "14820",
+     "price": "59,132 DA"
+    },
+    {
+     "id": "mobile-legends-92",
+     "label": "15526",
+     "price": "62,038 DA"
+    },
+    {
+     "id": "mobile-legends-93",
+     "label": "18576",
+     "price": "73,758 DA"
+    },
+    {
+     "id": "mobile-legends-94",
+     "label": "19282",
+     "price": "76,662 DA"
+    },
+    {
+     "id": "mobile-legends-95",
+     "label": "19626",
+     "price": "78,134 DA"
+    },
+    {
+     "id": "mobile-legends-96",
+     "label": "20771",
+     "price": "82,540 DA"
+    },
+    {
+     "id": "mobile-legends-97",
+     "label": "27864",
+     "price": "110,485 DA"
+    },
+    {
+     "id": "mobile-legends-98",
+     "label": "37152",
+     "price": "147,214 DA"
+    },
+    {
+     "id": "mobile-legends-99",
+     "label": "46440",
+     "price": "183,943 DA"
+    }
+   ]
+  },
+  {
+   "id": "genshin-impact",
+   "name": "Genshin Impact",
+   "publisher": "HoYoverse",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Genshin Impact عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Genshin Impact top-up by player ID, no account password needed.",
+    "fr": "Recharge Genshin Impact par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Genshin Impact وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: America، Asia، Europe، TW_HK_MO.",
+    "en": "Open Genshin Impact, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Genshin Impact, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s512",
+   "offers": [
+    {
+     "id": "genshin-impact-1",
+     "label": "Blessing",
+     "price": "1,917 DA"
+    },
+    {
+     "id": "genshin-impact-2",
+     "label": "330",
+     "price": "1,917 DA"
+    },
+    {
+     "id": "genshin-impact-3",
+     "label": "1090",
+     "price": "5,145 DA"
+    },
+    {
+     "id": "genshin-impact-4",
+     "label": "2240",
+     "price": "9,987 DA"
+    },
+    {
+     "id": "genshin-impact-5",
+     "label": "3880",
+     "price": "16,446 DA"
+    },
+    {
+     "id": "genshin-impact-6",
+     "label": "8080",
+     "price": "32,589 DA"
+    }
+   ]
+  },
+  {
+   "id": "honkai-star-rail",
+   "name": "Honkai: Star Rail",
+   "publisher": "HoYoverse",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Honkai: Star Rail عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Honkai: Star Rail top-up by player ID, no account password needed.",
+    "fr": "Recharge Honkai: Star Rail par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Honkai: Star Rail وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: America، Asia، Europe، TW_HK_MO.",
+    "en": "Open Honkai: Star Rail, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Honkai: Star Rail, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/aWrGocSA7hEuk1qAPe7L4T57LvLKrwwH26cK2_LOqxRQMQX7j3uHYojC-EKWgYEV2PdrmE0ahqvvhLhXrAGk6Q=s512",
+   "offers": [
+    {
+     "id": "honkai-star-rail-1",
+     "label": "330",
+     "price": "1,917 DA"
+    },
+    {
+     "id": "honkai-star-rail-2",
+     "label": "Express",
+     "price": "1,917 DA"
+    },
+    {
+     "id": "honkai-star-rail-3",
+     "label": "1090",
+     "price": "5,145 DA"
+    },
+    {
+     "id": "honkai-star-rail-4",
+     "label": "2240",
+     "price": "9,987 DA"
+    },
+    {
+     "id": "honkai-star-rail-5",
+     "label": "3880",
+     "price": "16,446 DA"
+    },
+    {
+     "id": "honkai-star-rail-6",
+     "label": "8080",
+     "price": "32,589 DA"
+    }
+   ]
+  },
+  {
+   "id": "zenless-zone-zero",
+   "name": "Zenless Zone Zero",
+   "publisher": "HoYoverse",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Zenless Zone Zero عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Zenless Zone Zero top-up by player ID, no account password needed.",
+    "fr": "Recharge Zenless Zone Zero par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Zenless Zone Zero وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: America، Asia، Europe، TW_HK_MO.",
+    "en": "Open Zenless Zone Zero, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Zenless Zone Zero, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/N8j-t_IXvDvqFzN3U_19OJPIyAHHgljwVa7TMyCYpdRXRykalU3HKq9u9oPnzDXEkUOX1yyuX16yuWNDrUC_Uw=s512",
+   "offers": [
+    {
+     "id": "zenless-zone-zero-1",
+     "label": "330",
+     "price": "1,917 DA"
+    },
+    {
+     "id": "zenless-zone-zero-2",
+     "label": "Inter-Knot",
+     "price": "1,917 DA"
+    },
+    {
+     "id": "zenless-zone-zero-3",
+     "label": "1090",
+     "price": "5,145 DA"
+    },
+    {
+     "id": "zenless-zone-zero-4",
+     "label": "2240",
+     "price": "9,987 DA"
+    },
+    {
+     "id": "zenless-zone-zero-5",
+     "label": "3880",
+     "price": "16,446 DA"
+    },
+    {
+     "id": "zenless-zone-zero-6",
+     "label": "8080",
+     "price": "32,589 DA"
+    }
+   ]
+  },
+  {
+   "id": "wuthering-waves",
+   "name": "Wuthering Waves",
+   "publisher": "Kuro Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Wuthering Waves عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Wuthering Waves top-up by player ID, no account password needed.",
+    "fr": "Recharge Wuthering Waves par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Wuthering Waves وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: os_asia، os_cht، os_euro، os_sea، os_usa.",
+    "en": "Open Wuthering Waves, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Wuthering Waves, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/S4HjezIFmL17FpPu7Z8VzxZvFMABYUjfLkcrDSEKxpjCYIL3tWLQK76_16SDOTiZlVHm_KeoMawvC7BPcyW_=s512",
+   "offers": [
+    {
+     "id": "wuthering-waves-1",
+     "label": "330",
+     "price": "1,503 DA"
+    },
+    {
+     "id": "wuthering-waves-2",
+     "label": "Lunite Subscription",
+     "price": "1,503 DA"
+    },
+    {
+     "id": "wuthering-waves-3",
+     "label": "1090",
+     "price": "3,935 DA"
+    },
+    {
+     "id": "wuthering-waves-4",
+     "label": "2240",
+     "price": "7,568 DA"
+    },
+    {
+     "id": "wuthering-waves-5",
+     "label": "3880",
+     "price": "12,347 DA"
+    },
+    {
+     "id": "wuthering-waves-6",
+     "label": "8080",
+     "price": "24,000 DA"
+    }
+   ]
+  },
+  {
+   "id": "honor-of-kings",
+   "name": "Honor of Kings",
+   "publisher": "Level Infinite",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Honor of Kings عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Honor of Kings top-up by player ID, no account password needed.",
+    "fr": "Recharge Honor of Kings par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Honor of Kings وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Honor of Kings, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Honor of Kings, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/hok.png",
+   "offers": [
+    {
+     "id": "honor-of-kings-1",
+     "label": "240",
+     "price": "1,068 DA"
+    },
+    {
+     "id": "honor-of-kings-2",
+     "label": "Weekly Card Plus",
+     "price": "1,108 DA"
+    },
+    {
+     "id": "honor-of-kings-3",
+     "label": "400",
+     "price": "1,582 DA"
+    },
+    {
+     "id": "honor-of-kings-4",
+     "label": "560",
+     "price": "2,093 DA"
+    },
+    {
+     "id": "honor-of-kings-5",
+     "label": "830",
+     "price": "2,861 DA"
+    },
+    {
+     "id": "honor-of-kings-6",
+     "label": "1245",
+     "price": "4,146 DA"
+    },
+    {
+     "id": "honor-of-kings-7",
+     "label": "2508",
+     "price": "7,993 DA"
+    },
+    {
+     "id": "honor-of-kings-8",
+     "label": "4180",
+     "price": "13,124 DA"
+    },
+    {
+     "id": "honor-of-kings-9",
+     "label": "8360",
+     "price": "25,949 DA"
+    }
+   ]
+  },
+  {
+   "id": "call-of-duty-mobile",
+   "name": "Call of Duty: Mobile",
+   "publisher": "Garena",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Call of Duty: Mobile عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Call of Duty: Mobile top-up by player ID, no account password needed.",
+    "fr": "Recharge Call of Duty: Mobile par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Call of Duty: Mobile وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Call of Duty: Mobile, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Call of Duty: Mobile, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/cKXlbU72_2wSXdjcD_zPWED3EVaaOQVqqHgiA9JoRQMprYen49arNUMTngcRc9UWLnv-ANT9gyQBDQpvAn61lg=s512",
+   "offers": [
+    {
+     "id": "call-of-duty-mobile-1",
+     "label": "321",
+     "price": "1,004 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-2",
+     "label": "645",
+     "price": "1,708 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-3",
+     "label": "800",
+     "price": "1,989 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-4",
+     "label": "1373",
+     "price": "3,112 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-5",
+     "label": "2060",
+     "price": "4,520 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-6",
+     "label": "2750",
+     "price": "5,646 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-7",
+     "label": "3564",
+     "price": "7,335 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-8",
+     "label": "5619",
+     "price": "10,569 DA"
+    },
+    {
+     "id": "call-of-duty-mobile-9",
+     "label": "7656",
+     "price": "14,367 DA"
+    }
+   ]
+  },
+  {
+   "id": "arena-breakout",
+   "name": "Arena Breakout",
+   "publisher": "Level Infinite",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Arena Breakout عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Arena Breakout top-up by player ID, no account password needed.",
+    "fr": "Recharge Arena Breakout par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Arena Breakout وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Arena Breakout, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Arena Breakout, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s512",
+   "offers": [
+    {
+     "id": "arena-breakout-1",
+     "label": "Bulletproof Case (30d)",
+     "price": "949 DA"
+    },
+    {
+     "id": "arena-breakout-2",
+     "label": "Monthly Premium Battle Pass Activation Pass",
+     "price": "1,307 DA"
+    },
+    {
+     "id": "arena-breakout-3",
+     "label": "335",
+     "price": "1,493 DA"
+    },
+    {
+     "id": "arena-breakout-4",
+     "label": "Composition Case (30d)",
+     "price": "2,255 DA"
+    },
+    {
+     "id": "arena-breakout-5",
+     "label": "675",
+     "price": "2,687 DA"
+    },
+    {
+     "id": "arena-breakout-6",
+     "label": "Quarterly Premium Battle Pass Bundle Activation Pass Bundle",
+     "price": "3,329 DA"
+    },
+    {
+     "id": "arena-breakout-7",
+     "label": "1690",
+     "price": "6,267 DA"
+    },
+    {
+     "id": "arena-breakout-8",
+     "label": "Winter Festival Special Forces Gloves",
+     "price": "11,178 DA"
+    },
+    {
+     "id": "arena-breakout-9",
+     "label": "Talon Strike Tactical Gloves",
+     "price": "11,178 DA"
+    },
+    {
+     "id": "arena-breakout-10",
+     "label": "Barebones",
+     "price": "11,178 DA"
+    },
+    {
+     "id": "arena-breakout-11",
+     "label": "3400",
+     "price": "12,252 DA"
+    },
+    {
+     "id": "arena-breakout-12",
+     "label": "MAXACE Finality",
+     "price": "18,183 DA"
+    },
+    {
+     "id": "arena-breakout-13",
+     "label": "MAXACE Molten Fire",
+     "price": "18,183 DA"
+    },
+    {
+     "id": "arena-breakout-14",
+     "label": "MAXACE Carbon Scales",
+     "price": "18,183 DA"
+    },
+    {
+     "id": "arena-breakout-15",
+     "label": "MAXACE Original",
+     "price": "18,183 DA"
+    },
+    {
+     "id": "arena-breakout-16",
+     "label": "MAXACE Venom",
+     "price": "18,183 DA"
+    },
+    {
+     "id": "arena-breakout-17",
+     "label": "MAXACE Ash",
+     "price": "18,183 DA"
+    },
+    {
+     "id": "arena-breakout-18",
+     "label": "6820",
+     "price": "24,165 DA"
+    },
+    {
+     "id": "arena-breakout-19",
+     "label": "TAGTICAL Bundle VI",
+     "price": "36,065 DA"
+    },
+    {
+     "id": "arena-breakout-20",
+     "label": "TAGTICAL Bundle I",
+     "price": "36,065 DA"
+    },
+    {
+     "id": "arena-breakout-21",
+     "label": "TAGTICAL Bundle III",
+     "price": "36,065 DA"
+    },
+    {
+     "id": "arena-breakout-22",
+     "label": "TAGTICAL Bundle IV",
+     "price": "36,065 DA"
+    },
+    {
+     "id": "arena-breakout-23",
+     "label": "TAGTICAL Bundle V",
+     "price": "36,065 DA"
+    },
+    {
+     "id": "arena-breakout-24",
+     "label": "TAGTICAL Bundle II",
+     "price": "36,065 DA"
+    },
+    {
+     "id": "arena-breakout-25",
+     "label": "13640",
+     "price": "48,027 DA"
+    },
+    {
+     "id": "arena-breakout-26",
+     "label": "TAGTICAL Complete Bundle",
+     "price": "61,613 DA"
+    },
+    {
+     "id": "arena-breakout-27",
+     "label": "20460",
+     "price": "71,892 DA"
+    }
+   ]
+  },
+  {
+   "id": "delta-force",
+   "name": "Delta Force",
+   "publisher": "Level Infinite",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Delta Force عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Delta Force top-up by player ID, no account password needed.",
+    "fr": "Recharge Delta Force par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Delta Force وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Delta Force, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Delta Force, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/F-kd3uWFO1kcUMCZVxkAf_ITAaGTL0UMggkyAgPSI7s468ZTDGCb50DqBnIywKRdRy8g60bUurFHho_fzjq-=s512",
+   "offers": [
+    {
+     "id": "delta-force-1",
+     "label": "320",
+     "price": "1,481 DA"
+    },
+    {
+     "id": "delta-force-2",
+     "label": "Season Pass Warfare Special",
+     "price": "1,576 DA"
+    },
+    {
+     "id": "delta-force-3",
+     "label": "Season Pass Operations Special",
+     "price": "1,576 DA"
+    },
+    {
+     "id": "delta-force-4",
+     "label": "460",
+     "price": "2,011 DA"
+    },
+    {
+     "id": "delta-force-5",
+     "label": "Season Pass Delta Force Deluxe",
+     "price": "2,069 DA"
+    },
+    {
+     "id": "delta-force-6",
+     "label": "Monthly card",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "delta-force-7",
+     "label": "750",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "delta-force-8",
+     "label": "Pass Upgrade Level 10",
+     "price": "3,442 DA"
+    },
+    {
+     "id": "delta-force-9",
+     "label": "1480",
+     "price": "5,015 DA"
+    },
+    {
+     "id": "delta-force-10",
+     "label": "1980",
+     "price": "6,196 DA"
+    },
+    {
+     "id": "delta-force-11",
+     "label": "Pass Upgrade Level 20",
+     "price": "6,588 DA"
+    },
+    {
+     "id": "delta-force-12",
+     "label": "Pass Upgrade Level 30",
+     "price": "9,712 DA"
+    },
+    {
+     "id": "delta-force-13",
+     "label": "3950",
+     "price": "12,093 DA"
+    },
+    {
+     "id": "delta-force-14",
+     "label": "Pass Upgrade Level 40",
+     "price": "12,779 DA"
+    },
+    {
+     "id": "delta-force-15",
+     "label": "Pass Upgrade Level 60",
+     "price": "18,911 DA"
+    },
+    {
+     "id": "delta-force-16",
+     "label": "8100",
+     "price": "23,883 DA"
+    },
+    {
+     "id": "delta-force-17",
+     "label": "Pass Upgrade Level 80",
+     "price": "24,936 DA"
+    },
+    {
+     "id": "delta-force-18",
+     "label": "16200",
+     "price": "47,467 DA"
+    },
+    {
+     "id": "delta-force-19",
+     "label": "24300",
+     "price": "71,050 DA"
+    }
+   ]
+  },
+  {
+   "id": "roblox",
+   "name": "Roblox",
+   "publisher": "Roblox Corporation",
+   "fulfillmentType": "user",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Roblox عن طريق اسم المستخدم، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Roblox top-up by username, no account password needed.",
+    "fr": "Recharge Roblox par nom d'utilisateur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Roblox وانسخ اسم المستخدم من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Roblox, copy your username from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Roblox, copiez votre nom d'utilisateur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/roblox_username.png",
+   "offers": [
+    {
+     "id": "roblox-1",
+     "label": "300 Robux",
+     "price": "992 DA"
+    },
+    {
+     "id": "roblox-2",
+     "label": "400 Robux",
+     "price": "1,224 DA"
+    },
+    {
+     "id": "roblox-3",
+     "label": "500 Robux",
+     "price": "1,454 DA"
+    },
+    {
+     "id": "roblox-4",
+     "label": "600 Robux",
+     "price": "1,686 DA"
+    },
+    {
+     "id": "roblox-5",
+     "label": "700 Robux",
+     "price": "1,916 DA"
+    },
+    {
+     "id": "roblox-6",
+     "label": "800 Robux",
+     "price": "2,148 DA"
+    },
+    {
+     "id": "roblox-7",
+     "label": "900 Robux",
+     "price": "2,378 DA"
+    },
+    {
+     "id": "roblox-8",
+     "label": "1000 Robux",
+     "price": "2,610 DA"
+    },
+    {
+     "id": "roblox-9",
+     "label": "1500 Robux",
+     "price": "3,764 DA"
+    },
+    {
+     "id": "roblox-10",
+     "label": "2000 Robux",
+     "price": "4,921 DA"
+    },
+    {
+     "id": "roblox-11",
+     "label": "2500 Robux",
+     "price": "6,077 DA"
+    },
+    {
+     "id": "roblox-12",
+     "label": "3000 Robux",
+     "price": "7,231 DA"
+    },
+    {
+     "id": "roblox-13",
+     "label": "3500 Robux",
+     "price": "8,384 DA"
+    },
+    {
+     "id": "roblox-14",
+     "label": "4000 Robux",
+     "price": "9,541 DA"
+    },
+    {
+     "id": "roblox-15",
+     "label": "4500 Robux",
+     "price": "10,695 DA"
+    }
+   ]
+  },
+  {
+   "id": "valorant",
+   "name": "Valorant",
+   "publisher": "Riot Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Valorant عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Valorant top-up by player ID, no account password needed.",
+    "fr": "Recharge Valorant par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Valorant وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Valorant, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Valorant, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/valorant_sg.png",
+   "offers": [
+    {
+     "id": "valorant-1",
+     "label": "475",
+     "price": "1,845 DA"
+    },
+    {
+     "id": "valorant-2",
+     "label": "1000",
+     "price": "3,394 DA"
+    },
+    {
+     "id": "valorant-3",
+     "label": "2050",
+     "price": "6,270 DA"
+    },
+    {
+     "id": "valorant-4",
+     "label": "3650",
+     "price": "10,695 DA"
+    },
+    {
+     "id": "valorant-5",
+     "label": "5350",
+     "price": "15,123 DA"
+    },
+    {
+     "id": "valorant-6",
+     "label": "11000",
+     "price": "30,169 DA"
+    }
+   ]
+  },
+  {
+   "id": "wild-rift",
+   "name": "Wild Rift",
+   "publisher": "Riot Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Wild Rift عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Wild Rift top-up by player ID, no account password needed.",
+    "fr": "Recharge Wild Rift par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Wild Rift وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Wild Rift, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Wild Rift, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/wX5eiq4YhKjsyNz6Td_7AULSRLArIn5uzo5g86gkqS11z-l8qE89ScuUrJdNfnmne_0=s512",
+   "offers": [
+    {
+     "id": "wild-rift-1",
+     "label": "425",
+     "price": "1,833 DA"
+    },
+    {
+     "id": "wild-rift-2",
+     "label": "1000",
+     "price": "3,614 DA"
+    },
+    {
+     "id": "wild-rift-3",
+     "label": "1850",
+     "price": "6,282 DA"
+    },
+    {
+     "id": "wild-rift-4",
+     "label": "3275",
+     "price": "10,729 DA"
+    },
+    {
+     "id": "wild-rift-5",
+     "label": "4800",
+     "price": "15,401 DA"
+    },
+    {
+     "id": "wild-rift-6",
+     "label": "10000",
+     "price": "30,964 DA"
+    }
+   ]
+  },
+  {
+   "id": "bigo-live",
+   "name": "Bigo Live",
+   "publisher": "Bigo",
+   "fulfillmentType": "id",
+   "section": "live",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Bigo Live عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Bigo Live top-up by player ID, no account password needed.",
+    "fr": "Recharge Bigo Live par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Bigo Live وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Bigo Live, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Bigo Live, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/8nDM585uK3X3AXiDQJC4lEARF_VLFrgdma-1YkdFMAwKi1LSrg4bMnWMGq7GqsviTKyL_LUfYayflZgs0SqCqQ=s512",
+   "offers": [
+    {
+     "id": "bigo-live-1",
+     "label": "200",
+     "price": "1,420 DA"
+    },
+    {
+     "id": "bigo-live-2",
+     "label": "300",
+     "price": "1,980 DA"
+    },
+    {
+     "id": "bigo-live-3",
+     "label": "400",
+     "price": "2,537 DA"
+    },
+    {
+     "id": "bigo-live-4",
+     "label": "500",
+     "price": "3,097 DA"
+    },
+    {
+     "id": "bigo-live-5",
+     "label": "600",
+     "price": "3,657 DA"
+    },
+    {
+     "id": "bigo-live-6",
+     "label": "700",
+     "price": "4,217 DA"
+    },
+    {
+     "id": "bigo-live-7",
+     "label": "800",
+     "price": "4,777 DA"
+    },
+    {
+     "id": "bigo-live-8",
+     "label": "900",
+     "price": "5,334 DA"
+    },
+    {
+     "id": "bigo-live-9",
+     "label": "1000",
+     "price": "5,894 DA"
+    },
+    {
+     "id": "bigo-live-10",
+     "label": "2000",
+     "price": "11,490 DA"
+    },
+    {
+     "id": "bigo-live-11",
+     "label": "3000",
+     "price": "17,084 DA"
+    },
+    {
+     "id": "bigo-live-12",
+     "label": "4000",
+     "price": "22,678 DA"
+    },
+    {
+     "id": "bigo-live-13",
+     "label": "5000",
+     "price": "28,274 DA"
+    },
+    {
+     "id": "bigo-live-14",
+     "label": "6000",
+     "price": "33,868 DA"
+    },
+    {
+     "id": "bigo-live-15",
+     "label": "7000",
+     "price": "39,462 DA"
+    },
+    {
+     "id": "bigo-live-16",
+     "label": "8000",
+     "price": "45,056 DA"
+    },
+    {
+     "id": "bigo-live-17",
+     "label": "9000",
+     "price": "50,649 DA"
+    },
+    {
+     "id": "bigo-live-18",
+     "label": "10000",
+     "price": "56,243 DA"
+    }
+   ]
+  },
+  {
+   "id": "soulchill",
+   "name": "SoulChill",
+   "publisher": "SoulChill",
+   "fulfillmentType": "id",
+   "section": "live",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن SoulChill عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "SoulChill top-up by player ID, no account password needed.",
+    "fr": "Recharge SoulChill par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح SoulChill وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open SoulChill, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez SoulChill, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/2CzmrbC4IbSEWQ_Vr_slE_B7CGHoyr7xkRSNzNDsh__i-3DTJ-xXgbQBDXe-7cUphjtrEKu_8x0SDJzSnXK4oQ=s512",
+   "offers": [
+    {
+     "id": "soulchill-1",
+     "label": "2327 Crystals",
+     "price": "1,566 DA"
+    },
+    {
+     "id": "soulchill-2",
+     "label": "4693 Crystals",
+     "price": "2,850 DA"
+    },
+    {
+     "id": "soulchill-3",
+     "label": "14097 Crystals",
+     "price": "7,965 DA"
+    },
+    {
+     "id": "soulchill-4",
+     "label": "23519 Crystals",
+     "price": "13,095 DA"
+    },
+    {
+     "id": "soulchill-5",
+     "label": "48400 Crystals",
+     "price": "26,550 DA"
+    },
+    {
+     "id": "soulchill-6",
+     "label": "96800 Crystals",
+     "price": "52,800 DA"
+    }
+   ]
+  },
+  {
+   "id": "likee",
+   "name": "Likee",
+   "publisher": "Likee",
+   "fulfillmentType": "id",
+   "section": "live",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Likee عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Likee top-up by player ID, no account password needed.",
+    "fr": "Recharge Likee par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Likee وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Likee, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Likee, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/5kFm2Or1bHsU_OEZWkrWPWTBol5V5lMYbZieFg8E_8iXjuarqkb6PEQnKW84nD6KPGvLySi_XZfY90dA0aFL=s512",
+   "offers": [
+    {
+     "id": "likee-1",
+     "label": "200",
+     "price": "1,414 DA"
+    },
+    {
+     "id": "likee-2",
+     "label": "500",
+     "price": "3,085 DA"
+    },
+    {
+     "id": "likee-3",
+     "label": "1000",
+     "price": "5,869 DA"
+    },
+    {
+     "id": "likee-4",
+     "label": "1500",
+     "price": "8,654 DA"
+    },
+    {
+     "id": "likee-5",
+     "label": "2000",
+     "price": "11,435 DA"
+    },
+    {
+     "id": "likee-6",
+     "label": "2500",
+     "price": "14,220 DA"
+    },
+    {
+     "id": "likee-7",
+     "label": "3000",
+     "price": "17,014 DA"
+    },
+    {
+     "id": "likee-8",
+     "label": "3500",
+     "price": "19,789 DA"
+    },
+    {
+     "id": "likee-9",
+     "label": "4000",
+     "price": "22,574 DA"
+    },
+    {
+     "id": "likee-10",
+     "label": "4500",
+     "price": "25,355 DA"
+    },
+    {
+     "id": "likee-11",
+     "label": "5000",
+     "price": "28,140 DA"
+    },
+    {
+     "id": "likee-12",
+     "label": "10000",
+     "price": "55,980 DA"
+    },
+    {
+     "id": "likee-13",
+     "label": "20000",
+     "price": "111,659 DA"
+    }
+   ]
+  },
+  {
+   "id": "starmaker",
+   "name": "StarMaker",
+   "publisher": "StarMaker",
+   "fulfillmentType": "id",
+   "section": "live",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن StarMaker عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "StarMaker top-up by player ID, no account password needed.",
+    "fr": "Recharge StarMaker par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح StarMaker وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open StarMaker, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez StarMaker, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/ceassMV4LL9QZm7ol28G2r3-nIv0F0WOlu39QnJuNU2fPzUUsZrNVK1RxNpE2UmwMdnbGij0Wkmp9blkdMTtW_dCB657jHwhzfJNTQ=s512",
+   "offers": [
+    {
+     "id": "starmaker-1",
+     "label": "325",
+     "price": "1,337 DA"
+    },
+    {
+     "id": "starmaker-2",
+     "label": "1110",
+     "price": "3,840 DA"
+    },
+    {
+     "id": "starmaker-3",
+     "label": "1350",
+     "price": "4,605 DA"
+    },
+    {
+     "id": "starmaker-4",
+     "label": "1800",
+     "price": "6,041 DA"
+    },
+    {
+     "id": "starmaker-5",
+     "label": "2400",
+     "price": "7,956 DA"
+    },
+    {
+     "id": "starmaker-6",
+     "label": "3100",
+     "price": "10,190 DA"
+    },
+    {
+     "id": "starmaker-7",
+     "label": "3450",
+     "price": "11,304 DA"
+    },
+    {
+     "id": "starmaker-8",
+     "label": "3950",
+     "price": "12,898 DA"
+    },
+    {
+     "id": "starmaker-9",
+     "label": "5850",
+     "price": "18,960 DA"
+    },
+    {
+     "id": "starmaker-10",
+     "label": "7100",
+     "price": "22,947 DA"
+    },
+    {
+     "id": "starmaker-11",
+     "label": "7700",
+     "price": "24,862 DA"
+    },
+    {
+     "id": "starmaker-12",
+     "label": "8300",
+     "price": "26,775 DA"
+    },
+    {
+     "id": "starmaker-13",
+     "label": "11900",
+     "price": "38,259 DA"
+    },
+    {
+     "id": "starmaker-14",
+     "label": "16800",
+     "price": "53,890 DA"
+    }
+   ]
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "publisher": "Telegram",
+   "fulfillmentType": "user",
+   "section": "live",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Telegram عن طريق اسم المستخدم، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Telegram top-up by username, no account password needed.",
+    "fr": "Recharge Telegram par nom d'utilisateur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Telegram وانسخ اسم المستخدم من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Telegram, copy your username from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Telegram, copiez votre nom d'utilisateur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/PyZ3akMGXPV0tKKirKNwfO--PSQW3FHR6rD_H9mAaukZ8LiHyYFuBLeU8UZ2ok6r5SP79-3prkfybWKh98AZAD0=s512",
+   "offers": [
+    {
+     "id": "telegram-1",
+     "label": "150 Stars",
+     "price": "990 DA"
+    },
+    {
+     "id": "telegram-2",
+     "label": "250 Stars",
+     "price": "1,449 DA"
+    },
+    {
+     "id": "telegram-3",
+     "label": "350 Stars",
+     "price": "1,908 DA"
+    },
+    {
+     "id": "telegram-4",
+     "label": "500 Stars",
+     "price": "2,595 DA"
+    },
+    {
+     "id": "telegram-5",
+     "label": "750 Stars",
+     "price": "3,744 DA"
+    },
+    {
+     "id": "telegram-6",
+     "label": "3 months premium",
+     "price": "3,969 DA"
+    },
+    {
+     "id": "telegram-7",
+     "label": "1K Stars",
+     "price": "4,890 DA"
+    },
+    {
+     "id": "telegram-8",
+     "label": "6 months premium",
+     "price": "5,193 DA"
+    },
+    {
+     "id": "telegram-9",
+     "label": "1.5K Stars",
+     "price": "7,185 DA"
+    },
+    {
+     "id": "telegram-10",
+     "label": "12 months premium",
+     "price": "9,171 DA"
+    },
+    {
+     "id": "telegram-11",
+     "label": "2.5K Stars",
+     "price": "11,775 DA"
+    },
+    {
+     "id": "telegram-12",
+     "label": "5K Stars",
+     "price": "23,250 DA"
+    },
+    {
+     "id": "telegram-13",
+     "label": "10K Stars",
+     "price": "46,200 DA"
+    },
+    {
+     "id": "telegram-14",
+     "label": "25K Stars",
+     "price": "115,050 DA"
+    },
+    {
+     "id": "telegram-15",
+     "label": "35K Stars",
+     "price": "160,950 DA"
+    }
+   ]
+  },
+  {
+   "id": "8-ball-pool",
+   "name": "8 Ball Pool",
+   "publisher": "Miniclip",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن 8 Ball Pool عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "8 Ball Pool top-up by player ID, no account password needed.",
+    "fr": "Recharge 8 Ball Pool par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح 8 Ball Pool وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open 8 Ball Pool, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez 8 Ball Pool, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/8_ball_pool.png",
+   "offers": [
+    {
+     "id": "8-ball-pool-1",
+     "label": "15 Scratchers",
+     "price": "1,359 DA"
+    },
+    {
+     "id": "8-ball-pool-2",
+     "label": "Pool Coda Bundle",
+     "price": "1,359 DA"
+    },
+    {
+     "id": "8-ball-pool-3",
+     "label": "50 Cash",
+     "price": "1,392 DA"
+    },
+    {
+     "id": "8-ball-pool-4",
+     "label": "52 000 Coins",
+     "price": "1,392 DA"
+    },
+    {
+     "id": "8-ball-pool-5",
+     "label": "112 000 Coins",
+     "price": "1,481 DA"
+    },
+    {
+     "id": "8-ball-pool-6",
+     "label": "110 Cash",
+     "price": "1,481 DA"
+    },
+    {
+     "id": "8-ball-pool-7",
+     "label": "256 000 Coins",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "8-ball-pool-8",
+     "label": "250 Cash",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "8-ball-pool-9",
+     "label": "800 000 Coins",
+     "price": "6,196 DA"
+    },
+    {
+     "id": "8-ball-pool-10",
+     "label": "800 Cash",
+     "price": "6,196 DA"
+    },
+    {
+     "id": "8-ball-pool-11",
+     "label": "2 000 Cash",
+     "price": "12,093 DA"
+    },
+    {
+     "id": "8-ball-pool-12",
+     "label": "2 000 000 Coins",
+     "price": "12,093 DA"
+    }
+   ]
+  },
+  {
+   "id": "stumble-guys",
+   "name": "Stumble Guys",
+   "publisher": "Scopely",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Stumble Guys عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Stumble Guys top-up by player ID, no account password needed.",
+    "fr": "Recharge Stumble Guys par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Stumble Guys وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Stumble Guys, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Stumble Guys, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/NW7_ezBVEWM3ovtvz57SrSNJw-n9C78cV8PSz2sjhp5eCmtBAawQ3CE3VR3Da9hESb8QQ1hhz2wEFg71y1rG=s512",
+   "offers": [
+    {
+     "id": "stumble-guys-1",
+     "label": "1600 Gems",
+     "price": "1,307 DA"
+    },
+    {
+     "id": "stumble-guys-2",
+     "label": "5000 Gems",
+     "price": "2,785 DA"
+    }
+   ]
+  },
+  {
+   "id": "eggy-party",
+   "name": "Eggy Party",
+   "publisher": "NetEase",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Eggy Party عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Eggy Party top-up by player ID, no account password needed.",
+    "fr": "Recharge Eggy Party par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Eggy Party وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Eggy Party, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Eggy Party, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/QtuEoVJKmbVeC1jLQUo9XlHzcAKHHvYjjorraZ-apZA-0Rr3UfLGDjmNZ4jM1PLogxc=s512",
+   "offers": [
+    {
+     "id": "eggy-party-1",
+     "label": "Growth Fund",
+     "price": "949 DA"
+    },
+    {
+     "id": "eggy-party-2",
+     "label": "324",
+     "price": "1,399 DA"
+    },
+    {
+     "id": "eggy-party-3",
+     "label": "757",
+     "price": "2,494 DA"
+    },
+    {
+     "id": "eggy-party-4",
+     "label": "Anniversary Special Basic Pack",
+     "price": "2,760 DA"
+    },
+    {
+     "id": "eggy-party-5",
+     "label": "1524",
+     "price": "4,416 DA"
+    },
+    {
+     "id": "eggy-party-6",
+     "label": "Anniversary Special Advanced Pack",
+     "price": "4,887 DA"
+    },
+    {
+     "id": "eggy-party-7",
+     "label": "2296",
+     "price": "6,610 DA"
+    },
+    {
+     "id": "eggy-party-8",
+     "label": "3873",
+     "price": "10,722 DA"
+    },
+    {
+     "id": "eggy-party-9",
+     "label": "7783",
+     "price": "20,597 DA"
+    }
+   ]
+  },
+  {
+   "id": "growtopia",
+   "name": "Growtopia",
+   "publisher": "Ubisoft",
+   "fulfillmentType": "user",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Growtopia عن طريق اسم المستخدم، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Growtopia top-up by username, no account password needed.",
+    "fr": "Recharge Growtopia par nom d'utilisateur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Growtopia وانسخ اسم المستخدم من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Growtopia, copy your username from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Growtopia, copiez votre nom d'utilisateur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/PcXvbaaAeBvAnBgsjtIz87OxsYqLJtAQBypvtWYFVpPwLENwrNDXMfPG6BPzqI5x_9V78l393e-t6lnHRaWhYtw=s512",
+   "offers": [
+    {
+     "id": "growtopia-1",
+     "label": "WinterFest Value Pack",
+     "price": "1,022 DA"
+    },
+    {
+     "id": "growtopia-2",
+     "label": "Dungeon Pass",
+     "price": "1,362 DA"
+    },
+    {
+     "id": "growtopia-3",
+     "label": "Gem Fountain",
+     "price": "1,487 DA"
+    },
+    {
+     "id": "growtopia-4",
+     "label": "Royal Grow Pass",
+     "price": "1,949 DA"
+    },
+    {
+     "id": "growtopia-5",
+     "label": "It's Rainin' Gems",
+     "price": "2,674 DA"
+    },
+    {
+     "id": "growtopia-6",
+     "label": "Cloak of Infinity",
+     "price": "2,883 DA"
+    },
+    {
+     "id": "growtopia-7",
+     "label": "Featured",
+     "price": "2,883 DA"
+    },
+    {
+     "id": "growtopia-8",
+     "label": "Road to Glory",
+     "price": "3,326 DA"
+    },
+    {
+     "id": "growtopia-9",
+     "label": "WinterFest Starter Pack",
+     "price": "3,892 DA"
+    },
+    {
+     "id": "growtopia-10",
+     "label": "Gem Bounty",
+     "price": "7,427 DA"
+    },
+    {
+     "id": "growtopia-11",
+     "label": "Gem Abundance",
+     "price": "12,176 DA"
+    },
+    {
+     "id": "growtopia-12",
+     "label": "1 - Year Subscription Token",
+     "price": "12,176 DA"
+    }
+   ]
+  },
+  {
+   "id": "avakin-life",
+   "name": "Avakin Life",
+   "publisher": "Lockwood Publishing",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Avakin Life عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Avakin Life top-up by player ID, no account password needed.",
+    "fr": "Recharge Avakin Life par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Avakin Life وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Avakin Life, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Avakin Life, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/un7PxQeaOxkXERh3P9AMYNRJSKwN7zecVsvoVZtY6juFKQMm5rpm-DalJ1bd5yMn24FRa99EX6Zk-BK6fRe2MA=s512",
+   "offers": [
+    {
+     "id": "avakin-life-1",
+     "label": "75 Crowns",
+     "price": "1,206 DA"
+    },
+    {
+     "id": "avakin-life-2",
+     "label": "3750 Avacoins",
+     "price": "1,206 DA"
+    },
+    {
+     "id": "avakin-life-3",
+     "label": "6750 Avacoins",
+     "price": "1,760 DA"
+    },
+    {
+     "id": "avakin-life-4",
+     "label": "135 Crowns",
+     "price": "1,760 DA"
+    },
+    {
+     "id": "avakin-life-5",
+     "label": "10250 Avacoins",
+     "price": "2,421 DA"
+    },
+    {
+     "id": "avakin-life-6",
+     "label": "205 Crowns",
+     "price": "2,421 DA"
+    },
+    {
+     "id": "avakin-life-7",
+     "label": "280 Crowns",
+     "price": "3,136 DA"
+    },
+    {
+     "id": "avakin-life-8",
+     "label": "14000 Avacoins",
+     "price": "3,136 DA"
+    },
+    {
+     "id": "avakin-life-9",
+     "label": "280 Crowns & 14,000 Avacoins",
+     "price": "4,517 DA"
+    },
+    {
+     "id": "avakin-life-10",
+     "label": "30000 Avacoins",
+     "price": "5,897 DA"
+    },
+    {
+     "id": "avakin-life-11",
+     "label": "600 Crowns",
+     "price": "5,897 DA"
+    },
+    {
+     "id": "avakin-life-12",
+     "label": "600 Crowns & 30,000 Avacoins",
+     "price": "8,715 DA"
+    },
+    {
+     "id": "avakin-life-13",
+     "label": "1600 Crowns",
+     "price": "14,128 DA"
+    },
+    {
+     "id": "avakin-life-14",
+     "label": "80000 Avacoins",
+     "price": "14,128 DA"
+    },
+    {
+     "id": "avakin-life-15",
+     "label": "1,600 Crowns & 80,000 Avacoins",
+     "price": "21,038 DA"
+    },
+    {
+     "id": "avakin-life-16",
+     "label": "170000 Avacoins",
+     "price": "28,220 DA"
+    },
+    {
+     "id": "avakin-life-17",
+     "label": "3400 Crowns",
+     "price": "28,220 DA"
+    },
+    {
+     "id": "avakin-life-18",
+     "label": "350000 Avacoins",
+     "price": "56,120 DA"
+    },
+    {
+     "id": "avakin-life-19",
+     "label": "7000 Crowns",
+     "price": "56,120 DA"
+    }
+   ]
+  },
+  {
+   "id": "zepeto",
+   "name": "ZEPETO",
+   "publisher": "NAVER Z",
+   "fulfillmentType": "id",
+   "section": "live",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن ZEPETO عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "ZEPETO top-up by player ID, no account password needed.",
+    "fr": "Recharge ZEPETO par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح ZEPETO وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open ZEPETO, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez ZEPETO, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/7MQic_im65ScWHAZv6NU8MpPY1Q4Y2QiOnmyBkYZmO-Wf_RGfiMsr4Ea8iY4p365uM-nH_32GSEf-jC5KGxF=s512",
+   "offers": [
+    {
+     "id": "zepeto-1",
+     "label": "25200 Coins",
+     "price": "994 DA"
+    },
+    {
+     "id": "zepeto-2",
+     "label": "Premium (1M)",
+     "price": "1,365 DA"
+    },
+    {
+     "id": "zepeto-3",
+     "label": "40700 Coins",
+     "price": "1,420 DA"
+    },
+    {
+     "id": "zepeto-4",
+     "label": "128 ZEMS",
+     "price": "1,487 DA"
+    },
+    {
+     "id": "zepeto-5",
+     "label": "110000 Coins",
+     "price": "3,235 DA"
+    },
+    {
+     "id": "zepeto-6",
+     "label": "323 ZEMS",
+     "price": "3,308 DA"
+    },
+    {
+     "id": "zepeto-7",
+     "label": "300000 Coins",
+     "price": "8,112 DA"
+    },
+    {
+     "id": "zepeto-8",
+     "label": "1000 ZEMS",
+     "price": "9,348 DA"
+    }
+   ]
+  },
+  {
+   "id": "jawaker",
+   "name": "Jawaker",
+   "publisher": "Jawaker",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Jawaker عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Jawaker top-up by player ID, no account password needed.",
+    "fr": "Recharge Jawaker par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Jawaker وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Jawaker, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Jawaker, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/jawaker.png",
+   "offers": [
+    {
+     "id": "jawaker-1",
+     "label": "32500 Tokens",
+     "price": "1,435 DA"
+    },
+    {
+     "id": "jawaker-2",
+     "label": "70000 Tokens",
+     "price": "2,748 DA"
+    },
+    {
+     "id": "jawaker-3",
+     "label": "150000 Tokens",
+     "price": "5,545 DA"
+    },
+    {
+     "id": "jawaker-4",
+     "label": "230000 Tokens",
+     "price": "8,345 DA"
+    },
+    {
+     "id": "jawaker-5",
+     "label": "400000 Tokens",
+     "price": "14,327 DA"
+    },
+    {
+     "id": "jawaker-6",
+     "label": "525000 Tokens",
+     "price": "18,486 DA"
+    },
+    {
+     "id": "jawaker-7",
+     "label": "805000 Tokens",
+     "price": "28,351 DA"
+    }
+   ]
+  },
+  {
+   "id": "teen-patti-gold",
+   "name": "Teen Patti Gold",
+   "publisher": "Moonfrog",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Teen Patti Gold عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Teen Patti Gold top-up by player ID, no account password needed.",
+    "fr": "Recharge Teen Patti Gold par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Teen Patti Gold وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Teen Patti Gold, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Teen Patti Gold, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/cbq_u5f70GN2SC4hf10-n4ib26VlXuN7-Mg7RKVG98FozJkA7O7nitvCDckWBqXFQX_B-3kcaTMfv9-d_eBg7w=s512",
+   "offers": [
+    {
+     "id": "teen-patti-gold-1",
+     "label": "3.3 Cr Chips Pack",
+     "price": "1,362 DA"
+    },
+    {
+     "id": "teen-patti-gold-2",
+     "label": "550 Gems Pack",
+     "price": "1,521 DA"
+    },
+    {
+     "id": "teen-patti-gold-3",
+     "label": "Gold Pass",
+     "price": "1,907 DA"
+    },
+    {
+     "id": "teen-patti-gold-4",
+     "label": "1100 Gems Pack",
+     "price": "2,115 DA"
+    },
+    {
+     "id": "teen-patti-gold-5",
+     "label": "7.5 Cr Chips Pack",
+     "price": "2,497 DA"
+    },
+    {
+     "id": "teen-patti-gold-6",
+     "label": "16 Cr Chips Pack",
+     "price": "4,590 DA"
+    },
+    {
+     "id": "teen-patti-gold-7",
+     "label": "2900 Gems Pack",
+     "price": "4,758 DA"
+    },
+    {
+     "id": "teen-patti-gold-8",
+     "label": "6200 Gems Pack",
+     "price": "7,861 DA"
+    },
+    {
+     "id": "teen-patti-gold-9",
+     "label": "51 Cr Chips Pack",
+     "price": "13,164 DA"
+    },
+    {
+     "id": "teen-patti-gold-10",
+     "label": "13500 Gems Pack",
+     "price": "13,715 DA"
+    },
+    {
+     "id": "teen-patti-gold-11",
+     "label": "125 Cr Chips Pack",
+     "price": "19,367 DA"
+    }
+   ]
+  },
+  {
+   "id": "state-of-survival",
+   "name": "State of Survival",
+   "publisher": "FunPlus",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن State of Survival عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "State of Survival top-up by player ID, no account password needed.",
+    "fr": "Recharge State of Survival par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح State of Survival وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open State of Survival, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez State of Survival, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/state_of_survival.png",
+   "offers": [
+    {
+     "id": "state-of-survival-1",
+     "label": "500",
+     "price": "1,604 DA"
+    },
+    {
+     "id": "state-of-survival-2",
+     "label": "1000",
+     "price": "2,910 DA"
+    },
+    {
+     "id": "state-of-survival-3",
+     "label": "2000",
+     "price": "5,517 DA"
+    },
+    {
+     "id": "state-of-survival-4",
+     "label": "5000",
+     "price": "13,342 DA"
+    },
+    {
+     "id": "state-of-survival-5",
+     "label": "10000",
+     "price": "26,827 DA"
+    },
+    {
+     "id": "state-of-survival-6",
+     "label": "20000",
+     "price": "52,473 DA"
+    },
+    {
+     "id": "state-of-survival-7",
+     "label": "50000",
+     "price": "130,730 DA"
+    }
+   ]
+  },
+  {
+   "id": "whiteout-survival",
+   "name": "Whiteout Survival",
+   "publisher": "Century Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Whiteout Survival عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Whiteout Survival top-up by player ID, no account password needed.",
+    "fr": "Recharge Whiteout Survival par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Whiteout Survival وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Whiteout Survival, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Whiteout Survival, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/tNMaMiJ4wTQy_TeZSWHdSlP5qH0PGig9g9sDJu2QFvCHdnrbo2u17pX55W4i6KITo56v_ZyICkqLgA2svH9ycQ=s512",
+   "offers": [
+    {
+     "id": "whiteout-survival-1",
+     "label": "299",
+     "price": "1,233 DA"
+    },
+    {
+     "id": "whiteout-survival-2",
+     "label": "499",
+     "price": "1,842 DA"
+    },
+    {
+     "id": "whiteout-survival-3",
+     "label": "999",
+     "price": "3,464 DA"
+    },
+    {
+     "id": "whiteout-survival-4",
+     "label": "1999",
+     "price": "6,665 DA"
+    },
+    {
+     "id": "whiteout-survival-5",
+     "label": "4999",
+     "price": "15,536 DA"
+    },
+    {
+     "id": "whiteout-survival-6",
+     "label": "7499",
+     "price": "24,159 DA"
+    },
+    {
+     "id": "whiteout-survival-7",
+     "label": "9999",
+     "price": "32,124 DA"
+    },
+    {
+     "id": "whiteout-survival-8",
+     "label": "18495",
+     "price": "59,171 DA"
+    },
+    {
+     "id": "whiteout-survival-9",
+     "label": "29999",
+     "price": "93,137 DA"
+    }
+   ]
+  },
+  {
+   "id": "kingshot",
+   "name": "Kingshot",
+   "publisher": "Century Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Kingshot عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Kingshot top-up by player ID, no account password needed.",
+    "fr": "Recharge Kingshot par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Kingshot وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Kingshot, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Kingshot, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/kingshot.png",
+   "offers": [
+    {
+     "id": "kingshot-1",
+     "label": "999",
+     "price": "3,510 DA"
+    },
+    {
+     "id": "kingshot-2",
+     "label": "1999",
+     "price": "6,726 DA"
+    },
+    {
+     "id": "kingshot-3",
+     "label": "4999",
+     "price": "16,368 DA"
+    },
+    {
+     "id": "kingshot-4",
+     "label": "9999",
+     "price": "32,439 DA"
+    },
+    {
+     "id": "kingshot-5",
+     "label": "18495",
+     "price": "59,746 DA"
+    },
+    {
+     "id": "kingshot-6",
+     "label": "29999",
+     "price": "96,724 DA"
+    }
+   ]
+  },
+  {
+   "id": "identity-v",
+   "name": "Identity V",
+   "publisher": "NetEase",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Identity V عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Identity V top-up by player ID, no account password needed.",
+    "fr": "Recharge Identity V par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Identity V وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: Asia، NA and EU.",
+    "en": "Open Identity V, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Identity V, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/TInj0KYJu5pubhK7iEaUAGIzxavLzjFT76Ei6okqcnQw-njQUnQkp9Vkz70aWf6-NA0PixqEGKs0RFBa4XyglZ4=s512",
+   "offers": [
+    {
+     "id": "identity-v-1",
+     "label": "203",
+     "price": "1,151 DA"
+    },
+    {
+     "id": "identity-v-2",
+     "label": "335",
+     "price": "1,720 DA"
+    },
+    {
+     "id": "identity-v-3",
+     "label": "Clues Package",
+     "price": "1,726 DA"
+    },
+    {
+     "id": "identity-v-4",
+     "label": "8th Anniversary Special Package",
+     "price": "3,014 DA"
+    },
+    {
+     "id": "identity-v-5",
+     "label": "759",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "identity-v-6",
+     "label": "Memory Sphere Package",
+     "price": "3,155 DA"
+    },
+    {
+     "id": "identity-v-7",
+     "label": "8th Anniversary Discount Package I",
+     "price": "4,370 DA"
+    },
+    {
+     "id": "identity-v-8",
+     "label": "1518",
+     "price": "5,979 DA"
+    },
+    {
+     "id": "identity-v-9",
+     "label": "2277",
+     "price": "8,822 DA"
+    },
+    {
+     "id": "identity-v-10",
+     "label": "2227",
+     "price": "8,825 DA"
+    },
+    {
+     "id": "identity-v-11",
+     "label": "3036",
+     "price": "11,662 DA"
+    },
+    {
+     "id": "identity-v-12",
+     "label": "8th Anniversary Discount Package II",
+     "price": "13,868 DA"
+    },
+    {
+     "id": "identity-v-13",
+     "label": "3795",
+     "price": "14,501 DA"
+    },
+    {
+     "id": "identity-v-14",
+     "label": "3663",
+     "price": "14,514 DA"
+    },
+    {
+     "id": "identity-v-15",
+     "label": "4554",
+     "price": "17,344 DA"
+    },
+    {
+     "id": "identity-v-16",
+     "label": "5313",
+     "price": "20,184 DA"
+    },
+    {
+     "id": "identity-v-17",
+     "label": "6072",
+     "price": "23,024 DA"
+    },
+    {
+     "id": "identity-v-18",
+     "label": "6831",
+     "price": "25,866 DA"
+    },
+    {
+     "id": "identity-v-19",
+     "label": "8th Anniversary Discount Package III",
+     "price": "27,436 DA"
+    },
+    {
+     "id": "identity-v-20",
+     "label": "7590",
+     "price": "28,706 DA"
+    },
+    {
+     "id": "identity-v-21",
+     "label": "7249",
+     "price": "28,730 DA"
+    }
+   ]
+  },
+  {
+   "id": "sky-children-of-the-light",
+   "name": "Sky: Children of the Light",
+   "publisher": "thatgamecompany",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Sky: Children of the Light عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Sky: Children of the Light top-up by player ID, no account password needed.",
+    "fr": "Recharge Sky: Children of the Light par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Sky: Children of the Light وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Sky: Children of the Light, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Sky: Children of the Light, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/WBrFmea-56AVIz9PT2p0my6axz38cYGa53hZfT2Pz75-mDHlDYo55Qyg_415xOWOBVzydATkMmrdtixpC2wuhg=s512",
+   "offers": [
+    {
+     "id": "sky-children-of-the-light-1",
+     "label": "Starry Night's Visage",
+     "price": "1,025 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-2",
+     "label": "Starry Night's Kiss",
+     "price": "1,478 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-3",
+     "label": "15 Regular Candles",
+     "price": "1,478 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-4",
+     "label": "15 Season Candles",
+     "price": "1,478 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-5",
+     "label": "Fluffy Winter Wear",
+     "price": "1,934 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-6",
+     "label": "Days of Feast Pack",
+     "price": "1,934 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-7",
+     "label": "Cozy Hermit Boots",
+     "price": "1,934 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-8",
+     "label": "Moth Appreciation Pack",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-9",
+     "label": "Sparrow Appreciation Pack",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-10",
+     "label": "35 Season Candles",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-11",
+     "label": "Season Pass Regular",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-12",
+     "label": "Gift Season Pass",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-13",
+     "label": "Wondrous Winter Snowflake",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-14",
+     "label": "Winter Ancestor Cape",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-15",
+     "label": "35 Regular Candles",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-16",
+     "label": "Winter Feast Snowglobe",
+     "price": "2,659 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-17",
+     "label": "Wonderland Primrose Pinafore Set",
+     "price": "3,112 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-18",
+     "label": "Days of Feast Horns",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-19",
+     "label": "Wondrous Winter Adornment",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-20",
+     "label": "Wheatfield Cape",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-21",
+     "label": "The Pearl",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-22",
+     "label": "Tournament Skyball Set",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-23",
+     "label": "Starry Night's Canopy",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-24",
+     "label": "Flower + FlOw Pack",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-25",
+     "label": "Winter Quilted Cape",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-26",
+     "label": "Cozy Hermit Cape",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-27",
+     "label": "Snowflake Cape",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-28",
+     "label": "Winter Scarf Cape",
+     "price": "3,834 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-29",
+     "label": "72 Regular Candles",
+     "price": "5,012 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-30",
+     "label": "Wonderland Cafe Corridor",
+     "price": "5,012 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-31",
+     "label": "Season Pass Pack",
+     "price": "5,012 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-32",
+     "label": "72 Season Candles",
+     "price": "5,012 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-33",
+     "label": "Journey Pack",
+     "price": "6,282 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-34",
+     "label": "Starry Night's Mantle",
+     "price": "6,282 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-35",
+     "label": "Projector of Memories",
+     "price": "6,282 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-36",
+     "label": "190 Season Candles",
+     "price": "12,268 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-37",
+     "label": "190 Regular Candles",
+     "price": "12,268 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-38",
+     "label": "Sunflower Dress",
+     "price": "27,500 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-39",
+     "label": "Sunflower Headband",
+     "price": "27,500 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-40",
+     "label": "Sunflower Neck Tie",
+     "price": "27,500 DA"
+    },
+    {
+     "id": "sky-children-of-the-light-41",
+     "label": "Spring Clover Sprout",
+     "price": "27,500 DA"
+    }
+   ]
+  },
+  {
+   "id": "eafc-mobile",
+   "name": "EA FC Mobile",
+   "publisher": "EA Sports",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن EA FC Mobile عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "EA FC Mobile top-up by player ID, no account password needed.",
+    "fr": "Recharge EA FC Mobile par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح EA FC Mobile وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open EA FC Mobile, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez EA FC Mobile, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/uT1JkXWK9pv1DWWOuVebnsbATHMZmhG4LUDkvoXne9H2MDF1im00_-U4taZPifIBpJ47sA0i8IoCh5aEVuUG5JI=s512",
+   "offers": [
+    {
+     "id": "eafc-mobile-1",
+     "label": "520 FC Points",
+     "price": "1,855 DA"
+    },
+    {
+     "id": "eafc-mobile-2",
+     "label": "499 Silver",
+     "price": "1,855 DA"
+    },
+    {
+     "id": "eafc-mobile-3",
+     "label": "999 Silver",
+     "price": "3,635 DA"
+    },
+    {
+     "id": "eafc-mobile-4",
+     "label": "1070 FC Points",
+     "price": "3,635 DA"
+    },
+    {
+     "id": "eafc-mobile-5",
+     "label": "2200 FC Points",
+     "price": "6,754 DA"
+    },
+    {
+     "id": "eafc-mobile-6",
+     "label": "1999 Silver",
+     "price": "6,754 DA"
+    },
+    {
+     "id": "eafc-mobile-7",
+     "label": "4999 Silver",
+     "price": "15,664 DA"
+    },
+    {
+     "id": "eafc-mobile-8",
+     "label": "5750 FC Points",
+     "price": "15,664 DA"
+    },
+    {
+     "id": "eafc-mobile-9",
+     "label": "9999 Silver",
+     "price": "33,486 DA"
+    },
+    {
+     "id": "eafc-mobile-10",
+     "label": "12000 FC Points",
+     "price": "33,486 DA"
+    }
+   ]
+  },
+  {
+   "id": "farlight-84",
+   "name": "Farlight 84",
+   "publisher": "Farlight Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Farlight 84 عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Farlight 84 top-up by player ID, no account password needed.",
+    "fr": "Recharge Farlight 84 par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Farlight 84 وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Farlight 84, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Farlight 84, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/t1F-BjuuQoS-dSRA3Zboa1l46wntO0YlML42_-Fgk8xkPZcRA8R2fQtR0eaSnzKp8HkRmuTihOCqeOTJomLn=s512",
+   "offers": [
+    {
+     "id": "farlight-84-1",
+     "label": "330",
+     "price": "1,090 DA"
+    },
+    {
+     "id": "farlight-84-2",
+     "label": "880",
+     "price": "2,396 DA"
+    },
+    {
+     "id": "farlight-84-3",
+     "label": "2240",
+     "price": "5,738 DA"
+    },
+    {
+     "id": "farlight-84-4",
+     "label": "4700",
+     "price": "11,184 DA"
+    }
+   ]
+  },
+  {
+   "id": "super-sus",
+   "name": "Super Sus",
+   "publisher": "PIProductions",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Super Sus عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Super Sus top-up by player ID, no account password needed.",
+    "fr": "Recharge Super Sus par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Super Sus وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Super Sus, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Super Sus, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/super_sus.png",
+   "offers": [
+    {
+     "id": "super-sus-1",
+     "label": "1+1 Gift Pack",
+     "price": "1,028 DA"
+    },
+    {
+     "id": "super-sus-2",
+     "label": "670",
+     "price": "1,270 DA"
+    },
+    {
+     "id": "super-sus-3",
+     "label": "SuperPass",
+     "price": "1,499 DA"
+    },
+    {
+     "id": "super-sus-4",
+     "label": "1360",
+     "price": "2,240 DA"
+    },
+    {
+     "id": "super-sus-5",
+     "label": "SuperPassBundle",
+     "price": "2,500 DA"
+    },
+    {
+     "id": "super-sus-6",
+     "label": "Monthly",
+     "price": "2,650 DA"
+    },
+    {
+     "id": "super-sus-7",
+     "label": "SuperVIP",
+     "price": "2,962 DA"
+    },
+    {
+     "id": "super-sus-8",
+     "label": "2760",
+     "price": "4,177 DA"
+    },
+    {
+     "id": "super-sus-9",
+     "label": "7000",
+     "price": "9,997 DA"
+    }
+   ]
+  },
+  {
+   "id": "blockman-go",
+   "name": "Blockman Go",
+   "publisher": "Blockman Go",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Blockman Go عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Blockman Go top-up by player ID, no account password needed.",
+    "fr": "Recharge Blockman Go par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Blockman Go وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Blockman Go, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Blockman Go, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/HiDcr1lfvEM-T_i5DFdX3n9fGr564Ie0g7yKPjr9L-QnZMwl9vRgRD-IbsptQeDjk0LO8xY-sm12tv4V7eVBJg=s512",
+   "offers": [
+    {
+     "id": "blockman-go-1",
+     "label": "360-VIP4",
+     "price": "1,154 DA"
+    },
+    {
+     "id": "blockman-go-2",
+     "label": "300-Weekly Pack",
+     "price": "1,154 DA"
+    },
+    {
+     "id": "blockman-go-3",
+     "label": "360-VIP3",
+     "price": "1,154 DA"
+    },
+    {
+     "id": "blockman-go-4",
+     "label": "240-Daily Pack",
+     "price": "1,154 DA"
+    },
+    {
+     "id": "blockman-go-5",
+     "label": "Bed Wars Growth Fund 2",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-6",
+     "label": "Privileges LV.1",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-7",
+     "label": "600-VIP6",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-8",
+     "label": "Sky Block Growth Fund 2",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-9",
+     "label": "600-VIP5",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-10",
+     "label": "300",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-11",
+     "label": "Growth Fund",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-12",
+     "label": "Premium Monthly Card",
+     "price": "1,723 DA"
+    },
+    {
+     "id": "blockman-go-13",
+     "label": "480-Daily Pack",
+     "price": "2,008 DA"
+    },
+    {
+     "id": "blockman-go-14",
+     "label": "600-Weekly Pack",
+     "price": "2,008 DA"
+    },
+    {
+     "id": "blockman-go-15",
+     "label": "720-Monthly Pack",
+     "price": "2,008 DA"
+    },
+    {
+     "id": "blockman-go-16",
+     "label": "Premium Pass",
+     "price": "2,292 DA"
+    },
+    {
+     "id": "blockman-go-17",
+     "label": "1200-VIP8",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "blockman-go-18",
+     "label": "600",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "blockman-go-19",
+     "label": "Privileges LV.2",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "blockman-go-20",
+     "label": "Luxury Monthly Card",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "blockman-go-21",
+     "label": "1200-VIP7",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "blockman-go-22",
+     "label": "1440-Monthly Pack",
+     "price": "3,712 DA"
+    },
+    {
+     "id": "blockman-go-23",
+     "label": "1200-Weekly Pack",
+     "price": "3,712 DA"
+    },
+    {
+     "id": "blockman-go-24",
+     "label": "Deluxe Pass",
+     "price": "3,997 DA"
+    },
+    {
+     "id": "blockman-go-25",
+     "label": "1800-Weekly Pack",
+     "price": "5,416 DA"
+    },
+    {
+     "id": "blockman-go-26",
+     "label": "2160-Monthly Pack",
+     "price": "5,416 DA"
+    },
+    {
+     "id": "blockman-go-27",
+     "label": "2880-Monthly Pack",
+     "price": "7,124 DA"
+    },
+    {
+     "id": "blockman-go-28",
+     "label": "1650",
+     "price": "7,405 DA"
+    },
+    {
+     "id": "blockman-go-29",
+     "label": "3300-VIP9",
+     "price": "7,405 DA"
+    },
+    {
+     "id": "blockman-go-30",
+     "label": "3300-VIP10",
+     "price": "7,405 DA"
+    },
+    {
+     "id": "blockman-go-31",
+     "label": "Privileges LV.3",
+     "price": "7,405 DA"
+    },
+    {
+     "id": "blockman-go-32",
+     "label": "3600",
+     "price": "14,511 DA"
+    },
+    {
+     "id": "blockman-go-33",
+     "label": "7200-VIP10+",
+     "price": "14,511 DA"
+    },
+    {
+     "id": "blockman-go-34",
+     "label": "8400",
+     "price": "28,721 DA"
+    }
+   ]
+  },
+  {
+   "id": "sausage-man",
+   "name": "Sausage Man",
+   "publisher": "XD Entertainment",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Sausage Man عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Sausage Man top-up by player ID, no account password needed.",
+    "fr": "Recharge Sausage Man par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Sausage Man وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Sausage Man, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Sausage Man, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/BHndtD-MFEtMOD309dnCU4yCU5q8Ay-XnAQTlB7fopVOebLGEqQbPvD8NVvUoWnoX1rSebcOJAinfq9uvzt0=s512",
+   "offers": [
+    {
+     "id": "sausage-man-1",
+     "label": "686",
+     "price": "1,435 DA"
+    },
+    {
+     "id": "sausage-man-2",
+     "label": "1378",
+     "price": "2,457 DA"
+    },
+    {
+     "id": "sausage-man-3",
+     "label": "2118",
+     "price": "3,596 DA"
+    },
+    {
+     "id": "sausage-man-4",
+     "label": "3548",
+     "price": "5,979 DA"
+    },
+    {
+     "id": "sausage-man-5",
+     "label": "7108",
+     "price": "11,662 DA"
+    }
+   ]
+  },
+  {
+   "id": "knives-out",
+   "name": "Knives Out",
+   "publisher": "NetEase",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Knives Out عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Knives Out top-up by player ID, no account password needed.",
+    "fr": "Recharge Knives Out par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Knives Out وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: Battle Royale (NA)، KNIVES OUT (Global)، PC - America، PC - Asia، PC - Japan، 荒野行動(JP).",
+    "en": "Open Knives Out, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Knives Out, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/CV4EymFhkp4CPG1k20rOHVX5UkvrhfTWyT5CO2iq6E8_Alt27mInmU8gjp4oYbkx-Lqk3LmNxlhzpWaJv09O_A=s512",
+   "offers": [
+    {
+     "id": "knives-out-1",
+     "label": "190",
+     "price": "1,151 DA"
+    },
+    {
+     "id": "knives-out-2",
+     "label": "316",
+     "price": "1,720 DA"
+    },
+    {
+     "id": "knives-out-3",
+     "label": "716",
+     "price": "3,143 DA"
+    },
+    {
+     "id": "knives-out-4",
+     "label": "1390",
+     "price": "5,986 DA"
+    },
+    {
+     "id": "knives-out-5",
+     "label": "2155",
+     "price": "8,825 DA"
+    },
+    {
+     "id": "knives-out-6",
+     "label": "3600",
+     "price": "14,514 DA"
+    },
+    {
+     "id": "knives-out-7",
+     "label": "7230",
+     "price": "28,730 DA"
+    },
+    {
+     "id": "knives-out-8",
+     "label": "21691",
+     "price": "85,598 DA"
+    }
+   ]
+  },
+  {
+   "id": "metal-slug-awakening",
+   "name": "Metal Slug: Awakening",
+   "publisher": "Level Infinite",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Metal Slug: Awakening عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Metal Slug: Awakening top-up by player ID, no account password needed.",
+    "fr": "Recharge Metal Slug: Awakening par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Metal Slug: Awakening وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Metal Slug: Awakening, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Metal Slug: Awakening, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/metal_slug.png",
+   "offers": [
+    {
+     "id": "metal-slug-awakening-1",
+     "label": "Monthly",
+     "price": "1,282 DA"
+    },
+    {
+     "id": "metal-slug-awakening-2",
+     "label": "SupportPass",
+     "price": "1,282 DA"
+    },
+    {
+     "id": "metal-slug-awakening-3",
+     "label": "310",
+     "price": "1,322 DA"
+    },
+    {
+     "id": "metal-slug-awakening-4",
+     "label": "PremiumSupportPass",
+     "price": "2,243 DA"
+    },
+    {
+     "id": "metal-slug-awakening-5",
+     "label": "PremiumMonthly",
+     "price": "2,243 DA"
+    },
+    {
+     "id": "metal-slug-awakening-6",
+     "label": "630",
+     "price": "2,243 DA"
+    },
+    {
+     "id": "metal-slug-awakening-7",
+     "label": "Monthly3",
+     "price": "2,549 DA"
+    },
+    {
+     "id": "metal-slug-awakening-8",
+     "label": "1300",
+     "price": "4,186 DA"
+    },
+    {
+     "id": "metal-slug-awakening-9",
+     "label": "PremiumMonthly3",
+     "price": "6,025 DA"
+    },
+    {
+     "id": "metal-slug-awakening-10",
+     "label": "3200",
+     "price": "10,113 DA"
+    },
+    {
+     "id": "metal-slug-awakening-11",
+     "label": "6500",
+     "price": "19,930 DA"
+    },
+    {
+     "id": "metal-slug-awakening-12",
+     "label": "13100",
+     "price": "39,557 DA"
+    },
+    {
+     "id": "metal-slug-awakening-13",
+     "label": "19650",
+     "price": "59,187 DA"
+    }
+   ]
+  },
+  {
+   "id": "honkai-impact-3rd",
+   "name": "Honkai Impact 3rd",
+   "publisher": "HoYoverse",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Honkai Impact 3rd عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Honkai Impact 3rd top-up by player ID, no account password needed.",
+    "fr": "Recharge Honkai Impact 3rd par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Honkai Impact 3rd وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open Honkai Impact 3rd, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Honkai Impact 3rd, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/hTMlfgsf_lKP7URBWrrdpoqL_AhXwuvIbeU-5Gn2R-8RE58z4Y28mfduo6MkfEBpP7Mtef7bnrXo5R9g1puG=s512",
+   "offers": [
+    {
+     "id": "honkai-impact-3rd-1",
+     "label": "330 Crystals",
+     "price": "1,662 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-2",
+     "label": "330 B-Chips",
+     "price": "1,662 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-3",
+     "label": "Monthly-Card",
+     "price": "1,662 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-4",
+     "label": "660 Crystals",
+     "price": "2,855 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-5",
+     "label": "990 B-Chips",
+     "price": "4,278 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-6",
+     "label": "1320 B-Chips",
+     "price": "5,704 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-7",
+     "label": "1320 Crystals",
+     "price": "5,704 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-8",
+     "label": "1980 B-Chips",
+     "price": "8,550 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-9",
+     "label": "3300 Crystals",
+     "price": "13,957 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-10",
+     "label": "3300 B-Chips",
+     "price": "13,957 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-11",
+     "label": "6600 Crystals",
+     "price": "27,623 DA"
+    },
+    {
+     "id": "honkai-impact-3rd-12",
+     "label": "6600 B-Chips",
+     "price": "27,623 DA"
+    }
+   ]
+  },
+  {
+   "id": "punishing-gray-raven",
+   "name": "Punishing: Gray Raven",
+   "publisher": "Kuro Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Punishing: Gray Raven عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Punishing: Gray Raven top-up by player ID, no account password needed.",
+    "fr": "Recharge Punishing: Gray Raven par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Punishing: Gray Raven وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: Asia-Pacific، Europe، North America.",
+    "en": "Open Punishing: Gray Raven, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Punishing: Gray Raven, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/YWC3LT98lQ2INdjSE-zEEorezgBedT0N5G1lc8QEX-qpUqqJ2zOEnFOSWYQp8NBGwpo6Yp3HAgkwU8fWBW24DA=s512",
+   "offers": [
+    {
+     "id": "punishing-gray-raven-1",
+     "label": "(iOS) 28 Rainbow Cards",
+     "price": "1,300 DA"
+    },
+    {
+     "id": "punishing-gray-raven-2",
+     "label": "(Android) 28 Rainbow Cards",
+     "price": "1,300 DA"
+    },
+    {
+     "id": "punishing-gray-raven-3",
+     "label": "(iOS) 34 Rainbow Cards",
+     "price": "1,555 DA"
+    },
+    {
+     "id": "punishing-gray-raven-4",
+     "label": "(Android) 34 Rainbow Cards",
+     "price": "1,555 DA"
+    },
+    {
+     "id": "punishing-gray-raven-5",
+     "label": "(iOS) 59 Rainbow Cards",
+     "price": "2,341 DA"
+    },
+    {
+     "id": "punishing-gray-raven-6",
+     "label": "(Android) 59 Rainbow Cards",
+     "price": "2,341 DA"
+    },
+    {
+     "id": "punishing-gray-raven-7",
+     "label": "(iOS) 71 Rainbow Cards",
+     "price": "2,748 DA"
+    },
+    {
+     "id": "punishing-gray-raven-8",
+     "label": "(Android) 71 Rainbow Cards",
+     "price": "2,748 DA"
+    },
+    {
+     "id": "punishing-gray-raven-9",
+     "label": "(Android) 119 Rainbow Cards",
+     "price": "4,449 DA"
+    },
+    {
+     "id": "punishing-gray-raven-10",
+     "label": "(iOS) 119 Rainbow Cards",
+     "price": "4,449 DA"
+    },
+    {
+     "id": "punishing-gray-raven-11",
+     "label": "(iOS) 299 Rainbow Cards",
+     "price": "10,725 DA"
+    },
+    {
+     "id": "punishing-gray-raven-12",
+     "label": "(Android) 299 Rainbow Cards",
+     "price": "10,725 DA"
+    },
+    {
+     "id": "punishing-gray-raven-13",
+     "label": "(iOS) 600 Rainbow Cards",
+     "price": "20,937 DA"
+    },
+    {
+     "id": "punishing-gray-raven-14",
+     "label": "(Android) 600 Rainbow Cards",
+     "price": "20,937 DA"
+    },
+    {
+     "id": "punishing-gray-raven-15",
+     "label": "(iOS) 1215 Rainbow Cards",
+     "price": "42,458 DA"
+    },
+    {
+     "id": "punishing-gray-raven-16",
+     "label": "(Android) 1215 Rainbow Cards",
+     "price": "42,458 DA"
+    }
+   ]
+  },
+  {
+   "id": "azur-lane",
+   "name": "Azur Lane",
+   "publisher": "Yostar",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Azur Lane عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Azur Lane top-up by player ID, no account password needed.",
+    "fr": "Recharge Azur Lane par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Azur Lane وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. اختر الخادم (السيرفر) الصحيح الذي يلعب عليه حسابك من القائمة: Amagi، Avrora، Lexington، Little Enterprise، Sandy، Washington.",
+    "en": "Open Azur Lane, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Azur Lane, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/Xvzm9AdC2rEpP_gcwoJWBD7BsDClyOhRZ5AmIyhZDKRRCB2k1hdovUqpLgEIcx5b1YY=s512",
+   "offers": [
+    {
+     "id": "azur-lane-1",
+     "label": "Pile of Gems",
+     "price": "1,481 DA"
+    },
+    {
+     "id": "azur-lane-2",
+     "label": "Sack of Gems",
+     "price": "2,641 DA"
+    },
+    {
+     "id": "azur-lane-3",
+     "label": "Box of Gems",
+     "price": "5,168 DA"
+    },
+    {
+     "id": "azur-lane-4",
+     "label": "Chest of Gems",
+     "price": "10,242 DA"
+    },
+    {
+     "id": "azur-lane-5",
+     "label": "Ship of Gems",
+     "price": "19,456 DA"
+    }
+   ]
+  },
+  {
+   "id": "afk-journey",
+   "name": "AFK Journey",
+   "publisher": "Farlight Games",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن AFK Journey عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "AFK Journey top-up by player ID, no account password needed.",
+    "fr": "Recharge AFK Journey par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح AFK Journey وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال.",
+    "en": "Open AFK Journey, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez AFK Journey, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://play-lh.googleusercontent.com/i9HvbrmveT5ZtIKc0Hlyc4ZLfMtjj7QohOSq_HLnSH2MwTUKejJAMefICADQHKwK6KRsP7zEAo8wANSKA-0-gA=s512",
+   "offers": [
+    {
+     "id": "afk-journey-1",
+     "label": "Esperia Monthly - Classic Gazette",
+     "price": "1,533 DA"
+    },
+    {
+     "id": "afk-journey-2",
+     "label": "126 Dragon Crystals",
+     "price": "1,533 DA"
+    },
+    {
+     "id": "afk-journey-3",
+     "label": "294 Dragon Crystals",
+     "price": "2,779 DA"
+    },
+    {
+     "id": "afk-journey-4",
+     "label": "Esperia Monthly - Premium Gazette",
+     "price": "4,186 DA"
+    },
+    {
+     "id": "afk-journey-5",
+     "label": "588 Dragon Crystals",
+     "price": "5,435 DA"
+    },
+    {
+     "id": "afk-journey-6",
+     "label": "Growth Bundle",
+     "price": "7,776 DA"
+    },
+    {
+     "id": "afk-journey-7",
+     "label": "1554 Dragon Crystals",
+     "price": "12,770 DA"
+    },
+    {
+     "id": "afk-journey-8",
+     "label": "3150 Dragon Crystals",
+     "price": "25,251 DA"
+    }
+   ]
+  },
+  {
+   "id": "watcher-of-realms",
+   "name": "Watcher of Realms",
+   "publisher": "Moonton",
+   "fulfillmentType": "id",
+   "section": "games",
+   "featured": false,
+   "available": true,
+   "description": {
+    "ar": "شحن Watcher of Realms عن طريق معرف اللاعب (ID)، دون الحاجة إلى كلمة مرور حسابك.",
+    "en": "Watcher of Realms top-up by player ID, no account password needed.",
+    "fr": "Recharge Watcher of Realms par ID joueur, sans mot de passe."
+   },
+   "howTo": {
+    "ar": "افتح Watcher of Realms وانسخ معرف اللاعب (ID) من صفحة حسابك أو ملفك الشخصي داخل التطبيق، ثم أدخله عند الطلب وتأكد منه جيداً قبل الإرسال. أدخل رقم الخادم (السيرفر/المنطقة) كما يظهر داخل اللعبة بجانب معرف اللاعب.",
+    "en": "Open Watcher of Realms, copy your player ID from your in-app profile, enter it at checkout and double-check before sending.",
+    "fr": "Ouvrez Watcher of Realms, copiez votre ID joueur depuis votre profil, saisissez-le lors de la commande et vérifiez-le avant l'envoi."
+   },
+   "imageUrl": "https://cdn.g2bulk.com/images/wor.png",
+   "offers": [
+    {
+     "id": "watcher-of-realms-1",
+     "label": "499",
+     "price": "1,585 DA"
+    },
+    {
+     "id": "watcher-of-realms-2",
+     "label": "999",
+     "price": "2,846 DA"
+    },
+    {
+     "id": "watcher-of-realms-3",
+     "label": "1999",
+     "price": "5,416 DA"
+    },
+    {
+     "id": "watcher-of-realms-4",
+     "label": "2999",
+     "price": "7,978 DA"
+    },
+    {
+     "id": "watcher-of-realms-5",
+     "label": "4999",
+     "price": "13,167 DA"
+    },
+    {
+     "id": "watcher-of-realms-6",
+     "label": "9999",
+     "price": "25,891 DA"
+    },
+    {
+     "id": "watcher-of-realms-7",
+     "label": "29999",
+     "price": "77,488 DA"
+    },
+    {
+     "id": "watcher-of-realms-8",
+     "label": "59999",
+     "price": "154,674 DA"
+    }
+   ]
   }
  ],
  "paymentMethods": [
