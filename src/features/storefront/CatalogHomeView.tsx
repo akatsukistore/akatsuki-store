@@ -8,7 +8,9 @@ import {
   HelpCircleIcon,
   LayersIcon,
   LiveIcon,
+  MailIcon,
   MessageIcon,
+  SearchIcon,
   PackageCheckIcon,
   ShieldCheckIcon,
   StarIcon,
@@ -16,8 +18,11 @@ import {
   ZapIcon,
 } from "@/components/Icons";
 import {
+  CATALOG_PAGE_SIZE,
+  countProductsBySection,
   getBestDiscountPercent,
   getLowestPriceLabel,
+  getVisibleCatalogProducts,
   groupProductsBySection,
   isProductAvailable,
   sanitizeAssetUrl,
@@ -25,7 +30,7 @@ import {
 } from "@/domain/catalog";
 import type {
   CategoryFilter,
-  FulfillmentType,
+  DeliveryFilter,
   PaymentMethod,
   Product,
   ProductSection,
@@ -33,6 +38,7 @@ import type {
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { collectHighlightOffers } from "@/domain/quickView";
+import { DeliveryBadge } from "./DeliveryBadge";
 import { QuickViewSheet } from "./QuickViewSheet";
 import { isLatinLeading } from "./storefrontUtils";
 
@@ -42,6 +48,11 @@ export interface CatalogHomeViewProps {
   transitioningProductId?: string | null | undefined;
   isSearching?: boolean | undefined;
   activeCategory?: CategoryFilter | undefined;
+  deliveryFilter?: DeliveryFilter | undefined;
+  onDeliveryFilterChange?: ((filter: DeliveryFilter) => void) | undefined;
+  deliveryCounts?: Readonly<Record<DeliveryFilter, number>> | undefined;
+  /** Changes whenever filter/search/sort changes; resets pagination. */
+  resetKey?: string | undefined;
   paymentMethods?: readonly PaymentMethod[] | undefined;
   onSelectGame: (productId: string) => void;
   onResetFilter?: (() => void) | undefined;
@@ -60,11 +71,18 @@ type ViewTransitionStyle = CSSProperties & {
   viewTransitionName?: string | undefined;
 };
 
-const FULFILLMENT_LABEL_KEYS: Readonly<Record<FulfillmentType, TranslationKey>> = {
-  id: "catalog.filterId",
-  user: "catalog.filterUser",
-  email: "catalog.filterEmail",
-};
+const DELIVERY_FILTERS: readonly {
+  value: DeliveryFilter;
+  labelKey: TranslationKey;
+  Icon: (props: { size?: number }) => ReactElement;
+}[] = [
+  { value: "all", labelKey: "catalog.filterAll", Icon: LayersIcon },
+  { value: "direct", labelKey: "catalog.deliveryFilterDirect", Icon: ZapIcon },
+  { value: "email-code", labelKey: "catalog.deliveryFilterEmail", Icon: MailIcon },
+];
+
+/** Icon rail cap so a several-hundred-product catalog stays light. */
+const ICON_RAIL_LIMIT = 24;
 
 const SECTION_LABEL_KEYS: Readonly<Record<ProductSection, TranslationKey>> = {
   games: "catalog.sectionGames",
@@ -142,9 +160,7 @@ function ProductCard({
         ) : (
           <span className="sf-poster-card__placeholder" aria-hidden="true" />
         )}
-        <span className="sf-poster-card__badge">
-          {t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType])}
-        </span>
+        <DeliveryBadge product={product} className="sf-poster-card__badge" />
         {product.featured && available ? (
           <span className="sf-poster-card__featured-badge">
             <StarIcon size={12} />
@@ -353,6 +369,10 @@ export function CatalogHomeView({
   transitioningProductId,
   isSearching = false,
   activeCategory = "all",
+  deliveryFilter = "all",
+  onDeliveryFilterChange,
+  deliveryCounts,
+  resetKey = "",
   paymentMethods = [],
   onSelectGame,
   onResetFilter,
@@ -366,12 +386,19 @@ export function CatalogHomeView({
     product: Product;
     offerIndex: number;
   } | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(CATALOG_PAGE_SIZE);
+  const [prevResetKey, setPrevResetKey] = useState<string>(resetKey);
+  if (resetKey !== prevResetKey) {
+    setPrevResetKey(resetKey);
+    setVisibleCount(CATALOG_PAGE_SIZE);
+  }
   const safeBackdropUrl = backdropUrl ? sanitizeAssetUrl(backdropUrl) : "";
-  const showExtras = activeCategory === "all" && !isSearching;
+  const showExtras =
+    activeCategory === "all" && !isSearching && deliveryFilter === "all";
   const featuredProducts = showExtras
-    ? products.filter(
-        (product) => product.featured && isProductAvailable(product),
-      )
+    ? products
+        .filter((product) => product.featured && isProductAvailable(product))
+        .slice(0, 12)
     : [];
   const rowSource = allProducts ?? products;
   const favoriteProducts = showExtras
@@ -384,19 +411,26 @@ export function CatalogHomeView({
         .map((id) => rowSource.find((product) => product.id === id))
         .filter((product): product is Product => product !== undefined)
     : [];
-  const sectionGroups = groupProductsBySection(products);
+  const visibleProducts = getVisibleCatalogProducts(products, visibleCount);
+  const sectionGroups = groupProductsBySection(visibleProducts);
+  const sectionTotals = countProductsBySection(products);
+  const remainingCount = products.length - visibleProducts.length;
+  const iconRailProducts = [
+    ...rowSource.filter((product) => product.featured),
+    ...rowSource.filter((product) => !product.featured),
+  ].slice(0, ICON_RAIL_LIMIT);
   const highlightOffers = showExtras ? collectHighlightOffers(rowSource) : [];
 
   const renderCard = (
     product: Product,
-    index: number,
     tagTransition = false,
+    eager = false,
   ): ReactElement => (
     <ProductCard
       key={product.id}
       product={product}
       isTransitionTarget={tagTransition && product.id === transitioningProductId}
-      eager={index < 2}
+      eager={eager}
       isFavorite={favoriteIds.includes(product.id)}
       onSelectGame={onSelectGame}
       onToggleFavorite={onToggleFavorite}
@@ -453,7 +487,7 @@ export function CatalogHomeView({
             {t("home.iconRailTitle")}
           </h2>
           <div className="sf-icon-rail">
-            {rowSource.map((product) => {
+            {iconRailProducts.map((product) => {
               const iconUrl = sanitizeAssetUrl(product.imageUrl);
               const available = isProductAvailable(product);
               return (
@@ -551,6 +585,40 @@ export function CatalogHomeView({
 
       <section className="sf-catalog-stage" aria-label={t("catalog.title")}>
         <div className="sf-catalog-stage__inner">
+          {onDeliveryFilterChange ? (
+            <div
+              className="sf-delivery-filters"
+              role="group"
+              aria-label={t("catalog.deliveryFilterLabel")}
+            >
+              {DELIVERY_FILTERS.map(({ value, labelKey, Icon }) => {
+                const isActive = deliveryFilter === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    className={
+                      isActive
+                        ? "sf-delivery-chip sf-delivery-chip--active"
+                        : "sf-delivery-chip"
+                    }
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      onDeliveryFilterChange(value);
+                    }}
+                  >
+                    <Icon size={15} />
+                    <span>{t(labelKey)}</span>
+                    {deliveryCounts ? (
+                      <span className="sf-delivery-chip__count tabular-nums">
+                        {deliveryCounts[value]}
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
           {onSortChange || onAvailableOnlyChange ? (
             <div className="sf-catalog-controls">
               {onSortChange ? (
@@ -635,9 +703,7 @@ export function CatalogHomeView({
                 </span>
               </div>
               <div className="sf-featured-row">
-                {favoriteProducts.map((product, index) =>
-                  renderCard(product, index),
-                )}
+                {favoriteProducts.map((product) => renderCard(product))}
               </div>
             </section>
           ) : null}
@@ -664,9 +730,7 @@ export function CatalogHomeView({
                 </span>
               </div>
               <div className="sf-featured-row">
-                {recentProducts.map((product, index) =>
-                  renderCard(product, index),
-                )}
+                {recentProducts.map((product) => renderCard(product))}
               </div>
             </section>
           ) : null}
@@ -687,15 +751,13 @@ export function CatalogHomeView({
                 </span>
               </div>
               <div className="sf-featured-row">
-                {featuredProducts.map((product, index) =>
-                  renderCard(product, index),
-                )}
+                {featuredProducts.map((product) => renderCard(product))}
               </div>
             </section>
           ) : null}
 
           {products.length > 0 ? (
-            sectionGroups.map((group) => (
+            sectionGroups.map((group, groupIndex) => (
               <section
                 key={group.section}
                 className="sf-home-block"
@@ -713,22 +775,26 @@ export function CatalogHomeView({
                   </h2>
                   <span className="sf-catalog-head__count tabular-nums">
                     {t("catalog.productsCount", {
-                      count: group.products.length,
+                      count: sectionTotals[group.section],
                     })}
                   </span>
                 </div>
                 <div className="sf-catalog-grid">
                   {group.products.map((product, index) =>
-                    renderCard(product, index, true),
+                    renderCard(product, true, groupIndex === 0 && index < 2),
                   )}
                 </div>
               </section>
             ))
           ) : (
             <div className="sf-empty-sheet">
+              <span className="sf-empty-sheet__icon" aria-hidden="true">
+                <SearchIcon size={26} />
+              </span>
               <p className="sf-empty-sheet__text">
                 {isSearching ? t("catalog.noResults") : t("catalog.empty")}
               </p>
+              <p className="sf-empty-sheet__hint">{t("catalog.emptyHint")}</p>
               {onResetFilter ? (
                 <button
                   type="button"
@@ -740,6 +806,28 @@ export function CatalogHomeView({
               ) : null}
             </div>
           )}
+
+          {remainingCount > 0 ? (
+            <div className="sf-show-more">
+              <p className="sf-show-more__count tabular-nums" aria-live="polite">
+                {t("catalog.showingCount", {
+                  shown: visibleProducts.length,
+                  total: products.length,
+                })}
+              </p>
+              <button
+                type="button"
+                className="sf-show-more__btn"
+                onClick={() => {
+                  setVisibleCount(
+                    (prev) => prev + CATALOG_PAGE_SIZE,
+                  );
+                }}
+              >
+                {t("catalog.showMore", { count: remainingCount })}
+              </button>
+            </div>
+          ) : null}
 
           {showExtras ? <HowToTopUp /> : null}
           {showExtras ? <FaqSection paymentMethods={paymentMethods} /> : null}

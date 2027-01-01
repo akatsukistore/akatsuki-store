@@ -20,7 +20,8 @@ describe("storeDataSchema", () => {
     expect(result.data.schemaVersion).toBe(1);
     expect(result.data.name).toBe("akatsuki-Store");
     expect(result.data.whatsapp).toBe("0658613828");
-    expect(result.data.products.map((product) => product.id)).toEqual([
+    expect(result.data.products).toHaveLength(325);
+    expect(result.data.products.slice(0, 66).map((product) => product.id)).toEqual([
       "free-fire",
       "pubg-mobile",
       "yalla-ludo",
@@ -89,7 +90,7 @@ describe("storeDataSchema", () => {
       "watcher-of-realms",
     ]);
     expect(
-      result.data.products.map((product) => [
+      result.data.products.slice(0, 66).map((product) => [
         product.id,
         product.section,
         product.featured,
@@ -166,7 +167,7 @@ describe("storeDataSchema", () => {
     // it stays listed with its prices, flagged available: false. Flip that
     // one value in store-data.json (and this expectation) to re-enable it.
     expect(
-      result.data.products.map((product) => [product.id, product.available]),
+      result.data.products.slice(0, 66).map((product) => [product.id, product.available]),
     ).toEqual([
       ["free-fire", false],
       ["pubg-mobile", true],

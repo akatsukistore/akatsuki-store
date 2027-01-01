@@ -4,6 +4,15 @@ export type ProductSection = "games" | "live" | "cards";
 
 export type CategoryFilter = "all" | ProductSection;
 
+/**
+ * How a product reaches the customer, derived from its fulfillmentType:
+ * "direct" top-ups (id/user) go straight to the account, while
+ * "email-code" products (email) are codes sent to the customer's email.
+ */
+export type DeliveryType = "direct" | "email-code";
+
+export type DeliveryFilter = "all" | DeliveryType;
+
 export type Locale = "ar" | "en" | "fr";
 
 export interface Offer {
@@ -33,6 +42,13 @@ export interface LocalizedText {
   fr: string;
 }
 
+export interface ServerOption {
+  value: string;
+  label: string;
+}
+
+export type ServerInputMode = "typed";
+
 export interface Product {
   id: string;
   name: string;
@@ -45,6 +61,8 @@ export interface Product {
   aliases?: string[] | undefined;
   description?: LocalizedText | undefined;
   howTo?: LocalizedText | undefined;
+  serverOptions?: ServerOption[] | undefined;
+  serverInput?: ServerInputMode | undefined;
   imageUrl: string;
   offers: Offer[];
 }
@@ -84,6 +102,9 @@ export interface OrderSubmission {
   offerPrice: string;
   fulfillmentType: FulfillmentType;
   accountIdentifier: string;
+  /** Required for code-by-email products; mirrors accountIdentifier there. */
+  customerEmail?: string | undefined;
+  server?: string | undefined;
   customerPhone: string;
   paymentMethodName: string;
   paymentCurrency?: PaymentCurrency | undefined;
@@ -96,6 +117,8 @@ export type OrderValidationField =
   | "product"
   | "offer"
   | "accountIdentifier"
+  | "customerEmail"
+  | "server"
   | "customerPhone"
   | "paymentMethod"
   | "receipt"
@@ -105,6 +128,8 @@ export type OrderValidationErrorCode =
   | "productRequired"
   | "offerRequired"
   | "accountRequired"
+  | "serverRequired"
+  | "emailRequired"
   | "invalidEmail"
   | "idInvalidChars"
   | "idTooShort"

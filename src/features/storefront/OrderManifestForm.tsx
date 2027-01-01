@@ -24,6 +24,8 @@ import {
 } from "@/components/Icons";
 import { StatusBanner } from "@/components/StatusBanner";
 import {
+  isCodeProduct,
+  isValidEmail,
   resolvePlayerIdFormat,
   validateOrderSubmission,
   validatePlayerId,
@@ -114,6 +116,7 @@ const VALIDATION_KEY_MAP: Readonly<
   productRequired: "validation.productRequired",
   offerRequired: "validation.offerRequired",
   accountRequired: "validation.accountRequired",
+  emailRequired: "validation.emailRequired",
   invalidEmail: "validation.invalidEmail",
   idInvalidChars: "validation.idInvalidChars",
   idTooShort: "validation.idTooShort",
@@ -122,6 +125,7 @@ const VALIDATION_KEY_MAP: Readonly<
   phoneInvalid: "validation.phoneInvalid",
   paymentMethodRequired: "validation.paymentMethodRequired",
   receiptRequired: "validation.receiptRequired",
+  serverRequired: "validation.serverRequired",
   identifierBanned: "validation.identifierBanned",
 };
 
@@ -167,6 +171,8 @@ export function OrderManifestForm({
   const baseId = useId();
   const accountInputId = `${baseId}-account`;
   const accountErrorId = `${baseId}-account-error`;
+  const serverInputId = `${baseId}-server`;
+  const serverErrorId = `${baseId}-server-error`;
   const phoneInputId = `${baseId}-phone`;
   const phoneErrorId = `${baseId}-phone-error`;
   const receiptInputId = `${baseId}-receipt`;
@@ -184,6 +190,7 @@ export function OrderManifestForm({
     }
     return savedDetails.playerIds[product.id] ?? "";
   });
+  const [server, setServer] = useState<string>("");
   const [customerPhone, setCustomerPhone] = useState<string>(
     () => initialDraft.customerPhone ?? "",
   );
@@ -225,6 +232,9 @@ export function OrderManifestForm({
     fulfillmentType: FulfillmentType;
   }>({ id: product.id, fulfillmentType: product.fulfillmentType });
   const accountInputRef = useRef<HTMLInputElement | null>(null);
+  const serverInputRef = useRef<HTMLInputElement | HTMLSelectElement | null>(
+    null,
+  );
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
   const receiptInputRef = useRef<HTMLInputElement | null>(null);
   const receiptButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -248,13 +258,16 @@ export function OrderManifestForm({
         ? (savedDetails.playerIds[product.id] ?? "")
         : "";
     setAccountIdentifier(nextIdentifier);
+    setServer("");
     patchCheckoutDraft({
       productId: product.id,
       offerIndex: selectedOfferIndex,
       accountIdentifier: nextIdentifier,
     });
     setValidationErrors((prev) =>
-      prev.filter((err) => err.field !== "accountIdentifier"),
+      prev.filter(
+        (err) => err.field !== "accountIdentifier" && err.field !== "server",
+      ),
     );
   }, [product.fulfillmentType, product.id, savedDetails, selectedOfferIndex]);
 
@@ -323,7 +336,17 @@ export function OrderManifestForm({
 
   const clearFieldError = useCallback((field: OrderValidationField): void => {
     setValidationErrors((prev) =>
-      prev.filter((error) => error.field !== field && error.field !== "banned"),
+      prev.filter(
+        (error) =>
+          error.field !== field &&
+          error.field !== "banned" &&
+          // The account and email errors share one input in this form.
+          !(
+            (field === "accountIdentifier" || field === "customerEmail") &&
+            (error.field === "accountIdentifier" ||
+              error.field === "customerEmail")
+          ),
+      ),
     );
     setLaunchedWhatsappUrl(null);
   }, []);
@@ -461,6 +484,13 @@ export function OrderManifestForm({
     }
   }, []);
 
+  const hasServerOptions = (product.serverOptions?.length ?? 0) > 0;
+  const hasTypedServer = !hasServerOptions && product.serverInput === "typed";
+  const serverLabel = hasServerOptions
+    ? (product.serverOptions?.find((option) => option.value === server)
+        ?.label ?? server.trim())
+    : server.trim();
+
   const handleSubmit = useCallback(
     (event: SyntheticEvent<HTMLFormElement>): void => {
       event.preventDefault();
@@ -470,6 +500,10 @@ export function OrderManifestForm({
         product,
         offer: selectedOffer,
         accountIdentifier,
+        customerEmail: isCodeProduct(product)
+          ? accountIdentifier
+          : undefined,
+        server,
         customerPhone,
         paymentMethod: activePaymentMethod,
         receiptFileName: receiptFile?.name ?? "",
@@ -480,8 +514,13 @@ export function OrderManifestForm({
         setValidationErrors(errors);
 
         const firstError = errors[0];
-        if (firstError?.field === "accountIdentifier") {
+        if (
+          firstError?.field === "accountIdentifier" ||
+          firstError?.field === "customerEmail"
+        ) {
           accountInputRef.current?.focus();
+        } else if (firstError?.field === "server") {
+          serverInputRef.current?.focus();
         } else if (firstError?.field === "customerPhone") {
           phoneInputRef.current?.focus();
         } else if (firstError?.field === "receipt") {
@@ -506,6 +545,10 @@ export function OrderManifestForm({
         offerPrice: selectedOffer.price,
         fulfillmentType: product.fulfillmentType,
         accountIdentifier: accountIdentifier.trim(),
+        customerEmail: isCodeProduct(product)
+          ? accountIdentifier.trim()
+          : undefined,
+        server: server.trim() ? serverLabel : undefined,
         customerPhone: customerPhone.trim(),
         paymentMethodName: activePaymentMethod.name,
         paymentCurrency: payable?.currency,
@@ -532,6 +575,11 @@ export function OrderManifestForm({
         amountLabel: payableLabel ?? selectedOffer.price,
         paymentMethodName: activePaymentMethod.name,
         accountIdentifier: accountIdentifier.trim(),
+        customerEmail: isCodeProduct(product)
+          ? accountIdentifier.trim()
+          : undefined,
+        fulfillmentType: product.fulfillmentType,
+        server: server.trim() ? serverLabel : undefined,
       });
       clearCheckoutDraft();
       setLaunchedWhatsappUrl(whatsappUrl);
@@ -541,6 +589,8 @@ export function OrderManifestForm({
       product,
       selectedOffer,
       accountIdentifier,
+      server,
+      serverLabel,
       customerPhone,
       activePaymentMethod,
       receiptFile,
@@ -567,8 +617,14 @@ export function OrderManifestForm({
   }, [customerPhone, paymentMethods, product.id, selectedOfferIndex]);
 
   const accountError = validationErrors.find(
-    (item) => item.field === "accountIdentifier",
+    (item) =>
+      item.field === "accountIdentifier" || item.field === "customerEmail",
   );
+  const liveEmailInvalid =
+    isCodeProduct(product) &&
+    accountTouched &&
+    accountIdentifier.trim().length > 0 &&
+    !isValidEmail(accountIdentifier);
   const liveIdResult =
     product.fulfillmentType === "id" &&
     accountTouched &&
@@ -580,13 +636,18 @@ export function OrderManifestForm({
       : null;
   const accountErrorCode =
     accountError?.code ??
-    (liveIdResult && !liveIdResult.valid ? liveIdResult.code : null);
+    (liveEmailInvalid
+      ? "invalidEmail"
+      : liveIdResult && !liveIdResult.valid
+        ? liveIdResult.code
+        : null);
   const accountErrorParams = accountError?.params ?? liveIdResult?.params;
   const phoneErrorCode = getFieldError(validationErrors, "customerPhone");
   const receiptErrorCode = getFieldError(validationErrors, "receipt");
   const paymentErrorCode = getFieldError(validationErrors, "paymentMethod");
   const offerErrorCode = getFieldError(validationErrors, "offer");
   const bannedErrorCode = getFieldError(validationErrors, "banned");
+  const serverErrorCode = getFieldError(validationErrors, "server");
 
   const resolvedReceiptError =
     receiptUploadError ??
@@ -684,8 +745,100 @@ export function OrderManifestForm({
               {t(VALIDATION_KEY_MAP[accountErrorCode], accountErrorParams)}
             </p>
           ) : null}
-          <IdNotice />
+          <IdNotice fulfillmentType={product.fulfillmentType} />
         </div>
+
+        {hasServerOptions || hasTypedServer ? (
+          <div className="sf-field">
+            <label htmlFor={serverInputId} className="sf-field__label">
+              <span className="sf-field__label-main">
+                <UserIdIcon size={15} className="sf-field__label-icon" />
+                <span>
+                  {t(
+                    hasServerOptions
+                      ? "order.serverLabel"
+                      : "order.serverTypedLabel",
+                  )}
+                </span>
+              </span>
+              <span className="sf-field__req">{t("order.requiredField")}</span>
+            </label>
+            {hasServerOptions ? (
+              <span className="sf-select-wrap">
+                <select
+                  ref={(element) => {
+                    serverInputRef.current = element;
+                  }}
+                  id={serverInputId}
+                  name="server"
+                  required
+                  aria-required="true"
+                  value={server}
+                  aria-invalid={serverErrorCode !== null}
+                  aria-describedby={serverErrorCode ? serverErrorId : undefined}
+                  className={
+                    serverErrorCode
+                      ? "sf-input sf-select sf-input--error"
+                      : "sf-input sf-select"
+                  }
+                  onChange={(event) => {
+                    setServer(event.target.value);
+                    clearFieldError("server");
+                  }}
+                >
+                  <option value="">{t("order.serverPlaceholder")}</option>
+                  {product.serverOptions?.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            ) : (
+              <>
+                <input
+                  ref={(element) => {
+                    serverInputRef.current = element;
+                  }}
+                  id={serverInputId}
+                  name="server"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  required
+                  aria-required="true"
+                  dir={server.length > 0 ? "ltr" : undefined}
+                  value={server}
+                  placeholder={t("order.serverTypedPlaceholder")}
+                  aria-invalid={serverErrorCode !== null}
+                  aria-describedby={
+                    serverErrorCode ? serverErrorId : `${serverInputId}-hint`
+                  }
+                  className={
+                    serverErrorCode
+                      ? "sf-input sf-input--error tabular-nums"
+                      : "sf-input tabular-nums"
+                  }
+                  onBlur={() => {
+                    setServer((prev) => prev.trim());
+                  }}
+                  onChange={(event) => {
+                    setServer(event.target.value);
+                    clearFieldError("server");
+                  }}
+                />
+                <p id={`${serverInputId}-hint`} className="sf-field__hint">
+                  {t("order.serverTypedHint")}
+                </p>
+              </>
+            )}
+            {serverErrorCode ? (
+              <p id={serverErrorId} className="sf-field__error" role="alert">
+                {t(VALIDATION_KEY_MAP[serverErrorCode])}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="sf-field">
           <label htmlFor={phoneInputId} className="sf-field__label">

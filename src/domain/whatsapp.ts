@@ -37,13 +37,30 @@ function payableLine(order: OrderSubmission): string {
 
 export function formatOrderMessage(order: OrderSubmission): string {
   const accountLabel = FULFILLMENT_LABELS[order.fulfillmentType];
+  const isEmailCode = order.fulfillmentType === "email";
+  const deliveryEmail = (
+    order.customerEmail ?? (isEmailCode ? order.accountIdentifier : "")
+  ).trim();
   const lines = [
     "akatsuki-Store Order",
     `Product: ${order.productName.trim()}`,
     `Offer: ${order.offerLabel.trim()}`,
     `Price: ${order.offerPrice.trim()}`,
     payableLine(order),
-    `${accountLabel}: ${order.accountIdentifier.trim()}`,
+    ...(isEmailCode
+      ? [
+          "Delivery: Code by email",
+          `Email: ${deliveryEmail}`,
+        ]
+      : [
+          `${accountLabel}: ${order.accountIdentifier.trim()}`,
+          ...(deliveryEmail.length > 0
+            ? [`Email: ${deliveryEmail}`]
+            : []),
+        ]),
+    ...(order.server && order.server.trim().length > 0
+      ? [`Server: ${order.server.trim()}`]
+      : []),
     `Phone: ${order.customerPhone.trim()}`,
     `Payment Method: ${order.paymentMethodName.trim()}`,
     `Receipt: ${order.receiptFileName.trim()} (attached in chat)`,

@@ -1,10 +1,16 @@
 import { useState, type ReactElement } from "react";
 import { ArrowLeftIcon, CheckIcon, HeartIcon, ShareIcon } from "@/components/Icons";
-import { isProductAvailable, sanitizeAssetUrl } from "@/domain/catalog";
+import {
+  getProductSection,
+  isCodeProduct,
+  isProductAvailable,
+  sanitizeAssetUrl,
+} from "@/domain/catalog";
 import type { FulfillmentType, Offer, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { shareProductLink } from "./customerActivity";
+import { DeliveryBadge } from "./DeliveryBadge";
 import { IdNotice } from "./IdNotice";
 import { PackDropGrid } from "./PackDropGrid";
 import { isLatinLeading } from "./storefrontUtils";
@@ -52,7 +58,29 @@ export function GameDropView({
 
   const safeBackdropUrl = backdropUrl ? sanitizeAssetUrl(backdropUrl) : "";
   const safeCoverUrl = sanitizeAssetUrl(product.imageUrl);
-  const deliveryLabel = t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType]);
+  const fulfillmentLabel = t(FULFILLMENT_LABEL_KEYS[product.fulfillmentType]);
+  const codeProduct = isCodeProduct(product);
+  // Quick-switch strip stays light with a large catalog: same section
+  // first, capped, with the current product always included.
+  const stripProducts = (() => {
+    const section = getProductSection(product);
+    const sameSection = products.filter(
+      (item) => getProductSection(item) === section,
+    );
+    const pool = sameSection.length > 1 ? sameSection : products;
+    if (pool.length <= 24) {
+      return pool;
+    }
+    const currentIndex = Math.max(
+      0,
+      pool.findIndex((item) => item.id === product.id),
+    );
+    const start = Math.min(
+      Math.max(0, currentIndex - 11),
+      pool.length - 24,
+    );
+    return pool.slice(start, start + 24);
+  })();
   const isTitleLatin = isLatinLeading(product.name);
   const isPublisherLatin = isLatinLeading(product.publisher);
 
@@ -191,16 +219,21 @@ export function GameDropView({
                   product.publisher
                 )}
               </span>
-              <span className="sf-game-meta__chip sf-game-meta__chip--accent">
-                {deliveryLabel}
-              </span>
+              <DeliveryBadge
+                product={product}
+                full
+                className="sf-game-meta__chip sf-game-meta__chip--accent"
+              />
+              {!codeProduct ? (
+                <span className="sf-game-meta__chip">{fulfillmentLabel}</span>
+              ) : null}
             </p>
           </div>
         </div>
 
-        {products.length > 1 ? (
+        {stripProducts.length > 1 ? (
           <nav className="sf-game-strip" aria-label={t("nav.gameSelector")}>
-            {products.map((item) => {
+            {stripProducts.map((item) => {
               const isSelected = item.id === product.id;
               const safeThumb = sanitizeAssetUrl(item.imageUrl);
               const isTileNameLatin = isLatinLeading(item.name);
@@ -300,7 +333,7 @@ export function GameDropView({
           onSelectOffer={onSelectOffer}
         />
 
-        <IdNotice />
+        <IdNotice fulfillmentType={product.fulfillmentType} />
 
         <div className="sf-game-action">
           <button

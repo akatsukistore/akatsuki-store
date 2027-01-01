@@ -1,3 +1,5 @@
+import type { FulfillmentType } from "@/domain/types";
+
 export const FAVORITES_STORAGE_KEY = "aks_favorites";
 export const RECENT_STORAGE_KEY = "aks_recent_products";
 export const ORDERS_STORAGE_KEY = "aks_order_history";
@@ -14,6 +16,10 @@ export interface SavedOrder {
   amountLabel: string;
   paymentMethodName: string;
   accountIdentifier: string;
+  /** Delivery email for code-by-email orders. */
+  customerEmail?: string | undefined;
+  fulfillmentType?: FulfillmentType | undefined;
+  server?: string | undefined;
   createdAt: string;
 }
 
@@ -103,6 +109,13 @@ function isSavedOrder(value: unknown): value is SavedOrder {
     typeof record.amountLabel === "string" &&
     typeof record.paymentMethodName === "string" &&
     typeof record.accountIdentifier === "string" &&
+    (record.customerEmail === undefined ||
+      typeof record.customerEmail === "string") &&
+    (record.fulfillmentType === undefined ||
+      record.fulfillmentType === "id" ||
+      record.fulfillmentType === "user" ||
+      record.fulfillmentType === "email") &&
+    (record.server === undefined || typeof record.server === "string") &&
     typeof record.createdAt === "string" &&
     !Number.isNaN(Date.parse(record.createdAt))
   );

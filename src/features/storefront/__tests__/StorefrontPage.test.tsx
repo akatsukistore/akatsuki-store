@@ -513,8 +513,31 @@ describe("StorefrontPage 3-view distilled flow", () => {
     if (!desktopCatNav) {
       throw new Error("Expected category navigation");
     }
+    // Delivery chips carry counts and filter code-by-email products.
+    const deliveryGroup = screen.getByRole("group", {
+      name: "Delivery method",
+    });
     await user.click(
-      within(desktopCatNav).getByRole("button", { name: "Gift Cards" }),
+      within(deliveryGroup).getByRole("button", {
+        name: /Codes by email 1/,
+      }),
+    );
+    expect(
+      screen.getByRole("button", { name: /PSN Gift Card Sony/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /Free Fire Garena/i }),
+    ).not.toBeInTheDocument();
+    await user.click(
+      within(deliveryGroup).getByRole("button", { name: /All 5/ }),
+    );
+
+    // Section tabs carry product counts.
+    expect(
+      within(desktopCatNav).getByRole("button", { name: /All 5/ }),
+    ).toBeInTheDocument();
+    await user.click(
+      within(desktopCatNav).getByRole("button", { name: /Cards & Codes 1/ }),
     );
 
     expect(
@@ -529,6 +552,15 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(
       screen.queryByRole("navigation", { name: /Filter by category/i }),
     ).not.toBeInTheDocument();
+    // Code products show the email delivery note, never the ID guide.
+    expect(
+      screen.getAllByText(
+        "The code is sent directly to your email after payment is confirmed.",
+      ).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.queryByText(/How to find your ID/i),
+    ).not.toBeInTheDocument();
 
     await user.click(
       screen.getByRole("button", { name: /Continue to Checkout/i }),
@@ -536,6 +568,14 @@ describe("StorefrontPage 3-view distilled flow", () => {
 
     const emailInput = screen.getByLabelText(/Delivery Email/i);
     expect(emailInput).toHaveAttribute("type", "email");
+    expect(emailInput).toBeRequired();
+    expect(screen.queryByLabelText(/Player ID/i)).not.toBeInTheDocument();
+    // Invalid email is flagged live after blur.
+    await user.type(emailInput, "not-an-email");
+    await user.tab();
+    expect(
+      await screen.findByText("Please enter a valid email address."),
+    ).toBeInTheDocument();
   });
 
   it("shows local draft notice, navigates home on brand tap, and opens admin on 5 rapid brand taps", async () => {
@@ -741,16 +781,16 @@ describe("StorefrontPage 3-view distilled flow", () => {
       name: /Filter by category/i,
     });
     expect(
-      within(sectionNav).getByRole("button", { name: "All" }),
+      within(sectionNav).getByRole("button", { name: /All 4/ }),
     ).toBeInTheDocument();
     expect(
-      within(sectionNav).getByRole("button", { name: "Games" }),
+      within(sectionNav).getByRole("button", { name: /Games 4/ }),
     ).toBeInTheDocument();
     expect(
-      within(sectionNav).getByRole("button", { name: "Live Apps" }),
+      within(sectionNav).getByRole("button", { name: /Live Apps 0/ }),
     ).toBeInTheDocument();
     expect(
-      within(sectionNav).getByRole("button", { name: "Gift Cards" }),
+      within(sectionNav).getByRole("button", { name: /Cards & Codes 0/ }),
     ).toBeInTheDocument();
     // Floating WhatsApp support button is present on the storefront
     expect(

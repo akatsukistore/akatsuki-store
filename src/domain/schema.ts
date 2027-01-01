@@ -49,6 +49,11 @@ export const localizedTextSchema = z.object({
   fr: z.string().trim().max(2000).default(""),
 });
 
+export const serverOptionSchema = z.object({
+  value: z.string().trim().min(1, "Server value is required").max(80),
+  label: z.string().trim().min(1, "Server label is required").max(80),
+});
+
 export const productSchema = z.object({
   id: z.string().trim().min(1, "Product ID is required"),
   name: z.string().trim().min(1, "Product name is required"),
@@ -64,6 +69,8 @@ export const productSchema = z.object({
     .default([]),
   description: localizedTextSchema.optional(),
   howTo: localizedTextSchema.optional(),
+  serverOptions: z.array(serverOptionSchema).min(1).max(30).optional(),
+  serverInput: z.literal("typed").optional(),
   imageUrl: safeAssetUrlSchema,
   offers: z.array(offerSchema).min(1, "Product must include at least one offer"),
 });

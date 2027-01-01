@@ -113,6 +113,105 @@ function ProductAliasesInput({
   );
 }
 
+interface ProductServerFieldInputProps {
+  productIndex: number;
+  product: Product;
+  onChange: (patch: Pick<Product, "serverOptions" | "serverInput">) => void;
+}
+
+function ProductServerFieldInput({
+  productIndex,
+  product,
+  onChange,
+}: ProductServerFieldInputProps): ReactElement {
+  const { t } = useI18n();
+  const mode =
+    (product.serverOptions?.length ?? 0) > 0
+      ? "options"
+      : product.serverInput === "typed"
+        ? "typed"
+        : "none";
+  const [text, setText] = useState<string>(() =>
+    (product.serverOptions ?? [])
+      .map((option) =>
+        option.value === option.label
+          ? option.value
+          : `${option.value} | ${option.label}`,
+      )
+      .join("\n"),
+  );
+  return (
+    <div className="admin-field">
+      <label
+        htmlFor={`product-server-mode-${productIndex}`}
+        className="admin-field__label"
+      >
+        {t("admin.catalog.serverMode")}
+      </label>
+      <span className="admin-select-wrap">
+        <select
+          id={`product-server-mode-${productIndex}`}
+          className="admin-select"
+          value={mode}
+          onChange={(event) => {
+            const next = event.target.value;
+            if (next === "typed") {
+              onChange({ serverOptions: undefined, serverInput: "typed" });
+            } else if (next === "options") {
+              onChange({
+                serverOptions:
+                  product.serverOptions && product.serverOptions.length > 0
+                    ? product.serverOptions
+                    : [{ value: "Asia", label: "Asia" }],
+                serverInput: undefined,
+              });
+            } else {
+              onChange({ serverOptions: undefined, serverInput: undefined });
+            }
+          }}
+        >
+          <option value="none">{t("admin.catalog.serverModeNone")}</option>
+          <option value="typed">{t("admin.catalog.serverModeTyped")}</option>
+          <option value="options">
+            {t("admin.catalog.serverModeOptions")}
+          </option>
+        </select>
+        <ChevronDownIcon size={16} className="admin-select-wrap__icon" />
+      </span>
+      {mode === "options" ? (
+        <>
+          <textarea
+            className="admin-input"
+            rows={4}
+            aria-label={t("admin.catalog.serverModeOptions")}
+            value={text}
+            onChange={(event) => {
+              const nextText = event.target.value;
+              setText(nextText);
+              const options = nextText
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0)
+                .slice(0, 30)
+                .map((line) => {
+                  const [value, label] = line.split("|").map((s) => s.trim());
+                  return { value: value ?? line, label: label || value || line };
+                });
+              onChange({
+                serverOptions: options.length > 0 ? options : undefined,
+                serverInput: undefined,
+              });
+            }}
+          />
+          <span className="admin-field__hint">
+            {t("admin.catalog.serverOptionsHint")}
+          </span>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 export function ProductCatalogEditor({
   products,
   onChange,
@@ -609,6 +708,20 @@ export function ProductCatalogEditor({
                           updateProductAt(productIndex, (current) => ({
                             ...current,
                             aliases,
+                          }));
+                        }}
+                      />
+                    </div>
+
+                    <div className="admin-form-grid">
+                      <ProductServerFieldInput
+                        key={`server-${productKey}`}
+                        productIndex={productIndex}
+                        product={product}
+                        onChange={(patch) => {
+                          updateProductAt(productIndex, (current) => ({
+                            ...current,
+                            ...patch,
                           }));
                         }}
                       />

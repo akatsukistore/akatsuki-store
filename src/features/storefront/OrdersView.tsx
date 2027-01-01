@@ -39,12 +39,31 @@ export function OrdersView({
       { dateStyle: "medium", timeStyle: "short" },
     ).format(new Date(iso));
 
+  const orderEmail = (order: SavedOrder): string | null => {
+    if (order.customerEmail && order.customerEmail.trim().length > 0) {
+      return order.customerEmail.trim();
+    }
+    // Orders saved before customerEmail existed: the account identifier
+    // of an email-fulfillment product is the delivery email.
+    const product = products.find((item) => item.id === order.productId);
+    if (order.fulfillmentType === "email" || product?.fulfillmentType === "email") {
+      return order.accountIdentifier;
+    }
+    return null;
+  };
+
   const handleCopy = async (order: SavedOrder): Promise<void> => {
+    const email = orderEmail(order);
     const details = [
       `${order.productName} — ${order.offerLabel}`,
       `${t("orders.amount")}: ${order.amountLabel}`,
       `${t("orders.payment")}: ${order.paymentMethodName}`,
-      `${t("orders.account")}: ${order.accountIdentifier}`,
+      email
+        ? `${t("orders.email")}: ${email}`
+        : `${t("orders.account")}: ${order.accountIdentifier}`,
+      ...(order.server
+        ? [`${t("orders.server")}: ${order.server}`]
+        : []),
       formatDate(order.createdAt),
     ].join("\n");
     try {
@@ -120,6 +139,7 @@ export function OrdersView({
                         width={52}
                         height={52}
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <span
@@ -152,10 +172,20 @@ export function OrdersView({
                           {order.paymentMethodName}
                         </span>
                         {" · "}
-                        {t("orders.account")}:{" "}
+                        {orderEmail(order)
+                          ? t("orders.email")
+                          : t("orders.account")}
+                        :{" "}
                         <span className="ltr-value tabular-nums">
-                          {order.accountIdentifier}
+                          {orderEmail(order) ?? order.accountIdentifier}
                         </span>
+                        {order.server ? (
+                          <>
+                            {" · "}
+                            {t("orders.server")}:{" "}
+                            <span className="ltr-value">{order.server}</span>
+                          </>
+                        ) : null}
                       </p>
                     </div>
                     <strong className="sf-order-card__amount ltr-value tabular-nums">

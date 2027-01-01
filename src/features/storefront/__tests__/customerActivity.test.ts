@@ -92,6 +92,36 @@ describe("saved orders", () => {
     expect(readSavedOrders()).toEqual([]);
   });
 
+  it("persists the delivery email for code-by-email orders", () => {
+    const now = new Date("2026-12-26T18:00:00.000Z");
+    const orders = addSavedOrder(
+      [],
+      {
+        ...ORDER_INPUT,
+        productId: "psn-card",
+        productName: "PSN Gift Card",
+        accountIdentifier: "buyer@example.dz",
+        customerEmail: "buyer@example.dz",
+        fulfillmentType: "email",
+      },
+      now,
+    );
+    expect(readSavedOrders()).toEqual(orders);
+    expect(readSavedOrders()[0]?.customerEmail).toBe("buyer@example.dz");
+    expect(readSavedOrders()[0]?.fulfillmentType).toBe("email");
+
+    // Entries with a malformed email/fulfillment field are dropped.
+    window.localStorage.setItem(
+      ORDERS_STORAGE_KEY,
+      JSON.stringify([
+        { ...orders[0], id: "bad-email", customerEmail: 42 },
+        { ...orders[0], id: "bad-type", fulfillmentType: "pigeon" },
+        orders[0],
+      ]),
+    );
+    expect(readSavedOrders()).toEqual([orders[0]]);
+  });
+
   it("caps history and drops invalid entries", () => {
     let orders: SavedOrder[] = [];
     for (let index = 0; index < MAX_SAVED_ORDERS + 5; index += 1) {

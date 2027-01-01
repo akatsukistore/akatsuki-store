@@ -56,7 +56,28 @@ describe("whatsapp", () => {
       fulfillmentType: "email",
       accountIdentifier: "gamer@example.com",
     });
+    expect(emailMessage).toContain("Delivery: Code by email");
     expect(emailMessage).toContain("Email: gamer@example.com");
+    expect(emailMessage).not.toContain("Player ID:");
+  });
+
+  it("prefers the explicit customer email for code orders", () => {
+    const message = formatOrderMessage({
+      ...baseOrder,
+      fulfillmentType: "email",
+      accountIdentifier: "gamer@example.com",
+      customerEmail: "buyer@example.dz",
+    });
+    expect(message).toContain("Email: buyer@example.dz");
+    expect(message).not.toContain("gamer@example.com");
+
+    const directWithEmail = formatOrderMessage({
+      ...baseOrder,
+      customerEmail: "buyer@example.dz",
+    });
+    expect(directWithEmail).toContain("Player ID: 5123456789");
+    expect(directWithEmail).toContain("Email: buyer@example.dz");
+    expect(formatOrderMessage(baseOrder)).not.toContain("Email:");
   });
 
   it("includes the USD payable amount, DZD equivalent and rate for crypto payments", () => {
@@ -78,5 +99,12 @@ describe("whatsapp", () => {
     expect(url.startsWith("https://wa.me/213658613828?text=")).toBe(true);
     const decoded = decodeURIComponent(url.split("?text=")[1] ?? "");
     expect(decoded).toBe(formatOrderMessage(baseOrder));
+  });
+
+  it("includes the server line only when a server was chosen", () => {
+    expect(formatOrderMessage({ ...baseOrder, server: "Europe" })).toContain(
+      "Server: Europe",
+    );
+    expect(formatOrderMessage(baseOrder)).not.toContain("Server:");
   });
 });

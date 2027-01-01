@@ -1,6 +1,6 @@
 import { useRef, type KeyboardEvent, type ReactElement } from "react";
-import { CheckIcon } from "@/components/Icons";
-import { getOfferDiscountPercent } from "@/domain/catalog";
+import { CheckIcon, MailIcon } from "@/components/Icons";
+import { getOfferDiscountPercent, isCodeProduct } from "@/domain/catalog";
 import type { Offer, Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import { getNextRadioIndex, isLatinLeading } from "./storefrontUtils";
@@ -81,6 +81,13 @@ export function PackDropGrid({
           {t("catalog.offersCount", { count: product.offers.length })}
         </span>
       </div>
+
+      {isCodeProduct(product) ? (
+        <p className="sf-pack-code-note" role="note">
+          <MailIcon size={16} />
+          <span>{t("game.codeDeliveryNote")}</span>
+        </p>
+      ) : null}
 
       <div
         className="sf-pack-grid"

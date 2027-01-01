@@ -110,6 +110,33 @@ describe("productMatchesSearch", () => {
     expect(productMatchesSearch(tiktok, "tiktok")).toBe(true);
   });
 
+  it("matches region words already in product names", () => {
+    const steamUs: SearchableProduct = {
+      id: "steam-wallet-us",
+      name: "Steam Wallet US",
+      publisher: "Valve",
+      aliases: ["ستيم أمريكا"],
+    };
+    const steamEu: SearchableProduct = {
+      id: "steam-wallet-eu",
+      name: "Steam Wallet EU",
+      publisher: "Valve",
+    };
+    const bonus: SearchableProduct = {
+      id: "bonus-pack",
+      name: "Bonus Pack",
+      publisher: "Studio",
+    };
+    expect(productMatchesSearch(steamUs, "steam us")).toBe(true);
+    expect(productMatchesSearch(steamUs, "us")).toBe(true);
+    expect(productMatchesSearch(steamUs, "ستيم")).toBe(true);
+    expect(productMatchesSearch(steamEu, "steam us")).toBe(false);
+    expect(productMatchesSearch(steamEu, "eu")).toBe(true);
+    // Short region codes must start a word: "us" is inside "bonus".
+    expect(productMatchesSearch(bonus, "us")).toBe(false);
+    expect(productMatchesSearch(bonus, "bon")).toBe(true);
+  });
+
   it("does not match unrelated products and matches empty queries", () => {
     expect(productMatchesSearch(FREE_FIRE, "بوبجي")).toBe(false);
     expect(productMatchesSearch(SUGO, "ff")).toBe(false);

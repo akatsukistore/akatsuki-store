@@ -99,7 +99,10 @@ export function productMatchesSearch(
   const normalizedFields = fields.map(normalizeSearchText);
   const compactQuery = normalizedQuery.replace(/ /g, "");
 
+  // Very short queries (region codes, "ff") go through word-prefix token
+  // matching below only, so "us" does not match inside "bonus".
   if (
+    compactQuery.length >= 3 &&
     normalizedFields.some(
       (field) =>
         field.includes(normalizedQuery) ||
@@ -110,12 +113,19 @@ export function productMatchesSearch(
   }
 
   // Token matching: every query word must appear somewhere across fields,
-  // so "لودو يلا" and "fire garena" still match.
-  const combined = normalizedFields.join(" ");
-  const combinedCompact = combined.replace(/ /g, "");
+  // so "لودو يلا", "fire garena" and region words already in product
+  // names ("steam us", "psn eu") still match. Short tokens (region codes
+  // like "us"/"eu") must start a word, so "us" does not match "bonus";
+  // longer tokens may also match inside the compacted fields.
+  const words = normalizedFields.flatMap((field) =>
+    field.split(" ").filter((word) => word.length > 0),
+  );
+  const combinedCompact = normalizedFields.join("").replace(/ /g, "");
   return normalizedQuery
     .split(" ")
     .every(
-      (token) => combined.includes(token) || combinedCompact.includes(token),
+      (token) =>
+        words.some((word) => word.startsWith(token)) ||
+        (token.length >= 4 && combinedCompact.includes(token)),
     );
 }

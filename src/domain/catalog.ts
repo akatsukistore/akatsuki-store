@@ -2,6 +2,9 @@ import { extractDigits, isOrderBanned } from "./banCheck";
 import {
   DEFAULT_PLAYER_ID_FORMAT,
   type CategoryFilter,
+  type DeliveryFilter,
+  type DeliveryType,
+  type FulfillmentType,
   type Offer,
   type OrderValidationError,
   type OrderValidationErrorCode,
@@ -37,10 +40,140 @@ export function groupProductsBySection(
   })).filter((group) => group.products.length > 0);
 }
 
+/**
+ * Delivery type derived from fulfillmentType: email products are codes
+ * sent to the customer's email; id/user products are direct top-ups.
+ */
+export function getDeliveryType(
+  product: Pick<Product, "fulfillmentType"> | FulfillmentType,
+): DeliveryType {
+  const fulfillmentType =
+    typeof product === "string" ? product : product.fulfillmentType;
+  return fulfillmentType === "email" ? "email-code" : "direct";
+}
+
+export function isCodeProduct(
+  product: Pick<Product, "fulfillmentType">,
+): boolean {
+  return getDeliveryType(product) === "email-code";
+}
+
+export function filterProductsByDelivery(
+  products: readonly Product[],
+  delivery: DeliveryFilter,
+): Product[] {
+  if (delivery === "all") {
+    return [...products];
+  }
+  return products.filter(
+    (product) => getDeliveryType(product) === delivery,
+  );
+}
+
+export function countProductsBySection(
+  products: readonly Product[],
+): Record<CategoryFilter, number> {
+  const counts: Record<CategoryFilter, number> = {
+    all: products.length,
+    games: 0,
+    live: 0,
+    cards: 0,
+  };
+  for (const product of products) {
+    counts[getProductSection(product)] += 1;
+  }
+  return counts;
+}
+
+export function countProductsByDelivery(
+  products: readonly Product[],
+): Record<DeliveryFilter, number> {
+  const counts: Record<DeliveryFilter, number> = {
+    all: products.length,
+    direct: 0,
+    "email-code": 0,
+  };
+  for (const product of products) {
+    counts[getDeliveryType(product)] += 1;
+  }
+  return counts;
+}
+
+/** Products rendered per "show more" step on the catalog home. */
+export const CATALOG_PAGE_SIZE = 48;
+
+/**
+ * First `visibleCount` products for the catalog grid, round-robin across
+ * sections so the "all" view shows games, live apps and cards from the
+ * first page instead of one long section. Within a section the incoming
+ * (sorted) order is preserved.
+ */
+export function getVisibleCatalogProducts(
+  products: readonly Product[],
+  visibleCount: number,
+): Product[] {
+  if (visibleCount >= products.length) {
+    return [...products];
+  }
+  const groups = groupProductsBySection(products);
+  if (groups.length <= 1) {
+    return products.slice(0, Math.max(0, visibleCount));
+  }
+  const visible: Product[] = [];
+  const queues = groups.map((group) => [...group.products]);
+  while (visible.length < visibleCount) {
+    let progressed = false;
+    for (const queue of queues) {
+      if (visible.length >= visibleCount) break;
+      const next = queue.shift();
+      if (next) {
+        visible.push(next);
+        progressed = true;
+      }
+    }
+    if (!progressed) break;
+  }
+  return visible;
+}
+
 const SAFE_DATA_IMAGE_PATTERN =
   /^data:image\/(png|jpeg|jpg|webp|gif|avif);base64,[A-Za-z0-9+/=]+$/i;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/**
+ * Practical email check for code delivery: one @, a dotted domain with a
+ * real TLD, no spaces or leading/trailing/consecutive dots in the local
+ * part. Deliberately stricter than "contains @ and a dot" so typos like
+ * "name@gmail" or "name@.com" are caught before the code is sent.
+ */
+export function isValidEmail(rawValue: string): boolean {
+  const value = rawValue.trim();
+  if (value.length === 0 || value.length > 254 || /\s/.test(value)) {
+    return false;
+  }
+  const parts = value.split("@");
+  if (parts.length !== 2) {
+    return false;
+  }
+  const [local, domain] = parts as [string, string];
+  if (
+    local.length === 0 ||
+    local.length > 64 ||
+    local.startsWith(".") ||
+    local.endsWith(".") ||
+    local.includes("..")
+  ) {
+    return false;
+  }
+  const labels = domain.split(".");
+  if (labels.length < 2) {
+    return false;
+  }
+  return labels.every(
+    (label, index) =>
+      /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label) &&
+      (index < labels.length - 1 || /^[A-Za-z]{2,}$/.test(label)),
+  );
+}
 
 const MIN_PHONE_DIGITS = 9;
 
@@ -48,6 +181,12 @@ export interface OrderValidationInput {
   product: Product | null;
   offer: Offer | null;
   accountIdentifier: string;
+  /**
+   * Delivery email for code-by-email products. When omitted, the
+   * accountIdentifier is treated as the email (legacy callers).
+   */
+  customerEmail?: string | undefined;
+  server?: string | undefined;
   customerPhone: string;
   paymentMethod: PaymentMethod | null;
   receiptFileName: string;
@@ -182,13 +321,20 @@ export function validateOrderSubmission(
     errors.push({ field: "offer", code: "offerRequired" });
   }
 
-  if (trimmedAccount.length === 0) {
+  const isEmailProduct =
+    input.product !== null && isCodeProduct(input.product);
+  const trimmedEmail = (input.customerEmail ?? trimmedAccount).trim();
+
+  if (isEmailProduct) {
+    // Code products never require a player ID: the delivery email is
+    // the only account detail.
+    if (trimmedEmail.length === 0) {
+      errors.push({ field: "customerEmail", code: "emailRequired" });
+    } else if (!isValidEmail(trimmedEmail)) {
+      errors.push({ field: "customerEmail", code: "invalidEmail" });
+    }
+  } else if (trimmedAccount.length === 0) {
     errors.push({ field: "accountIdentifier", code: "accountRequired" });
-  } else if (
-    input.product?.fulfillmentType === "email" &&
-    !EMAIL_PATTERN.test(trimmedAccount)
-  ) {
-    errors.push({ field: "accountIdentifier", code: "invalidEmail" });
   } else if (input.product?.fulfillmentType === "id") {
     const result = validatePlayerId(
       trimmedAccount,
@@ -201,6 +347,22 @@ export function validateOrderSubmission(
         params: result.params,
       });
     }
+  }
+
+  const needsServer =
+    input.product !== null &&
+    ((input.product.serverOptions?.length ?? 0) > 0 ||
+      input.product.serverInput === "typed");
+  if (needsServer && (input.server ?? "").trim().length === 0) {
+    errors.push({ field: "server", code: "serverRequired" });
+  } else if (
+    needsServer &&
+    (input.product?.serverOptions?.length ?? 0) > 0 &&
+    !input.product?.serverOptions?.some(
+      (option) => option.value === (input.server ?? "").trim(),
+    )
+  ) {
+    errors.push({ field: "server", code: "serverRequired" });
   }
 
   if (trimmedPhone.length === 0) {
@@ -218,7 +380,11 @@ export function validateOrderSubmission(
   }
 
   if (
-    isOrderBanned(trimmedAccount, trimmedPhone, input.bannedIdentifiers)
+    isOrderBanned(
+      isEmailProduct ? trimmedEmail : trimmedAccount,
+      trimmedPhone,
+      input.bannedIdentifiers,
+    )
   ) {
     errors.push({ field: "banned", code: "identifierBanned" });
   }

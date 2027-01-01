@@ -28,6 +28,10 @@ export function cloneStoreData(data: StoreData): StoreData {
       description: product.description ? { ...product.description } : undefined,
       howTo: product.howTo ? { ...product.howTo } : undefined,
       idFormat: product.idFormat ? { ...product.idFormat } : undefined,
+      serverOptions: product.serverOptions
+        ? product.serverOptions.map((option) => ({ ...option }))
+        : undefined,
+      serverInput: product.serverInput,
       offers: product.offers.map((offer) => ({ ...offer })),
     })),
     paymentMethods: data.paymentMethods.map((method) => ({ ...method })),

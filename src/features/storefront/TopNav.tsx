@@ -17,6 +17,7 @@ export interface TopNavProps {
   storeName: string;
   logoUrl: string;
   categories: readonly CategoryFilter[];
+  categoryCounts?: Readonly<Record<CategoryFilter, number>> | undefined;
   activeCategory: CategoryFilter;
   showCategoryFilter: boolean;
   searchQuery: string;
@@ -55,6 +56,7 @@ export function TopNav({
   storeName,
   logoUrl,
   categories,
+  categoryCounts,
   activeCategory,
   showCategoryFilter,
   searchQuery,
@@ -158,6 +160,8 @@ export function TopNav({
                             className="sf-search-suggestion__img"
                             width={36}
                             height={36}
+                            loading="lazy"
+                            decoding="async"
                           />
                         ) : null}
                         <span className="sf-search-suggestion__name ltr-value">
@@ -281,7 +285,12 @@ export function TopNav({
                   onSelectCategory(category);
                 }}
               >
-                {t(CATEGORY_LABEL_KEYS[category])}
+                <span>{t(CATEGORY_LABEL_KEYS[category])}</span>
+                {categoryCounts ? (
+                  <span className="sf-cat-tab__count tabular-nums">
+                    {categoryCounts[category]}
+                  </span>
+                ) : null}
               </button>
             );
           })}

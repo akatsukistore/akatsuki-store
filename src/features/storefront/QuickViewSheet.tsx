@@ -6,12 +6,14 @@ import {
 import {
   CheckIcon,
   CloseIcon,
+  MailIcon,
   ShieldCheckIcon,
   ZapIcon,
 } from "@/components/Icons";
 import {
   extractNumericPrice,
   getOfferDiscountPercent,
+  isCodeProduct,
   isProductAvailable,
   sanitizeAssetUrl,
 } from "@/domain/catalog";
@@ -21,6 +23,7 @@ import {
 } from "@/domain/quickView";
 import type { Product } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
+import { DeliveryBadge } from "./DeliveryBadge";
 
 export interface QuickViewSheetProps {
   product: Product;
@@ -99,6 +102,8 @@ export function QuickViewSheet({
               className="sf-quickview__icon"
               width={56}
               height={56}
+              loading="lazy"
+              decoding="async"
             />
           ) : null}
           <div className="sf-quickview__titles">
@@ -109,6 +114,7 @@ export function QuickViewSheet({
             <p className="sf-quickview__publisher">
               <span className="ltr-value">{product.publisher}</span>
             </p>
+            <DeliveryBadge product={product} />
           </div>
           <button
             type="button"
@@ -189,10 +195,17 @@ export function QuickViewSheet({
           })}
         </div>
 
-        <p className="sf-quickview__notice">
-          <ShieldCheckIcon size={15} />
-          <span>{t("quickView.checkId")}</span>
-        </p>
+        {isCodeProduct(product) ? (
+          <p className="sf-quickview__notice sf-quickview__notice--code">
+            <MailIcon size={15} />
+            <span>{t("game.codeDeliveryNote")}</span>
+          </p>
+        ) : (
+          <p className="sf-quickview__notice">
+            <ShieldCheckIcon size={15} />
+            <span>{t("quickView.checkId")}</span>
+          </p>
+        )}
 
         <div className="sf-quickview__bar">
           <div className="sf-quickview__total">

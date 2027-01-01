@@ -16,14 +16,22 @@ import {
 import { StatusBanner } from "@/components/StatusBanner";
 import { useStoreData } from "@/context/StoreDataContext";
 import {
+  countProductsByDelivery,
+  countProductsBySection,
   filterProductsByCategory,
+  filterProductsByDelivery,
   getAvailableCategories,
   isProductAvailable,
   sortProducts,
   type ProductSort,
 } from "@/domain/catalog";
 import { productMatchesSearch } from "@/domain/search";
-import type { CategoryFilter, Offer, PaymentMethod } from "@/domain/types";
+import type {
+  CategoryFilter,
+  DeliveryFilter,
+  Offer,
+  PaymentMethod,
+} from "@/domain/types";
 import {
   buildWhatsAppGreetingUrl,
   normalizeWhatsAppNumber,
@@ -411,6 +419,7 @@ export function StorefrontPage({
   } = useStoreData();
 
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
+  const [deliveryFilter, setDeliveryFilter] = useState<DeliveryFilter>("all");
   const [favoriteIds, setFavoriteIds] = useState<string[]>(readFavoriteIds);
   const [recentIds, setRecentIds] = useState<string[]>(readRecentIds);
   const [savedOrders, setSavedOrders] =
@@ -451,16 +460,33 @@ export function StorefrontPage({
     ? activeCategory
     : "all";
 
-  const filteredProducts = useMemo(() => {
+  // Delivery chip counts reflect the current section/search/availability,
+  // computed before the delivery filter itself is applied.
+  const preDeliveryProducts = useMemo(() => {
     const byCategory = filterProductsByCategory(products, resolvedCategory);
     const searched = byCategory.filter((product) =>
       productMatchesSearch(product, searchQuery),
     );
-    const availabilityFiltered = availableOnly
-      ? searched.filter(isProductAvailable)
-      : searched;
-    return sortProducts(availabilityFiltered, sort);
-  }, [products, resolvedCategory, searchQuery, availableOnly, sort]);
+    return availableOnly ? searched.filter(isProductAvailable) : searched;
+  }, [products, resolvedCategory, searchQuery, availableOnly]);
+
+  const deliveryCounts = useMemo(
+    () => countProductsByDelivery(preDeliveryProducts),
+    [preDeliveryProducts],
+  );
+  const sectionCounts = useMemo(
+    () => countProductsBySection(products),
+    [products],
+  );
+
+  const filteredProducts = useMemo(
+    () =>
+      sortProducts(
+        filterProductsByDelivery(preDeliveryProducts, deliveryFilter),
+        sort,
+      ),
+    [preDeliveryProducts, deliveryFilter, sort],
+  );
 
   const viewProduct = useMemo(() => {
     if (view.kind !== "game" && view.kind !== "checkout") {
@@ -564,6 +590,7 @@ export function StorefrontPage({
 
   const handleResetFilter = useCallback((): void => {
     setActiveCategory("all");
+    setDeliveryFilter("all");
     setSearchQuery("");
     setAvailableOnly(false);
   }, []);
@@ -779,6 +806,7 @@ export function StorefrontPage({
         storeName={storeData.name}
         logoUrl={storeData.logoUrl}
         categories={availableCategories}
+        categoryCounts={sectionCounts}
         activeCategory={resolvedCategory}
         showCategoryFilter={isEffectiveHomeView}
         searchQuery={searchQuery}
@@ -888,10 +916,15 @@ export function StorefrontPage({
             transitioningProductId={transitioningProductId}
             isSearching={searchQuery.trim().length > 0}
             activeCategory={resolvedCategory}
+            deliveryFilter={deliveryFilter}
+            onDeliveryFilterChange={setDeliveryFilter}
+            deliveryCounts={deliveryCounts}
+            resetKey={`${resolvedCategory}|${deliveryFilter}|${searchQuery}|${availableOnly ? "available" : "all"}|${sort}`}
             paymentMethods={storeData.paymentMethods}
             onSelectGame={handleSelectGame}
             onResetFilter={
               resolvedCategory !== "all" ||
+              deliveryFilter !== "all" ||
               searchQuery.trim().length > 0 ||
               availableOnly
                 ? handleResetFilter
