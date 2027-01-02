@@ -43,7 +43,7 @@ import type {
   PaymentMethod,
   Product,
 } from "@/domain/types";
-import { buildWhatsAppOrderUrl } from "@/domain/whatsapp";
+import { submitOrder, type SubmittedOrder } from "@/services/orderApi";
 import { useI18n } from "@/i18n/I18nContext";
 import { IdNotice } from "./IdNotice";
 import type { TranslationKey } from "@/i18n/translations";
@@ -164,7 +164,6 @@ export function OrderManifestForm({
   paymentMethods,
   usdRateDzd,
   bannedIdentifiers,
-  storeWhatsapp,
   onOrderSent,
 }: OrderManifestFormProps): ReactElement {
   const { dir, t } = useI18n();
@@ -223,9 +222,9 @@ export function OrderManifestForm({
     OrderValidationError[]
   >([]);
   const [accountTouched, setAccountTouched] = useState<boolean>(false);
-  const [launchedWhatsappUrl, setLaunchedWhatsappUrl] = useState<string | null>(
-    null,
-  );
+  const [submittedOrder, setSubmittedOrder] = useState<SubmittedOrder | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [submitFailed, setSubmitFailed] = useState<boolean>(false);
 
   const previousProductRef = useRef<{
     id: string;
@@ -348,7 +347,7 @@ export function OrderManifestForm({
           ),
       ),
     );
-    setLaunchedWhatsappUrl(null);
+    setSubmittedOrder(null);
   }, []);
 
   const selectPaymentMethod = useCallback(
@@ -417,7 +416,7 @@ export function OrderManifestForm({
 
   const applyReceiptFile = useCallback(
     (file: File | null): void => {
-      setLaunchedWhatsappUrl(null);
+      setSubmittedOrder(null);
       if (file === null) {
         return;
       }
@@ -478,7 +477,7 @@ export function OrderManifestForm({
   const handleRemoveReceipt = useCallback((): void => {
     setReceiptFile(null);
     setReceiptUploadError(null);
-    setLaunchedWhatsappUrl(null);
+    setSubmittedOrder(null);
     if (receiptInputRef.current) {
       receiptInputRef.current.value = "";
     }
@@ -494,7 +493,7 @@ export function OrderManifestForm({
   const handleSubmit = useCallback(
     (event: SyntheticEvent<HTMLFormElement>): void => {
       event.preventDefault();
-      setLaunchedWhatsappUrl(null);
+      setSubmittedOrder(null);
 
       const errors = validateOrderSubmission({
         product,
@@ -539,51 +538,62 @@ export function OrderManifestForm({
 
       setValidationErrors([]);
 
-      const whatsappUrl = buildWhatsAppOrderUrl(storeWhatsapp, {
-        productName: product.name,
-        offerLabel: selectedOffer.label,
-        offerPrice: selectedOffer.price,
-        fulfillmentType: product.fulfillmentType,
-        accountIdentifier: accountIdentifier.trim(),
-        customerEmail: isCodeProduct(product)
-          ? accountIdentifier.trim()
-          : undefined,
-        server: server.trim() ? serverLabel : undefined,
-        customerPhone: customerPhone.trim(),
-        paymentMethodName: activePaymentMethod.name,
-        paymentCurrency: payable?.currency,
-        usdAmount:
-          payable?.currency === "USD" && payable.usdAmount !== null
-            ? payable.usdAmount
-            : undefined,
-        usdRateDzd: payable?.currency === "USD" ? payable.rateDzd : undefined,
-        receiptFileName: receiptFile.name,
-      });
-
-      setSavedDetails(
-        saveCustomerDetails({
-          productId: product.id,
-          playerId: accountIdentifier.trim(),
-          paymentMethodId: activePaymentMethod.id,
-        }),
-      );
-      onOrderSent?.({
-        productId: product.id,
-        productName: product.name,
-        offerId: selectedOffer.id,
-        offerLabel: selectedOffer.label,
-        amountLabel: payableLabel ?? selectedOffer.price,
-        paymentMethodName: activePaymentMethod.name,
-        accountIdentifier: accountIdentifier.trim(),
-        customerEmail: isCodeProduct(product)
-          ? accountIdentifier.trim()
-          : undefined,
-        fulfillmentType: product.fulfillmentType,
-        server: server.trim() ? serverLabel : undefined,
-      });
-      clearCheckoutDraft();
-      setLaunchedWhatsappUrl(whatsappUrl);
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      setIsSubmitting(true);
+      setSubmitFailed(false);
+      void (async (): Promise<void> => {
+        try {
+          let receiptDataUrl: string | undefined;
+          if (receiptFile.size <= 1_800_000) {
+            receiptDataUrl = await Promise.race([
+              new Promise<string | undefined>((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () => { resolve(typeof reader.result === "string" ? reader.result : undefined); };
+              reader.onerror = () => { resolve(undefined); };
+                reader.readAsDataURL(receiptFile);
+              }),
+              new Promise<undefined>((resolve) => { window.setTimeout(() => { resolve(undefined); }, 800); }),
+            ]);
+          }
+          const submitted = await submitOrder({
+            productId: product.id,
+            offerId: selectedOffer.id,
+            accountIdentifier: accountIdentifier.trim(),
+            customerEmail: isCodeProduct(product) ? accountIdentifier.trim() : undefined,
+            server: server.trim() ? serverLabel : undefined,
+            customerPhone: customerPhone.trim(),
+            paymentMethod: activePaymentMethod.name,
+            receiptFileName: receiptFile.name,
+            receiptDataUrl,
+          });
+          setSavedDetails(saveCustomerDetails({
+            productId: product.id,
+            playerId: accountIdentifier.trim(),
+            paymentMethodId: activePaymentMethod.id,
+          }));
+          onOrderSent?.({
+            productId: product.id,
+            productName: product.name,
+            offerId: selectedOffer.id,
+            offerLabel: selectedOffer.label,
+            amountLabel: payableLabel ?? selectedOffer.price,
+            paymentMethodName: activePaymentMethod.name,
+            accountIdentifier: accountIdentifier.trim(),
+            customerEmail: isCodeProduct(product) ? accountIdentifier.trim() : undefined,
+            fulfillmentType: product.fulfillmentType,
+            server: server.trim() ? serverLabel : undefined,
+            orderCode: submitted.orderCode,
+            status: submitted.status,
+            etaMinutes: submitted.etaMinutes,
+            preview: submitted.preview,
+          });
+          clearCheckoutDraft();
+          setSubmittedOrder(submitted);
+        } catch {
+          setSubmitFailed(true);
+        } finally {
+          setIsSubmitting(false);
+        }
+      })();
     },
     [
       product,
@@ -595,8 +605,6 @@ export function OrderManifestForm({
       activePaymentMethod,
       receiptFile,
       bannedIdentifiers,
-      storeWhatsapp,
-      payable,
       payableLabel,
       onOrderSent,
     ],
@@ -1092,7 +1100,7 @@ export function OrderManifestForm({
                   <p className="sf-receipt__file-name">
                     {t("order.receiptAttached", { fileName: receiptFile.name })}
                   </p>
-                  <p className="sf-receipt__hint">{t("order.readyState")}</p>
+                  <p className="sf-receipt__hint">{t("order.readyStateInApp")}</p>
                 </div>
               </div>
 
@@ -1154,25 +1162,25 @@ export function OrderManifestForm({
         </p>
       </div>
 
-      {launchedWhatsappUrl ? (
+      {submittedOrder ? (
         <StatusBanner
           tone="success"
           surface="dark"
-          message={t("order.whatsappLaunched")}
-          action={{
-            label: t("order.submitWhatsapp"),
-            onClick: () => {
-              window.open(launchedWhatsappUrl, "_blank", "noopener,noreferrer");
-            },
-          }}
+          message={t(submittedOrder.preview ? "order.previewReceived" : "order.received", {
+            code: submittedOrder.orderCode,
+            minutes: String(submittedOrder.etaMinutes),
+          })}
         />
+      ) : null}
+      {submitFailed ? (
+        <StatusBanner tone="error" surface="dark" message={t("order.submitFailed")} />
       ) : null}
 
       <div className="sf-submit-bar">
-        <button type="submit" className="sf-cta-btn sf-submit-btn">
+        <button type="submit" className="sf-cta-btn sf-submit-btn" disabled={isSubmitting}>
         <span className="sf-cta-btn__lead">
           <SendIcon size={18} />
-          <span>{t("order.submitWhatsapp")}</span>
+          <span>{t(isSubmitting ? "order.submitting" : "order.submitInApp")}</span>
         </span>
           {selectedOffer ? (
             <span className="sf-cta-btn__total ltr-value tabular-nums">

@@ -7,6 +7,8 @@ import {
 } from "react";
 import {
   BellIcon,
+  GamepadIcon,
+  ReceiptIcon,
   CloseIcon,
   ExternalLinkIcon,
   RefreshIcon,
@@ -966,6 +968,18 @@ export function StorefrontPage({
         storeWhatsapp={storeData.whatsapp}
         raised={!isEffectiveHomeView}
       />
+
+      <nav className="sf-bottom-nav" aria-label={t("nav.home")}>
+        <button type="button" onClick={() => { setShowOrders(false); onNavigateHome(); }}>
+          <GamepadIcon size={20} /><span>{t("nav.home")}</span>
+        </button>
+        <button type="button" onClick={() => { setShowOrders(true); window.scrollTo({ top: 0 }); }}>
+          <ReceiptIcon size={20} /><span>{t("nav.orders")}</span>
+        </button>
+        <a href={buildWhatsAppGreetingUrl(storeData.whatsapp, t("support.greeting"))} target="_blank" rel="noreferrer">
+          <WhatsAppIcon size={20} /><span>{t("nav.support")}</span>
+        </a>
+      </nav>
 
       <StorefrontFooter
         storeName={storeData.name}

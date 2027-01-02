@@ -95,12 +95,21 @@ const BASE_STORE_DATA: StoreData = {
 };
 
 function mockFetchStoreData(data: StoreData): ReturnType<typeof vi.fn> {
-  const fetchMock = vi.fn().mockResolvedValue({
-    ok: true,
-    status: 200,
-    statusText: "OK",
-    json: () => Promise.resolve(data),
-  });
+  const fetchMock = vi.fn((url: string) =>
+    String(url).includes("/.netlify/functions/orders")
+      ? Promise.resolve({
+          ok: false,
+          status: 503,
+          statusText: "Service Unavailable",
+          json: () => Promise.resolve({ preview: true }),
+        })
+      : Promise.resolve({
+          ok: true,
+          status: 200,
+          statusText: "OK",
+          json: () => Promise.resolve(data),
+        }),
+  );
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 }
@@ -253,7 +262,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(screen.getByText("231 Diamonds")).toBeInTheDocument();
     expect(screen.getByText("00799999002298148844")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Send Order via WhatsApp/i }),
+      screen.getByRole("button", { name: /Submit Order in the App/i }),
     ).toHaveTextContent("580 DA");
 
     // Click Change Pack -> returns to Free Fire GameDropView with 231 Diamonds preserved
@@ -311,7 +320,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(document.documentElement.dir).toBe("rtl");
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("ar");
     expect(
-      screen.getByRole("button", { name: /إرسال الطلب عبر واتساب/i }),
+      screen.getByRole("button", { name: /إرسال الطلب داخل التطبيق/i }),
     ).toBeInTheDocument();
 
     // Switch to French LTR
@@ -319,7 +328,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(document.documentElement.lang).toBe("fr");
     expect(document.documentElement.dir).toBe("ltr");
     expect(
-      screen.getByRole("button", { name: /Envoyer la commande sur WhatsApp/i }),
+      screen.getByRole("button", { name: /Envoyer la commande dans l'application/i }),
     ).toBeInTheDocument();
   });
 
@@ -368,7 +377,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: /Send Order via WhatsApp/i }),
+      screen.getByRole("button", { name: /Submit Order in the App/i }),
     );
 
     expect(
@@ -408,7 +417,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     await user.upload(fileInput, receipt);
 
     await user.click(
-      screen.getByRole("button", { name: /Send Order via WhatsApp/i }),
+      screen.getByRole("button", { name: /Submit Order in the App/i }),
     );
 
     expect(
@@ -417,7 +426,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("launches a properly formatted WhatsApp URL on valid end-to-end 3-view order", async () => {
+  it("submits order in-app on valid end-to-end 3-view order", async () => {
     const user = userEvent.setup();
     const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
 
@@ -451,26 +460,11 @@ describe("StorefrontPage 3-view distilled flow", () => {
     ).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("button", { name: /Send Order via WhatsApp/i }),
+      screen.getByRole("button", { name: /Submit Order in the App/i }),
     );
 
-    expect(openSpy).toHaveBeenCalledTimes(1);
-    const [calledUrl, target, features] = openSpy.mock.calls[0] ?? [];
-    expect(target).toBe("_blank");
-    expect(features).toBe("noopener,noreferrer");
-
-    const urlString = String(calledUrl);
-    expect(urlString.startsWith("https://wa.me/213658613828?text=")).toBe(true);
-
-    const decoded = decodeURIComponent(urlString.split("?text=")[1] ?? "");
-    expect(decoded).toContain("akatsuki-Store Order");
-    expect(decoded).toContain("Product: Free Fire");
-    expect(decoded).toContain("Offer: 231 Diamonds");
-    expect(decoded).toContain("Price: 580 DA");
-    expect(decoded).toContain("Player ID: 2849104721");
-    expect(decoded).toContain("Phone: 0661234567");
-    expect(decoded).toContain("Payment Method: Bybit ID");
-    expect(decoded).toContain("Receipt: baridi-proof.jpg (attached in chat)");
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(await screen.findByText(/Preview order saved|Order received/i)).toBeInTheDocument();
 
     // Player ID + payment method remembered on this device (no receipt)
     expect(
@@ -657,7 +651,7 @@ describe("StorefrontPage 3-view distilled flow", () => {
     });
   });
 
-  it("persists checkout draft in sessionStorage across reloads and clears it after WhatsApp handoff", async () => {
+  it("persists checkout draft in sessionStorage across reloads and clears it after in-app order", async () => {
     const user = userEvent.setup();
     const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
 
@@ -707,16 +701,16 @@ describe("StorefrontPage 3-view distilled flow", () => {
     });
     await user.upload(fileInput, receipt);
     await user.click(
-      screen.getByRole("button", { name: /Send Order via WhatsApp/i }),
+      screen.getByRole("button", { name: /Submit Order in the App/i }),
     );
 
-    expect(openSpy).toHaveBeenCalledTimes(1);
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(
+      await screen.findByText(/Preview order saved|Order received/i),
+    ).toBeInTheDocument();
     expect(
       window.sessionStorage.getItem(CHECKOUT_DRAFT_STORAGE_KEY),
     ).toBeNull();
-    expect(
-      screen.getByText(/WhatsApp opened with your order details/i),
-    ).toBeInTheDocument();
   });
 
   it("supports WAI-ARIA roving tabindex and RTL-aware arrow-key radio navigation", async () => {

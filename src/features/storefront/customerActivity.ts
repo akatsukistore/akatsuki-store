@@ -20,6 +20,10 @@ export interface SavedOrder {
   customerEmail?: string | undefined;
   fulfillmentType?: FulfillmentType | undefined;
   server?: string | undefined;
+  orderCode?: string | undefined;
+  status?: "received" | "in_progress" | "completed" | "rejected" | undefined;
+  etaMinutes?: number | undefined;
+  preview?: boolean | undefined;
   createdAt: string;
 }
 

@@ -33,6 +33,7 @@ import type {
 } from "@/domain/types";
 import { useI18n } from "@/i18n/I18nContext";
 import type { TranslationKey } from "@/i18n/translations";
+import { AdminOrdersPanel } from "./AdminOrdersPanel";
 import { BanListEditor } from "./BanListEditor";
 import { PaymentMethodsEditor } from "./PaymentMethodsEditor";
 import { ProductCatalogEditor } from "./ProductCatalogEditor";
@@ -652,10 +653,10 @@ export function AdminPage({
               aria-labelledby={`admin-tab-${activeSection}`}
             >
               {activeSection === "catalog" ? (
-                <ProductCatalogEditor
+                <><AdminOrdersPanel /><ProductCatalogEditor
                   products={draft.products}
                   onChange={handleProductsChange}
-                />
+                /></>
               ) : activeSection === "payments" ? (
                 <PaymentMethodsEditor
                   paymentMethods={draft.paymentMethods}

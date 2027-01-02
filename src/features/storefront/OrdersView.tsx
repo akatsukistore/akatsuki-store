@@ -1,4 +1,5 @@
-import { useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
+import { fetchOrderStatus } from "@/services/orderApi";
 import {
   ArrowLeftIcon,
   CheckIcon,
@@ -32,6 +33,16 @@ export function OrdersView({
 }: OrdersViewProps): ReactElement {
   const { locale, t } = useI18n();
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [liveStatus, setLiveStatus] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let cancelled = false;
+    const coded = orders.filter((o) => o.orderCode && !o.preview);
+    void Promise.all(coded.map(async (o) => {
+      const live = await fetchOrderStatus(o.orderCode as string);
+      if (!cancelled && live) setLiveStatus((prev) => ({ ...prev, [o.id]: live.status }));
+    }));
+    return () => { cancelled = true; };
+  }, [orders]);
 
   const formatDate = (iso: string): string =>
     new Intl.DateTimeFormat(
@@ -192,6 +203,28 @@ export function OrdersView({
                       {order.amountLabel}
                     </strong>
                   </div>
+                  {order.orderCode ? (
+                    <div className="sf-order-status" aria-label={t("orders.code")}>
+                      <span className="sf-order-status__code ltr-value">{order.orderCode}</span>
+                      {order.preview ? <span className="sf-order-status__preview">{t("orders.preview")}</span> : null}
+                      <ol className="sf-order-steps">
+                        {(["received", "in_progress", "completed"] as const).map((step) => {
+                          const current = liveStatus[order.id] ?? order.status ?? "received";
+                          const orderIdx = ["received", "in_progress", "completed"].indexOf(current);
+                          const stepIdx = ["received", "in_progress", "completed"].indexOf(step);
+                          return (
+                            <li key={step} className={stepIdx <= orderIdx ? "is-done" : ""}>
+                              <span className="sf-order-steps__dot" />
+                              <span>{t(`orders.status.${step}`)}</span>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                      <span className="sf-order-status__eta">
+                        {t("orders.eta", { minutes: String(order.etaMinutes ?? 5) })}
+                      </span>
+                    </div>
+                  ) : null}
                   <div className="sf-order-card__actions">
                     <button
                       type="button"

@@ -36,6 +36,11 @@ export function CheckoutView({
 
   return (
     <div className="sf-checkout-view">
+      <ol className="sf-stepper" aria-label="steps">
+        <li className="is-done"><span>1</span>{t("order.fulfillmentIdLabel")}</li>
+        <li className="is-done"><span>2</span>{t("order.paymentTitle")}</li>
+        <li><span>3</span>{t("order.submitInApp")}</li>
+      </ol>
       <div className="sf-checkout-bar">
         <div className="sf-checkout-bar__inner">
           <button
